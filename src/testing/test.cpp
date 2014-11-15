@@ -7,6 +7,7 @@ namespace testing {
         this->name = name;
         this->status = None;
         this->mesg = "No Tests Executed";
+        this->assertions = std::vector<std::string>();
     }
 
 
@@ -20,6 +21,10 @@ namespace testing {
 
     std::string Test::getMessage() {
         return mesg;
+    }
+
+    std::vector<std::string>& Test::getAssertions() {
+        return this->assertions;
     }
 
     void Test::error() {
@@ -61,23 +66,29 @@ namespace testing {
     }
 
     void Test::assertEqual(std::string mesg, int expected, int actual) {
+        auto txt = _message<int>(name, mesg, expected, actual);
         if (expected != actual) {
-            throw AssertionFail(_message<int>(name, mesg, expected, actual));
+            throw AssertionFail(txt);
         }
+        this->assertions.push_back(txt);
     }
 
     void Test::assertEqual(std::string mesg, long expected, long actual) {
+        auto txt = _message<long>(name, mesg, expected, actual);
         if (expected != actual) {
-            throw AssertionFail(_message<long>(name, mesg, expected, actual));
+            throw AssertionFail(txt);
         }
+        this->assertions.push_back(txt);
     }
 
     void Test::assertEqual(std::string mesg, double expected, double actual, double error) {
         float low = expected - error;
         float high = expected + error;
+        auto txt = _message<double>(name, mesg, expected, actual);
         if (actual < low || actual > high) {
-            throw AssertionFail(_message<double>(name, mesg, expected, actual));
+            throw AssertionFail(txt);
         }
+        this->assertions.push_back(txt);
     }
 
     void Test::assertEqual(std::string mesg, double expected, double actual) {
@@ -85,29 +96,37 @@ namespace testing {
     }
 
     void Test::assertEqual(std::string mesg, std::string expected, std::string actual) {
+        auto txt = _message<std::string>(name, mesg, expected, actual);
         if (expected != actual) {
-            throw AssertionFail(_message<std::string>(name, mesg, expected, actual));
+            throw AssertionFail(txt);
         }
+        this->assertions.push_back(txt);
     }
 
     void Test::assertNotEqual(std::string mesg, int expected, int actual) {
+        auto txt = _message<int>(name, mesg, expected, actual);
         if (expected == actual) {
-            throw AssertionFail(_message<int>(name, mesg, expected, actual));
+            throw AssertionFail(txt);
         }
+        this->assertions.push_back(txt);
     }
 
     void Test::assertNotEqual(std::string mesg, long expected, long actual) {
+        auto txt = _message<long>(name, mesg, expected, actual);
         if (expected == actual) {
-            throw AssertionFail(_message<long>(name, mesg, expected, actual));
+            throw AssertionFail(txt);
         }
+        this->assertions.push_back(txt);
     }
 
     void Test::assertNotEqual(std::string mesg, double expected, double actual, double error) {
         float low = expected - error;
         float high = expected + error;
+        auto txt = _message<double>(name, mesg, expected, actual);
         if (actual >= low && actual <= high) {
-            throw AssertionFail(_message<long>(name, mesg, expected, actual));
+            throw AssertionFail(txt);
         }
+        this->assertions.push_back(txt);
     }
 
     void Test::assertNotEqual(std::string mesg, double expected, double actual) {
@@ -115,9 +134,11 @@ namespace testing {
     }
 
     void Test::assertNotEqual(std::string mesg, std::string expected, std::string actual) {
+        auto txt = _message<std::string>(name, mesg, expected, actual);
         if (expected == actual) {
-            throw AssertionFail(_message<std::string>(name, mesg, expected, actual));
+            throw AssertionFail(txt);
         }
+        this->assertions.push_back(txt);
     }
 
     void Test::execute() {

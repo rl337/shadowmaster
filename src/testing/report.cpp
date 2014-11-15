@@ -3,6 +3,10 @@
 
 namespace testing {
 
+    void StdoutReport::verbose(bool is_verbose) {
+        this->is_verbose = is_verbose;
+    }
+
     void StdoutReport::report(Test *t) {
         if (t == NULL) {
             std::cout << "TEST WAS NULL" << std::endl;
@@ -44,6 +48,11 @@ namespace testing {
         }
 
         std::cout << status << " " << name << ": " << mesg << std::endl;
+        if (this->is_verbose) {
+            for(auto assertion : t->getAssertions()) {
+                std::cout << "\t" << assertion << std::endl;
+            }
+        }
     }
 
 }

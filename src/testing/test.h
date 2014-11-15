@@ -5,6 +5,7 @@
 #include <iostream>
 #include <sstream>
 #include <exception>
+#include <vector>
 
 namespace testing {
 
@@ -15,6 +16,7 @@ namespace testing {
             TestStatus status;
             std::string name;
             std::string mesg;
+            std::vector<std::string> assertions;
 
         protected:
             virtual void run() = 0;
@@ -49,6 +51,7 @@ namespace testing {
             TestStatus getStatus();
             std::string getName();
             std::string getMessage();
+            std::vector<std::string>& getAssertions();
 
             void execute();
 

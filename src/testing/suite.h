@@ -9,14 +9,14 @@
 namespace testing {
 
     class Suite {
-            std::vector<Test *> tests;
-            std::vector<Report *> reports;
+            std::vector<Test*> tests;
+            std::vector<Report*> reports;
             std::string name;
 
         public:
             Suite(std::string name);
-            void add(Test *t);
-            void add(Report *t);
+            void add(Test* t);
+            void add(Report* t);
 
             void run();
     };

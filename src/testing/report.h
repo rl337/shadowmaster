@@ -14,8 +14,11 @@ namespace testing {
     };
 
     class StdoutReport : public Report {
+        private:
+            bool is_verbose;
         public:
             void report(Test *t);
+            void verbose(bool is_verbose);
     };
 
 }
