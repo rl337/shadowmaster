@@ -5,9 +5,9 @@ namespace math {
 
     void MathSetsTest::run() {
 
-        math::Int32Set s;
+        math::IntegerSet<int32_t> s;
 
-        Int32Set::set_iterator i = s.iterator();
+        set_iterator<int32_t> i = s.iterator();
         i++;
 
         this->assertEqual("After first postincrement value should be 1", 1, *i);
