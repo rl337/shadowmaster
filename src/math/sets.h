@@ -11,7 +11,7 @@
 namespace math {
 
     template<class NumericType>
-    class set_iterator : public std::iterator<std::input_iterator_tag,NumericType> {
+    class SetIterator : public std::iterator<std::input_iterator_tag,NumericType> {
         private:
             NumericType idx;
             NumericType resolution;
@@ -19,16 +19,16 @@ namespace math {
             NumericType max;
 
         public:
-            set_iterator(NumericType emin, NumericType emax, NumericType eres, NumericType x);
-            set_iterator(NumericType emin, NumericType emax, NumericType eres);
-            set_iterator(NumericType emin, NumericType emax, NumericType eres, const set_iterator<NumericType>& it);
-            ~set_iterator();
+            SetIterator(NumericType emin, NumericType emax, NumericType eres, NumericType x);
+            SetIterator(NumericType emin, NumericType emax, NumericType eres);
+            SetIterator(NumericType emin, NumericType emax, NumericType eres, const SetIterator<NumericType>& it);
+            ~SetIterator();
 
-            set_iterator& operator=(const set_iterator<NumericType>& it);
-            bool operator==(const set_iterator<NumericType>& it) const;
-            bool operator!=(const set_iterator<NumericType>& it) const;
-            set_iterator<NumericType>& operator++();
-            set_iterator<NumericType> operator++(int);
+            SetIterator& operator=(const SetIterator<NumericType>& it);
+            bool operator==(const SetIterator<NumericType>& it) const;
+            bool operator!=(const SetIterator<NumericType>& it) const;
+            SetIterator<NumericType>& operator++();
+            SetIterator<NumericType> operator++(int);
             NumericType& operator*();
     };
 
@@ -41,13 +41,13 @@ namespace math {
         public:
             Set(NumericType emin, NumericType emax, NumericType eres) : min(emin), max(emax), res(eres){};
             
-            virtual bool is_member(const NumericType& key) const { return key > min && key < max;}
-            virtual set_iterator<NumericType>& iterator() const ;
-            virtual bool is_finite() const { return false; }
+            virtual bool isMember(const NumericType& key) const { return key > min && key < max;}
+            virtual SetIterator<NumericType>& iterator() const ;
+            virtual bool isFinite() const { return false; }
 
-            virtual NumericType effective_min() const { return min; }
-            virtual NumericType effective_max() const { return max; }
-            virtual NumericType effective_resolution() const { return res; }
+            virtual NumericType EffectiveMin() const { return min; }
+            virtual NumericType EffectiveMax() const { return max; }
+            virtual NumericType EffectiveResolution() const { return res; }
     };
 
     const double SET_DOUBLE_INCR = 1.0;
