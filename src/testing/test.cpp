@@ -82,8 +82,8 @@ namespace testing {
     }
 
     void Test::assertEqual(std::string mesg, double expected, double actual, double error) {
-        float low = expected - error;
-        float high = expected + error;
+        double low = expected - error;
+        double high = expected + error;
         auto txt = _message<double>(name, mesg, expected, actual);
         if (actual < low || actual > high) {
             throw AssertionFail(txt);
