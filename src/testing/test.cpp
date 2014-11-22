@@ -65,7 +65,21 @@ namespace testing {
         return x.str();
     }
 
+    void Test::asserted(std::string mesg) {
+        std::stringstream x;
+        x << name << ": " << mesg;
+        this->assertions.push_back(x.str());
+    }
+
     void Test::assertEqual(std::string mesg, int expected, int actual) {
+        auto txt = _message<int>(name, mesg, expected, actual);
+        if (expected != actual) {
+            throw AssertionFail(txt);
+        }
+        this->assertions.push_back(txt);
+    }
+
+    void Test::assertEqual(std::string mesg, size_t expected, size_t actual) {
         auto txt = _message<int>(name, mesg, expected, actual);
         if (expected != actual) {
             throw AssertionFail(txt);
@@ -98,6 +112,14 @@ namespace testing {
     void Test::assertEqual(std::string mesg, std::string expected, std::string actual) {
         auto txt = _message<std::string>(name, mesg, expected, actual);
         if (expected != actual) {
+            throw AssertionFail(txt);
+        }
+        this->assertions.push_back(txt);
+    }
+
+    void Test::assertNotEqual(std::string mesg, size_t expected, size_t actual) {
+        auto txt = _message<int>(name, mesg, expected, actual);
+        if (expected == actual) {
             throw AssertionFail(txt);
         }
         this->assertions.push_back(txt);

@@ -54,18 +54,38 @@ namespace math {
          return *result;
      }
 
-     template class Set<char>;
-     template class Set<float>;
-     template class Set<double>;
-     template class Set<int>;
-     template class Set<unsigned int>;
-     template class Set<long>;
 
-     template class SetIterator<char>;
-     template class SetIterator<float>;
-     template class SetIterator<double>;
-     template class SetIterator<int>;
-     template class SetIterator<unsigned int>;
-     template class SetIterator<long>;
+    template<class NumericType>
+    NumericType Set<NumericType>::random() {
+        double range = this->max - this->min;
+        double d = this->min + range * this->dis(this->gen);
+        return this->from_double(d);
+    }
+
+    template<class NumericType>
+    std::vector<NumericType>& Set<NumericType>::randomVector(size_t size) {
+        std::vector<NumericType>* result = new std::vector<NumericType>();
+        result->reserve(size);
+        for (size_t i = 0; i < size; i++) {
+            NumericType n = this->random();
+            result->push_back(n);
+        }
+
+        return *result;
+    }
+
+    template class Set<char>;
+    template class Set<float>;
+    template class Set<double>;
+    template class Set<int>;
+    template class Set<unsigned int>;
+    template class Set<long>;
+
+    template class SetIterator<char>;
+    template class SetIterator<float>;
+    template class SetIterator<double>;
+    template class SetIterator<int>;
+    template class SetIterator<unsigned int>;
+    template class SetIterator<long>;
 }
 
