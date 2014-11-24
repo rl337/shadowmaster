@@ -3,6 +3,7 @@
 #include "testing/test_testing.h"
 #include "math/test_bitsets.h"
 #include "math/test_sets.h"
+#include "math/test_functions.h"
 
 #include <vector>
 #include <set>
@@ -33,6 +34,7 @@ int main (int argc, char *argv[]) {
      tests.push_back(new testing::TestingStatusTest());
      tests.push_back(new math::MathBitSetsTest());
      tests.push_back(new math::MathSetsTest());
+     tests.push_back(new math::MathFunctionsTest());
 
      for(int i=0; i < tests.size(); i++) {
          if (run_only.size() < 1 || run_only.count(tests[i]->getName()) > 0) {

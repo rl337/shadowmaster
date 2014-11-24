@@ -11,7 +11,6 @@ include_directories("${PROJECT_SOURCE_DIR}/testing")
 include_directories("${PROJECT_SOURCE_DIR}/math")
 
 add_library(jarvistesting SHARED testing/suite.cpp testing/test.cpp testing/report.cpp)
-add_library(jarvismath SHARED math/bitsets.cpp math/sets.cpp)
-add_executable(jarvistests tests/main.cpp tests/testing/test_testing.cpp tests/math/test_bitsets.cpp tests/math/test_sets.cpp)
+add_library(jarvismath SHARED math/bitsets.cpp math/sets.cpp math/functions.cpp )
+add_executable(jarvistests tests/main.cpp tests/testing/test_testing.cpp tests/math/test_bitsets.cpp tests/math/test_sets.cpp tests/math/test_functions.cpp )
 target_link_libraries(jarvistests jarvistesting jarvismath)
-
