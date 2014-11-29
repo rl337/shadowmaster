@@ -1,7 +1,7 @@
 #include "bitsets.h"
 
 namespace math {
-    
+
     std::size_t BitSet::getCount() {
         return this->count;
     }

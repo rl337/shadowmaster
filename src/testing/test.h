@@ -55,7 +55,7 @@ namespace testing {
             TestStatus getStatus();
             std::string getName();
             std::string getMessage();
-            std::vector<std::string>& getAssertions();
+            std::vector<std::string> &getAssertions();
 
             void execute();
 

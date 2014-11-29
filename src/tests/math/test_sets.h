@@ -8,8 +8,8 @@ namespace math {
             MathSetsTest() : testing::Test("MathSetsTest") {}
 
             void run();
-            void init(){};
-            void cleanup(){};
+            void init() {};
+            void cleanup() {};
     };
 
 }

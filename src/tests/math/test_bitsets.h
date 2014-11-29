@@ -8,8 +8,8 @@ namespace math {
             MathBitSetsTest() : testing::Test("MathBitSetsTest") {}
 
             void run();
-            void init(){};
-            void cleanup(){};
+            void init() {};
+            void cleanup() {};
     };
 
 }

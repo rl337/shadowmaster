@@ -9,29 +9,29 @@ namespace math {
     SetIterator<NumericType>::SetIterator(NumericType emin, NumericType emax, NumericType eres) : SetIterator<NumericType>(emin, emax, eres, emin) {}
 
     template<class NumericType>
-    SetIterator<NumericType>::SetIterator(NumericType emin, NumericType emax, NumericType eres, const SetIterator<NumericType>& it) : SetIterator<NumericType>(emin, emax, eres, it.idx) {}
-    
+    SetIterator<NumericType>::SetIterator(NumericType emin, NumericType emax, NumericType eres, const SetIterator<NumericType> &it) : SetIterator<NumericType>(emin, emax, eres, it.idx) {}
+
     template<class NumericType>
     SetIterator<NumericType>::~SetIterator() {}
 
     template<class NumericType>
-    SetIterator<NumericType>& SetIterator<NumericType>::operator=(const SetIterator<NumericType>& it) {
+    SetIterator<NumericType> &SetIterator<NumericType>::operator=(const SetIterator<NumericType> &it) {
         this->idx = it.idx;
         return *this;
     }
 
     template<class NumericType>
-    bool SetIterator<NumericType>::operator==(const SetIterator<NumericType>& rhs) const {
+    bool SetIterator<NumericType>::operator==(const SetIterator<NumericType> &rhs) const {
         return idx == rhs.idx;
     }
-    
+
     template<class NumericType>
-    bool SetIterator<NumericType>::operator!=(const SetIterator<NumericType>& rhs) const {
+    bool SetIterator<NumericType>::operator!=(const SetIterator<NumericType> &rhs) const {
         return idx != rhs.idx;
     }
 
     template<class NumericType>
-    SetIterator<NumericType>& SetIterator<NumericType>::operator++() {
+    SetIterator<NumericType> &SetIterator<NumericType>::operator++() {
         this->idx += this->resolution;
         return *this;
     }
@@ -44,15 +44,15 @@ namespace math {
     }
 
     template <class NumericType>
-    NumericType& SetIterator<NumericType>::operator *() {
+    NumericType &SetIterator<NumericType>::operator *() {
         return this->idx;
     }
 
     template<class NumericType>
-    SetIterator<NumericType>& Set<NumericType>::iterator() const {
-        SetIterator<NumericType> *result = new SetIterator<NumericType>(this->min, this->max, this->res);
-         return *result;
-     }
+    SetIterator<NumericType> &Set<NumericType>::iterator() const {
+        SetIterator<NumericType>* result = new SetIterator<NumericType>(this->min, this->max, this->res);
+        return *result;
+    }
 
 
     template<class NumericType>
@@ -63,14 +63,13 @@ namespace math {
     }
 
     template<class NumericType>
-    std::vector<NumericType>& Set<NumericType>::randomVector(size_t size) {
+    std::vector<NumericType> &Set<NumericType>::randomVector(size_t size) {
         std::vector<NumericType>* result = new std::vector<NumericType>();
         result->reserve(size);
         for (size_t i = 0; i < size; i++) {
             NumericType n = this->random();
             result->push_back(n);
         }
-
         return *result;
     }
 

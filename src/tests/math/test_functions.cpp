@@ -5,7 +5,6 @@
 namespace math {
 
     void MathFunctionsTest::run() {
-
         auto f = Functions::Sine;
         const size_t items = 10000;
         auto image = f.image(items);
@@ -19,11 +18,9 @@ namespace math {
                 all_passed = false;
             }
         }
-
         if (all_passed) {
             this->asserted("Sine - passed domain/codomain validation");
         }
-
     }
 
 }

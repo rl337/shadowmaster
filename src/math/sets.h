@@ -13,7 +13,7 @@
 namespace math {
 
     template<class NumericType>
-    class SetIterator : public std::iterator<std::input_iterator_tag,NumericType> {
+    class SetIterator : public std::iterator<std::input_iterator_tag, NumericType> {
         private:
             NumericType idx;
             NumericType resolution;
@@ -23,15 +23,15 @@ namespace math {
         public:
             SetIterator(NumericType emin, NumericType emax, NumericType eres, NumericType x);
             SetIterator(NumericType emin, NumericType emax, NumericType eres);
-            SetIterator(NumericType emin, NumericType emax, NumericType eres, const SetIterator<NumericType>& it);
+            SetIterator(NumericType emin, NumericType emax, NumericType eres, const SetIterator<NumericType> &it);
             ~SetIterator();
 
-            SetIterator<NumericType>& operator=(const SetIterator<NumericType>& it);
-            bool operator==(const SetIterator<NumericType>& it) const;
-            bool operator!=(const SetIterator<NumericType>& it) const;
-            SetIterator<NumericType>& operator++();
+            SetIterator<NumericType> &operator=(const SetIterator<NumericType> &it);
+            bool operator==(const SetIterator<NumericType> &it) const;
+            bool operator!=(const SetIterator<NumericType> &it) const;
+            SetIterator<NumericType> &operator++();
             SetIterator<NumericType> operator++(int);
-            NumericType& operator*();
+            NumericType &operator*();
     };
 
     template<class NumericType>
@@ -49,9 +49,9 @@ namespace math {
 
         public:
             Set(NumericType emin, NumericType emax, NumericType eres) : min(emin), max(emax), res(eres), gen(), dis(0.0, 1.0) {}
-            
-            virtual bool isMember(const NumericType& key) const { return key > min && key < max;}
-            virtual SetIterator<NumericType>& iterator() const ;
+
+            virtual bool isMember(const NumericType &key) const { return key > min && key < max;}
+            virtual SetIterator<NumericType> &iterator() const ;
             virtual bool isFinite() const { return false; }
 
             virtual NumericType random();
@@ -75,35 +75,35 @@ namespace math {
 
     namespace Sets {
         static const Set<int> Z = Set<int>(
-            INT_MIN + SET_INTEGER_INCR,
-            INT_MAX - SET_INTEGER_INCR,
-            SET_INTEGER_INCR
-        );
+                                      INT_MIN + SET_INTEGER_INCR,
+                                      INT_MAX - SET_INTEGER_INCR,
+                                      SET_INTEGER_INCR
+                                  );
         static const Set<int> W = Z;
         static const Set<unsigned> N = Set<unsigned>(
-            0,
-            INT_MAX - SET_INTEGER_INCR,
-            SET_INTEGER_INCR
-        );
+                                           0,
+                                           INT_MAX - SET_INTEGER_INCR,
+                                           SET_INTEGER_INCR
+                                       );
 
         static const Set<unsigned> N0 = N;
         static const Set<unsigned> N1 = Set<unsigned>(
-            1,
-            INT_MAX - SET_INTEGER_INCR,
-            SET_INTEGER_INCR
-        );
+                                            1,
+                                            INT_MAX - SET_INTEGER_INCR,
+                                            SET_INTEGER_INCR
+                                        );
 
         static const Set<double> R = Set<double>(
-            SET_DOUBLE_MIN + SET_DOUBLE_INCR,
-            SET_DOUBLE_MAX - SET_DOUBLE_INCR,
-            SET_DOUBLE_INCR
-        );
+                                         SET_DOUBLE_MIN + SET_DOUBLE_INCR,
+                                         SET_DOUBLE_MAX - SET_DOUBLE_INCR,
+                                         SET_DOUBLE_INCR
+                                     );
 
         static const Set<double> Unit = Set<double>(
-            SET_UNIT_MIN + SET_UNIT_INCR,
-            SET_UNIT_MAX - SET_UNIT_INCR,
-            SET_UNIT_INCR
-        );
+                                            SET_UNIT_MIN + SET_UNIT_INCR,
+                                            SET_UNIT_MAX - SET_UNIT_INCR,
+                                            SET_UNIT_INCR
+                                        );
     }
 
 }

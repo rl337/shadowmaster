@@ -5,7 +5,7 @@
 #include <cstdint>
 
 namespace math {
-    
+
     class BitSet {
         private:
             std::uint32_t content;

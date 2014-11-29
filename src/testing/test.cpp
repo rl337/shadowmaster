@@ -23,7 +23,7 @@ namespace testing {
         return mesg;
     }
 
-    std::vector<std::string>& Test::getAssertions() {
+    std::vector<std::string> &Test::getAssertions() {
         return this->assertions;
     }
 
@@ -164,15 +164,14 @@ namespace testing {
     }
 
     void Test::execute() {
-
         try {
             run();
             status = Pass;
             this->mesg = "Pass";
-        } catch (std::exception& e) {
+        } catch (std::exception &e) {
             this->mesg = e.what();
             this->status = Abort;
-        } catch (Assertion& a) {
+        } catch (Assertion &a) {
             this->mesg = a.getMessage();
             this->status = a.getStatus();
         }
@@ -182,7 +181,7 @@ namespace testing {
 
     TestStatus Assertion::getStatus() {
         return this->status;
-    } 
+    }
 
     std::string Assertion::getMessage() {
         return this->message;

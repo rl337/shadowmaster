@@ -10,14 +10,14 @@ namespace testing {
     class Report {
 
         public:
-            virtual void report(Test *t) = 0;
+            virtual void report(Test* t) = 0;
     };
 
     class StdoutReport : public Report {
         private:
             bool is_verbose;
         public:
-            void report(Test *t);
+            void report(Test* t);
             void verbose(bool is_verbose);
     };
 

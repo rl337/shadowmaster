@@ -7,19 +7,17 @@ namespace testing {
         this->is_verbose = is_verbose;
     }
 
-    void StdoutReport::report(Test *t) {
+    void StdoutReport::report(Test* t) {
         if (t == NULL) {
             std::cout << "TEST WAS NULL" << std::endl;
             return;
         }
-
         std::string name = t->getName();
         if (name.length() < 1) {
             name = "Unnamed";
         }
-
         std::string status;
-        switch(t->getStatus()) {
+        switch (t->getStatus()) {
             case None:
                 status = "N";
                 break;
@@ -41,15 +39,13 @@ namespace testing {
             default:
                 status = "X";
         }
-
         std::string mesg = t->getMessage();
         if (mesg.length() < 1) {
             mesg = "No Message";
         }
-
         std::cout << status << " " << name << ": " << mesg << std::endl;
         if (this->is_verbose) {
-            for(auto assertion : t->getAssertions()) {
+        for (auto assertion : t->getAssertions()) {
                 std::cout << "\t" << assertion << std::endl;
             }
         }

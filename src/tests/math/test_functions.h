@@ -8,8 +8,8 @@ namespace math {
             MathFunctionsTest() : testing::Test("MathFunctionsTest") {}
 
             void run();
-            void init(){};
-            void cleanup(){};
+            void init() {};
+            void cleanup() {};
     };
 
 }
