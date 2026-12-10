@@ -466,11 +466,11 @@ steps:
 - do:
     move_light: {id: O1, move: intensity, to: 0.5, start: s03.l06.start-1.2s, end: s03.l06.start, easing: in_out}
 - do:
-    change_slide: {id: O2, show: south, start: s03.l09.start-1.5s}
+    change_slide: {id: O2, show: south, start: s03.l08.start-1.5s}
 - do:
-    move_light: {id: O1, move: intensity, to: 0.0, start: s03.l09.start-1.2s, end: s03.l09.start, easing: in_out}
+    move_light: {id: O1, move: intensity, to: 0.0, start: s03.l08.start-1.2s, end: s03.l08.start, easing: in_out}
 - do:
-    move_light: {id: O2, move: intensity, to: 0.5, start: s03.l09.start-1.2s, end: s03.l09.start, easing: in_out}
+    move_light: {id: O2, move: intensity, to: 0.5, start: s03.l08.start-1.2s, end: s03.l08.start, easing: in_out}
 - do:
     change_slide: {id: O1, show: west, start: s03.l10.start-1.5s}
 - do:
@@ -1004,8 +1004,8 @@ steps:
       end: null
 - do:
     mark_slide:
-      id: O1
-      slide: east
+      id: O2
+      slide: south
       rivers: [cumberland, kentucky, tennessee]
       places: []
       color: '#1f5fff'
@@ -1014,7 +1014,7 @@ steps:
 - do:
     mark_slide:
       id: O1
-      slide: east
+      slide: south
       rivers: [cumberland]
       color: '#7b98c8'
       start: s03.l09.start
@@ -1022,7 +1022,7 @@ steps:
 - do:
     mark_slide:
       id: O2
-      slide: east
+      slide: south
       rivers: [cumberland]
       color: '#7b98c8'
       start: s03.l09.start
@@ -1030,7 +1030,7 @@ steps:
 - do:
     mark_slide:
       id: O1
-      slide: east
+      slide: south
       rivers: [kentucky]
       color: '#7b98c8'
       start: s03.l09.start
@@ -1038,7 +1038,7 @@ steps:
 - do:
     mark_slide:
       id: O2
-      slide: east
+      slide: south
       rivers: [kentucky]
       color: '#7b98c8'
       start: s03.l09.start
@@ -1046,7 +1046,7 @@ steps:
 - do:
     mark_slide:
       id: O1
-      slide: east
+      slide: south
       rivers: [tennessee]
       color: '#7b98c8'
       start: s03.l09.start
@@ -1054,7 +1054,7 @@ steps:
 - do:
     mark_slide:
       id: O2
-      slide: east
+      slide: south
       rivers: [tennessee]
       color: '#7b98c8'
       start: s03.l09.start

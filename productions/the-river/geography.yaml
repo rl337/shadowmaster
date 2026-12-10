@@ -35,7 +35,7 @@ lines:
   s03.l05: {places: [Rock, Illinois, Kankakee], map: {slide: north, rivers: [rock, illinois, kankakee]}, terrain: prairie_farm}
   s03.l06: {places: [Allegheny, Monongahela, Kanawha, Muskingum], map: {slide: east, rivers: [allegheny, monongahela, kanawha, muskingum]}, terrain: allegheny_ridges_wide}
   s03.l07: {places: [Miami, Wabash, Licking, Green], map: {slide: east, rivers: [miami, wabash, licking, green]}, terrain: river_bluffs}
-  s03.l08: {places: [Cumberland, Kentucky, Tennessee], map: {slide: east, rivers: [cumberland, kentucky, tennessee]}, terrain: river_bluffs}
+  s03.l08: {places: [Cumberland, Kentucky, Tennessee], map: {slide: south, rivers: [cumberland, kentucky, tennessee]}, terrain: river_bluffs}
   s03.l09: {places: [Ouachita, Wichita, Red, Yazoo], map: {slide: south, rivers: [ouachita, wichita, red, yazoo]}, terrain: gulf_delta}
   s03.l10: {places: [Missouri, Rocky Mountains], map: {slide: west, rivers: [missouri], places: [rockies]}, terrain: glacier_peaks}
   s03.l11: {places: [Ohio, Allegheny Mountains], map: {slide: east, rivers: [ohio], places: [alleghenies]}, terrain: allegheny_ridges_wide}

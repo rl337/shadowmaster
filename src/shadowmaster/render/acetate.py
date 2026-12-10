@@ -276,13 +276,15 @@ class AcetateRenderer:
 
 
 def on_screen(light, tray: SlideTray, t: int, points, screen_w_cm: float, screen_h_cm: float) -> int:
-    """How many of these map points the projector puts inside the screen with the current sheet."""
+    """How many of these map points the projector puts inside the screen with the current sheet
+    (not hidden under the bottom card)."""
     proj = projection(light, tray, t)
     sheet = tray.showing(t)
+    v_card = -1 + 2 * tray.mask_bottom if tray.mask_bottom > 0 else -1
     n = 0
     for lon, lat in points:
         u, v = sheet.to_sheet(lon, lat)
-        if abs(u) > 1 or abs(v) > 1:
+        if abs(u) > 1 or abs(v) > 1 or v < v_card:
             continue
         x, y = proj.to_screen(u, v)
         if abs(x) <= screen_w_cm / 2 and abs(y) <= screen_h_cm / 2:
@@ -291,7 +293,8 @@ def on_screen(light, tray: SlideTray, t: int, points, screen_w_cm: float, screen
 
 
 def screen_coverage(light, tray: SlideTray, t: int, screen_w_cm: float, screen_h_cm: float) -> float:
-    """Share of the screen (on a 1 cm grid) that the projector's image reaches."""
+    """Share of the screen (on a 1 cm grid) inside the projector's image frame. The bottom card is a
+    deliberate mask, so it is not counted against coverage."""
     xs, ys = np.meshgrid(np.linspace(-screen_w_cm / 2, screen_w_cm / 2, int(screen_w_cm) + 1),
                          np.linspace(-screen_h_cm / 2, screen_h_cm / 2, int(screen_h_cm) + 1))
     u, v, _ = projection(light, tray, t).sheet_coords(xs, ys)
