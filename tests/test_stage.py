@@ -1,0 +1,40 @@
+from pathlib import Path
+
+from shadowmaster.config import PreviewConfig, registry
+from shadowmaster.noise import SeededNoise
+from shadowmaster.stage import Stage, Track
+from shadowmaster.model.figure import BUILTIN_FIGURES, figure_from_spec
+from shadowmaster.verbs.base import Session
+
+REPO = Path(__file__).resolve().parents[1]
+
+
+def test_overlapping_moves_follow_the_one_still_running():
+    track = Track(0.0)
+    track.add(0, 100, 0, 100)   # long move
+    track.add(10, 20, 0, -50)   # short move that starts later and ends first
+    assert track.at(15) == -25   # the later-starting running move wins
+    assert track.at(50) == 50    # after it ends, the long move is still running
+    assert track.at(200) == 100  # afterwards, hold the last finished move
+
+
+def test_prop_path_visits_every_waypoint():
+    stage = Stage(300, {"D0": 0.0}, SeededNoise())
+    stage.place_prop("p", figure_from_spec(BUILTIN_FIGURES["test_card_20cm"]), "D0")
+    stage.move_prop("p", [[0, 0], [10, 0], [10, 10]], 0, 2000)
+    prop = stage.props["p"]
+    assert (prop.x.at(1000), prop.y.at(1000)) == (10, 0)
+    assert (prop.x.at(2000), prop.y.at(2000)) == (10, 10)
+
+
+def test_scene_restage_keeps_distinct_moves(tmp_path):
+    reg = registry(PreviewConfig)
+    session = Session(tmp_path, [REPO])
+    reg.call(session, "load_production", {"path": "productions/the-river"})
+    reg.call(session, "fork_scene", {"scene_id": "s02", "as": "s02-x"})
+    reg.call(session, "move_light", {"scene": "s02-x", "id": "K", "move": "pedestal", "to": 20, "start": 0, "end": 1000})
+    reg.call(session, "move_light", {"scene": "s02-x", "id": "K", "move": "tilt", "to": 5, "start": 0, "end": 1000})
+    shot = session.production.shots["s02-x.sh01"]
+    moves = [s["do"]["move_light"] for s in shot.staging if "move_light" in s["do"]]
+    assert [m["move"] for m in moves] == ["dolly", "pedestal", "tilt"]
+    assert session.production.shots["s02-x.sh02"].staging[-1] is not shot.staging[-1]

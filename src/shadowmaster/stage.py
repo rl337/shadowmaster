@@ -55,12 +55,15 @@ class Track:
         self.moves.sort(key=lambda m: m[0])
 
     def at(self, t: int) -> float:
-        value = self.base
-        for start, end, a, b, easing in self.moves:
-            if t < start:
-                break
-            value = b if t >= end or end == start else a + (b - a) * ease(easing, (t - start) / (end - start))
-        return value
+        """The latest-starting move that is running wins; otherwise hold the most recently finished move."""
+        running = [m for m in self.moves if m[0] <= t < m[1]]
+        if running:
+            start, end, a, b, easing = max(running, key=lambda m: m[0])
+            return a + (b - a) * ease(easing, (t - start) / (end - start))
+        finished = [m for m in self.moves if m[1] <= t]
+        if finished:
+            return max(finished, key=lambda m: (m[1], m[0]))[3]
+        return self.base
 
 
 @dataclass
@@ -157,10 +160,28 @@ class Stage:
         return prop
 
     def move_prop(self, id: str, path, start: int, end: int, easing: str = "linear", **_) -> PlacedProp:
+        """Follow every waypoint at constant speed; easing shapes the first and last legs."""
         prop = self._prop(id)
-        (x0, y0), (x1, y1) = path[0], path[-1]
-        prop.x.add(start, end, x0, x1, easing)
-        prop.y.add(start, end, y0, y1, easing)
+        points = [tuple(map(float, p)) for p in path]
+        if len(points) < 2:
+            raise PlanError(f"prop {id}: a path needs at least two points")
+        legs = [math.dist(a, b) for a, b in zip(points, points[1:])]
+        total = sum(legs) or 1.0
+        t0, run = int(start), 0.0
+        for i, ((x0, y0), (x1, y1)) in enumerate(zip(points, points[1:])):
+            run += legs[i] if sum(legs) else total / len(legs)
+            t1 = int(end) if i == len(legs) - 1 else int(start + (end - start) * run / total)
+            if len(legs) == 1:
+                leg_ease = easing
+            elif i == 0 and easing in ("in", "in_out", "smooth"):
+                leg_ease = "in"
+            elif i == len(legs) - 1 and easing in ("out", "in_out", "smooth"):
+                leg_ease = "out"
+            else:
+                leg_ease = "linear"
+            prop.x.add(t0, t1, x0, x1, leg_ease)
+            prop.y.add(t0, t1, y0, y1, leg_ease)
+            t0 = t1
         return prop
 
     def _light(self, id: str) -> Light:

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import copy
+
 from pyiv.files import Filesystem
 
 from .. import optics
@@ -45,6 +47,9 @@ class DefineFigure(Verb):
 class _StagingVerb(Verb):
     """rig_light / move_light / place_prop / move_prop share one code path with shot staging."""
 
+    # Setup verbs replace an earlier step for the same id; moves add to it.
+    replaces_by_id = False
+
     def __init__(self, stager: ShotStager, fs: Filesystem):
         self.stager = stager
         self.fs = fs
@@ -63,16 +68,19 @@ class _StagingVerb(Verb):
         production.scene(scene_id)
         if production.scenes[scene_id].locked:
             raise VerbError(f"scene {scene_id} is locked")
-        step = {"do": {self.name: {k: v for k, v in params.items() if k != "scene"}}}
+        body = {k: v for k, v in params.items() if k != "scene"}
         shots = production.shots_in(scene_id)
         for shot in shots:
+            step = {"do": {self.name: copy.deepcopy(body)}}
             staging = shot.staging or []
             replaced = False
-            for i, existing in enumerate(staging):
-                old = existing.get("do", {}).get(self.name)
-                if old is not None and old.get("id") == params.get("id"):
-                    staging[i] = step
-                    replaced = True
+            if self.replaces_by_id:
+                # Re-rigging a lamp or re-placing a prop swaps the earlier setup in place.
+                for i, existing in enumerate(staging):
+                    old = existing.get("do", {}).get(self.name)
+                    if old is not None and old.get("id") == params.get("id"):
+                        staging[i] = step
+                        replaced = True
             if not replaced:
                 staging.append(step)
             shot.staging = staging
@@ -85,6 +93,7 @@ class _StagingVerb(Verb):
 
 
 class RigLight(_StagingVerb):
+    replaces_by_id = True
     name = "rig_light"
     summary = "Place a lamp (flame, electric, colored, wash) and the depth bands it casts."
 
@@ -103,6 +112,7 @@ class MoveLight(_StagingVerb):
 
 
 class PlaceProp(_StagingVerb):
+    replaces_by_id = True
     name = "place_prop"
     summary = "Put a figure on stage at a depth band, cast by the listed lamps."
 
