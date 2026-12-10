@@ -135,3 +135,15 @@ def test_spotlight_cone_cuts_off_outside_its_beam():
     inside = stage.light_falloff(light, 0, np.array(150.0), np.array(0.0))
     outside = stage.light_falloff(light, 0, np.array(300.0), np.array(0.0))
     assert inside > 0.9 and outside == 0
+
+
+def test_rod_shows_below_the_puppet_but_not_in_its_measured_extent():
+    spec = {"id": "calf", "parts": [{"name": "body", "outline": [(-5, 4), (5, 4), (5, 10), (-5, 10)]}],
+            "rods": [{"part": "body", "at": [0, 4], "length": 30, "width": 1}]}
+    stage = Stage(300, BANDS, SeededNoise())
+    stage.rig_light("K", "electric", position_cm=[0, 0, 300], bands=["D0"])
+    stage.place_prop("calf", figure_from_spec(spec), "D0", lights=["K"])
+    geom = stage.shadow("calf", "K", 0)
+    assert "rod0" in geom.parts
+    rod_ys = [y for _, y in geom.parts["rod0"][0]]
+    assert min(rod_ys) == pytest.approx(-26) and geom.bbox[1] == pytest.approx(4)

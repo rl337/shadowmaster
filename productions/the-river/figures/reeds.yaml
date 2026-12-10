@@ -1,0 +1,87 @@
+id: reeds
+material: opaque_hide
+note: Foreground marsh reeds with cattail heads.
+parts:
+- name: reed0
+  outline:
+  - [-10.6, 0]
+  - [-9.4, 0]
+  - [-12.6, 22]
+  - [-13.4, 22]
+- name: head0
+  outline:
+  - [-14, 16]
+  - [-12, 16]
+  - [-12.1, 21]
+  - [-13.9, 21]
+  parent: reed0
+- name: reed1
+  outline:
+  - [-6.6, 0]
+  - [-5.4, 0]
+  - [-6.6, 26]
+  - [-7.4, 26]
+  parent: reed0
+- name: head1
+  outline:
+  - [-8, 20]
+  - [-6, 20]
+  - [-6.1, 25]
+  - [-7.9, 25]
+  parent: reed0
+- name: reed2
+  outline:
+  - [-2.6, 0]
+  - [-1.4, 0]
+  - [0.4, 18]
+  - [-0.4, 18]
+  parent: reed0
+- name: head2
+  outline:
+  - [-1, 12]
+  - [1, 12]
+  - [0.9, 17]
+  - [-0.9, 17]
+  parent: reed0
+- name: reed3
+  outline:
+  - [1.4, 0]
+  - [2.6, 0]
+  - [3.4, 28]
+  - [2.6, 28]
+  parent: reed0
+- name: head3
+  outline:
+  - [2, 22]
+  - [4, 22]
+  - [3.9, 27]
+  - [2.1, 27]
+  parent: reed0
+- name: reed4
+  outline:
+  - [5.4, 0]
+  - [6.6, 0]
+  - [10.4, 21]
+  - [9.6, 21]
+  parent: reed0
+- name: head4
+  outline:
+  - [9, 15]
+  - [11, 15]
+  - [10.9, 20]
+  - [9.1, 20]
+  parent: reed0
+- name: reed5
+  outline:
+  - [9.4, 0]
+  - [10.6, 0]
+  - [12.4, 24]
+  - [11.6, 24]
+  parent: reed0
+- name: head5
+  outline:
+  - [11, 18]
+  - [13, 18]
+  - [12.9, 23]
+  - [11.1, 23]
+  parent: reed0

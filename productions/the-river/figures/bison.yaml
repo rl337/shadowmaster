@@ -1,0 +1,60 @@
+id: bison
+material: opaque_hide
+note: 'Foreground rod puppet: a bison, humped shoulders. Feet at y=0.'
+parts:
+- name: body
+  outline:
+  - [-16, 9]
+  - [-17, 15]
+  - [-14, 18]
+  - [-2, 19]
+  - [4, 24]
+  - [10, 24]
+  - [14, 21]
+  - [17, 16]
+  - [18, 12]
+  - [15, 10]
+  - [12, 8]
+  - [6, 7]
+  - [-12, 8]
+- name: leg0
+  outline:
+  - [-14.2, 0]
+  - [-11.8, 0]
+  - [-11.8, 10]
+  - [-14.2, 10]
+  parent: body
+- name: leg1
+  outline:
+  - [-10.2, 0]
+  - [-7.8, 0]
+  - [-7.8, 10]
+  - [-10.2, 10]
+  parent: body
+- name: leg2
+  outline:
+  - [5.8, 0]
+  - [8.2, 0]
+  - [8.2, 10]
+  - [5.8, 10]
+  parent: body
+- name: leg3
+  outline:
+  - [9.8, 0]
+  - [12.2, 0]
+  - [12.2, 10]
+  - [9.8, 10]
+  parent: body
+- name: horn
+  outline:
+  - [14, 21]
+  - [16, 23]
+  - [17, 22]
+  - [15, 20]
+  parent: body
+rods:
+- part: body
+  kind: main
+  at: [-1, 8]
+  length: 60
+  width: 0.8

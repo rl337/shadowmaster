@@ -350,6 +350,10 @@ class Stage:
             parts[name] = (o, [proj(h) for h in holes])
             xs += [p[0] for p in o]
             ys += [p[1] for p in o]
+        for i, rod in enumerate(prop.figure.rods):
+            stick = rod.outline()
+            if stick:  # the operator's stick shows wherever nothing else covers it (e.g. between the legs)
+                parts[f"rod{i}"] = (proj(stick), [])
         comps = [(c, optics.penumbra(2 * c.radius_cm, lamp[2], d)) for c in light.components(lamp[2])]
         return ShadowGeom(prop_id, light_id, parts, optics.scale(lamp[2], d),
                           optics.penumbra(light.size_cm, lamp[2], d), (min(xs), min(ys), max(xs), max(ys)), comps)

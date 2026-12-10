@@ -1,0 +1,44 @@
+id: heron
+material: opaque_hide
+note: 'Foreground rod puppet: a heron wading. Feet at y=0.'
+parts:
+- name: body
+  outline:
+  - [-7, 14]
+  - [-4, 18]
+  - [3, 19]
+  - [6, 17]
+  - [5, 14]
+  - [-2, 13]
+- name: neck
+  outline:
+  - [4, 17]
+  - [6, 24]
+  - [8, 28]
+  - [11, 28.5]
+  - [16, 27.5]
+  - [11, 27]
+  - [8, 26]
+  - [6, 21]
+  - [6, 17]
+  parent: body
+- name: leg0
+  outline:
+  - [-1.4, 0]
+  - [-0.6, 0]
+  - [0, 14]
+  - [-0.8, 14]
+  parent: body
+- name: leg1
+  outline:
+  - [1.6, 0]
+  - [2.4, 0]
+  - [2.2, 14]
+  - [1.4, 14]
+  parent: body
+rods:
+- part: body
+  kind: main
+  at: [-3, 13]
+  length: 60
+  width: 0.6

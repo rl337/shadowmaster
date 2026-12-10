@@ -36,3 +36,5 @@ parts:
   - [-1.5, -5]
   parent: body
   pivot: [1, 1]
+rods:
+- {part: body, kind: main, at: [0, 4], length: 60, width: 0.6}

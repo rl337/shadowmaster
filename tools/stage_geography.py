@@ -38,26 +38,57 @@ FAR_Y = -54.6         # the far range sits higher (on the screen), so it peeks o
 FAR_DRIFT_CM = 36     # and drifts about half as far as the near terrain: parallax
 
 # Everything that casts a shadow stands behind the overhead projectors (OHP_Z), so the projectors'
-# beams never pass a puppet on their way to the screen: no double shadows. The key is a tight
-# spotlight far back; the cut-outs are made smaller in proportion so they print the same size.
-K_Z = 750             # key spotlight distance behind the screen
-NEAR_BAND = "D5"      # near terrain and turkeys: just behind the projector line
-NEAR_D = 340
-W_Z = 750             # soft wash, beside the key: same magnification, so no second offset shadow
-FAR_BAND = "D6"       # the far range, near the wash
-FAR_D = 450
+# beams never pass a puppet on their way to the screen: no double shadows. The key K and the wash W are
+# tight spotlights side by side far back (equal magnification, so no offset second shadows); cut-outs are
+# made smaller in proportion so they print at their design size. Three layers:
+#   foreground (D5): ground line and rod puppets, block K, W and the fill E -> black and sharp, drift fastest
+#   near background (D6): each place's terrain, blocks K -> only the cool fill E reaches it: mid grey
+#   far background (D7): the distant range, blocks W (soft) -> K and E fill it: pale and blurred, slowest
+K_Z = W_Z = 750
+FG_BAND, FG_D = "D5", 330
+MID_BAND, MID_D = "D6", 390
+FAR_BAND, FAR_D = "D7", 480
+GROUND_Y = -100       # the foreground ground line on the screen
+FG_DRIFT_CM = 110     # foreground drifts furthest: parallax
 OLD_NEAR = 300 / (300 - 10)  # the screen size the terrain was designed for (10 cm off the cloth, lamp at 300)
-NEAR_SCALE = OLD_NEAR * (K_Z - NEAR_D) / K_Z
+MID_SCALE = OLD_NEAR * (K_Z - MID_D) / K_Z
 FAR_SCALE = (350 / 240) * (W_Z - FAR_D) / W_Z
+FG_SIZE = 1.8                  # foreground figures print this many times their drawn size
+FG_SCALE = FG_SIZE * (K_Z - FG_D) / K_Z
+FG_LIGHTS = ["K", "W", "E"]
+FEET = {"turkey": -4.0}      # figures whose feet are not at y=0
+# Tall pieces are cut smaller so they stay under the projector cards' edge (above it the map light washes them).
+FG_FIT = {"pine": 0.6, "windmill": 0.48, "barn": 0.85}
+
+# Foreground pieces for each place's terrain: (figure, x offset on the screen from the drifting centre).
+FOREGROUND = {
+    "idaho_sawtooth": [("pine", -150), ("pine", -105), ("deer", 25), ("pine", 150)],
+    "glacier_peaks": [("pine", -160), ("deer", -20), ("pine", 120), ("pine", 165)],
+    "new_york_hills": [("fence", -120), ("cow", -40), ("barn", 70), ("fence", 165)],
+    "allegheny_ridges_wide": [("pine", -170), ("pine", -125), ("deer", 95), ("pine", 160)],
+    "minnesota_pines": [("pine", -165), ("pine", -120), ("deer", -20), ("pine", 105), ("pine", 150)],
+    "gulf_delta": [("reeds", -150), ("heron", -70), ("reeds", 20), ("reeds", 120), ("heron", 165)],
+    "streams_wide": [("cow", -120), ("cow", -60), ("fence", 30), ("windmill", 140)],
+    "badlands_bison": [("bison", -130), ("bison", -50), ("bison", 60), ("bison", 140)],
+    "high_plains": [("windmill", -130), ("cow", -30), ("fence", 70), ("cow", 150)],
+    "prairie_farm": [("barn", -130), ("fence", -30), ("cow", 60), ("windmill", 150)],
+    "river_bluffs": [("pine", -150), ("deer", -60), ("pine", 110), ("reeds", 165)],
+}
+
+
+def at(screen_cm, depth_cm, lamp_z=K_Z):
+    """Where to stand a cut-out so its shadow lands at ``screen_cm`` (the lamps are on axis)."""
+    return round(screen_cm * (lamp_z - depth_cm) / lamp_z, 2)
 
 
 def near(screen_cm):
-    """Where to stand a near cut-out so its shadow lands at ``screen_cm`` (the key is on axis)."""
-    return round(screen_cm * (K_Z - NEAR_D) / K_Z, 2)
+    return at(screen_cm, MID_D)
 
 
 def far(screen_cm):
-    return round(screen_cm * (W_Z - FAR_D) / W_Z, 2)
+    return at(screen_cm, FAR_D, W_Z)
+
+
 SCENES = ("s02", "s03")
 
 
@@ -102,29 +133,45 @@ def main(root: Path) -> None:
         choreography, prop_ids = [], []
         for i, (pid, terrain, first, last) in enumerate(segments):
             direction = -1 if i % 2 == 0 else 1            # first place drifts right to left, the next left to right
-            x0, x1 = near(-direction * DRIFT_CM), near(direction * DRIFT_CM)
             opening = i == 0 and first == lines[0]
-            choreography.append(step("place_prop", id=pid, figure=terrain, band=NEAR_BAND, x_cm=x0,
-                                     y_cm=near(LAND_Y), scale=round(NEAR_SCALE, 4),
-                                     lights=["K", "W"], opacity=1.0 if opening else 0.0))
-            if not opening:
-                choreography.append(step("fade_prop", id=pid, to=1.0, start=f"{first}.start-{FADE_S}s",
-                                         end=f"{first}.start"))
-            choreography.append(step("move_prop", id=pid, path=[[x0, near(LAND_Y)], [x1, near(LAND_Y)]],
-                                     start=f"{first}.start-{FADE_S}s", end=f"{last}.end+{FADE_S}s"))
-            if i + 1 < len(segments):
-                nxt = segments[i + 1][2]
-                choreography.append(step("fade_prop", id=pid, to=0.0, start=f"{nxt}.start-{FADE_S}s",
-                                         end=f"{nxt}.start"))
-            prop_ids.append(pid)
-            new_props[pid] = terrain
+            window = dict(start=f"{first}.start-{FADE_S}s", end=f"{last}.end+{FADE_S}s")
+            nxt = segments[i + 1][2] if i + 1 < len(segments) else None
+            # The place's terrain (near background) and its foreground pieces, which drift further: parallax.
+            pieces = [(pid, terrain, MID_BAND, MID_D, MID_SCALE, ["K"], 0.0, DRIFT_CM, LAND_Y)]
+            for k, (fig, off) in enumerate(FOREGROUND.get(terrain, [])):
+                fit = FG_FIT.get(fig, 1.0)
+                pieces.append((f"{pid}_{fig}{k}", fig, FG_BAND, FG_D, FG_SCALE * fit, FG_LIGHTS, off, FG_DRIFT_CM,
+                               GROUND_Y - FG_SIZE * fit * FEET.get(fig, 0.0)))
+            for prop, fig, band, depth, scale, lights, off, drift, y in pieces:
+                x0, x1 = at(off - direction * drift, depth), at(off + direction * drift, depth)
+                yy = at(y, depth)
+                choreography.append(step("place_prop", id=prop, figure=fig, band=band, x_cm=x0, y_cm=yy,
+                                         scale=round(scale, 4), lights=lights, opacity=1.0 if opening else 0.0))
+                if not opening:
+                    choreography.append(step("fade_prop", id=prop, to=1.0, start=f"{first}.start-{FADE_S}s",
+                                             end=f"{first}.start"))
+                choreography.append(step("move_prop", id=prop, path=[[x0, yy], [x1, yy]], **window))
+                if nxt:
+                    choreography.append(step("fade_prop", id=prop, to=0.0, start=f"{nxt}.start-{FADE_S}s",
+                                             end=f"{nxt}.start"))
+                prop_ids.append(prop)
+                new_props[prop] = (fig, band, lights)
+            # The ground line runs under every place and travels with the foreground.
+            g0, g1 = at(-direction * FG_DRIFT_CM, FG_D), at(direction * FG_DRIFT_CM, FG_D)
+            if i == 0:
+                choreography.append(step("place_prop", id="ground", figure="ground_strip", band=FG_BAND, x_cm=g0,
+                                         y_cm=at(GROUND_Y, FG_D), scale=round(FG_SCALE, 4), lights=FG_LIGHTS))
+                prop_ids.append("ground")
+                new_props["ground"] = ("ground_strip", FG_BAND, FG_LIGHTS)
+            choreography.append(step("move_prop", id="ground", path=[[g0, at(GROUND_Y, FG_D)], [g1, at(GROUND_Y, FG_D)]],
+                                     **window))
         if scene == "s02":
             lid = next(l for l in lines if (geo.get(l) or {}).get("places") == ["Allegheny Mountains"])
             choreography += [
-                step("place_prop", id="turkeys", figure="turkey", band=NEAR_BAND, x_cm=near(-260), y_cm=near(-58),
-                     scale=round(NEAR_SCALE, 4), lights=["K", "W"], opacity=0.0),
+                step("place_prop", id="turkeys", figure="turkey", band=FG_BAND, x_cm=at(-260, FG_D),
+                     y_cm=at(GROUND_Y + 4 * FG_SIZE, FG_D), scale=round(FG_SCALE, 4), lights=FG_LIGHTS, opacity=0.0),
                 step("fade_prop", id="turkeys", to=1.0, start=f"{lid}.start", end=f"{lid}.start+0.5s"),
-                step("move_prop", id="turkeys", path=[[near(-260), near(-58)], [near(260), near(-58)]], start=f"{lid}.start",
+                step("move_prop", id="turkeys", path=[[at(-260, FG_D), at(GROUND_Y + 4 * FG_SIZE, FG_D)], [at(260, FG_D), at(GROUND_Y + 4 * FG_SIZE, FG_D)]], start=f"{lid}.start",
                      end=f"{lid}.end+3s"),
             ]
             nxt = lines[lines.index(lid) + 1]
@@ -193,15 +240,19 @@ def main(root: Path) -> None:
             steps = [
                 # A tight spotlight: small source, its cone just covering the screen.
                 step("rig_light", id="K", kind="flame", position_cm=[0, 0, K_Z], radius_cm=0.6, back="spherical",
-                     beam_deg=36, beam_soft_deg=3, flicker_seed=7, intensity=0.9, bands=[NEAR_BAND], top_cut={"y_cm": -50, "soft_cm": 45, "floor": 0.3}),
+                     beam_deg=36, beam_soft_deg=3, flicker_seed=7, intensity=0.9, bands=[FG_BAND, MID_BAND], top_cut={"y_cm": -50, "soft_cm": 45, "floor": 0.3}),
                 *[step("rig_light", id=proj, kind="overhead", position_cm=[x, OHP_Y, OHP_Z], aim_cm=OHP_AIM,
                        radius_cm=4, back="spherical", bands=[], focus_blur_cm=1.2, slide="maps/basin.json",
                        slides=slides, show=first_sheet[proj], throw_width_cm=OHP_THROW,
                        slide_mask_bottom=OHP_CARD, intensity=0.0)
                   for proj, x in zip(PROJECTORS, OHP_X)],
                 # A big, dim, soft source close behind the far layer: its shadows are wide and pale.
+                # A cool fill beside them: the only light that reaches into the place terrain's shadow.
+                step("rig_light", id="E", kind="electric", position_cm=[0, 0, K_Z], radius_cm=0.8, back="black",
+                     beam_deg=36, beam_soft_deg=3, intensity=0.35, bands=[FG_BAND],
+                     top_cut={"y_cm": 0, "soft_cm": 40, "floor": 0.0}),
                 step("rig_light", id="W", kind="wash", position_cm=[0, 0, W_Z], radius_cm=4, back="black",
-                     intensity=0.8, bands=[NEAR_BAND, FAR_BAND], top_cut={"y_cm": -20, "soft_cm": 35, "floor": 0.0}),
+                     intensity=0.55, bands=[FG_BAND, FAR_BAND], top_cut={"y_cm": 0, "soft_cm": 40, "floor": 0.0}),
             ]
             shot_props = list(prop_ids)
             steps += choreography
@@ -216,19 +267,24 @@ def main(root: Path) -> None:
         # Scene props: the terrain set pieces this scene now uses.
         sp = next(s for s in props_doc["scenes"] if s["scene"] == scene)
         keep = []
-        keep.insert(0, {"id": "foothill", "prop": "Far range (background layer)", "band": FAR_BAND, "lights": ["W"],
+        keep.insert(0, {"id": "foothill", "prop": "Far range (far background)", "band": FAR_BAND, "lights": ["W"],
                         "motion": "drifts slowly across the whole scene; cast only by the soft wash W, so it is "
-                                  "big, blurred and grey behind the sharp black near terrain"})
+                                  "big, blurred and pale behind the grey terrain"})
         if scene == "s02":
-            keep.append({"id": "turkeys", "prop": "Turkeys", "band": NEAR_BAND, "lights": ["K", "W"],
-                         "motion": "walk the ridge crest during the Alleghenies line, then fade"})
-        for pid, terrain in new_props.items():
+            keep.append({"id": "turkeys", "prop": "Turkeys (rod puppets)", "band": FG_BAND, "lights": FG_LIGHTS,
+                         "motion": "walk the ground line during the Alleghenies line, then fade"})
+        for pid, (fig, band, lights) in new_props.items():
+            if pid == "ground":
+                keep.append({"id": pid, "prop": "Ground line with grass tufts (foreground floor)", "band": band,
+                             "lights": lights, "motion": "travels with the foreground drift under every place"})
+                continue
             first = pid.split("_")[1]
-            keep.append({"id": pid, "prop": f"Terrain: {terrain.replace('_', ' ')}", "band": NEAR_BAND, "lights": ["K", "W"],
+            kind = "Terrain" if band == MID_BAND else "Foreground"
+            keep.append({"id": pid, "prop": f"{kind}: {fig.replace('_', ' ')}", "band": band, "lights": lights,
                          "motion": f"fades in on {scene}.{first}, drifts sideways, fades out for the next place"})
         sp["props"] = keep
-        sp["lightPlan"] = ("K key flame, centred, on the near terrain; W big soft wash alone casts the far range "
-                           "(blurred, grey); overhead projectors O1 (stage left) and O2 (stage right) stand either side "
+        sp["lightPlan"] = ("K tight key spot and W soft wash side by side 750 cm back: the foreground blocks both "
+                           "(black), the place terrain only K (grey), the far range only W (pale, blurred); overhead projectors O1 (stage left) and O2 (stage right) stand either side "
                            "of K, each keystoned across the whole screen, and dissolve between stylized map sheets "
                            "(cities as landmarks), each named river or place traced in blue marker on an overlay.")
     lights = props_doc["stage"]["lights"]

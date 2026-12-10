@@ -91,6 +91,19 @@ smaller (`place_prop scale`) so they print the same size as before. Projectors g
 `slide_mask_bottom` (an opaque card held over the bottom of the glass, soft edge `slide_mask_soft_cm`)
 so the map stays off the near terrain.
 
+### Three layers and rod puppets (scenes 02-03)
+
+- Foreground (D5, 330 cm): a ground line along the bottom of the screen and rod puppets standing on it
+  (cattle, bison, deer, turkeys, heron; pines, fences, barns, windmills, reeds). They block K, W and the
+  cool fill E, so they print black and sharp, and drift furthest.
+- Near background (D6, 390 cm): each place's terrain. It blocks only K, so the fill E alone lights its
+  shadow: mid grey.
+- Far background (D7, 480 cm): the distant range, cast by the soft wash W: pale and blurred, slowest.
+
+A figure's `rods: [{part, at: [x, y], length, width}]` draws the operator's stick straight down from
+`at`; it shows wherever nothing else covers it, e.g. between an animal's legs. Rods are not counted in a
+shadow's measured extent.
+
 ### Layered shadows
 
 Depth alone puts the blurriest layer next to the lamp, where it is also the biggest and moves most when the

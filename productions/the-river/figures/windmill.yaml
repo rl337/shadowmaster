@@ -1,0 +1,58 @@
+id: windmill
+material: opaque_hide
+note: Foreground farm windmill on a lattice tower.
+parts:
+- name: tower
+  outline:
+  - [-6, 0]
+  - [-4.5, 0]
+  - [-0.6, 56]
+  - [0.6, 56]
+  - [4.5, 0]
+  - [6, 0]
+  - [1.2, 58]
+  - [-1.2, 58]
+- name: vane
+  outline:
+  - [0, 57]
+  - [14, 58.5]
+  - [18, 61]
+  - [14, 59.5]
+  - [0, 59]
+  parent: tower
+- name: blade0
+  outline:
+  - [0, 58]
+  - [10.6, 60.8]
+  - [9.6, 63.3]
+  parent: tower
+- name: blade1
+  outline:
+  - [0, 58]
+  - [2.8, 68.6]
+  - [0.2, 69.0]
+  parent: tower
+- name: blade2
+  outline:
+  - [0, 58]
+  - [-7.8, 65.8]
+  - [-9.4, 63.7]
+  parent: tower
+- name: blade3
+  outline:
+  - [0, 58]
+  - [-10.6, 55.2]
+  - [-9.6, 52.7]
+  parent: tower
+- name: blade4
+  outline:
+  - [0, 58]
+  - [-2.8, 47.4]
+  - [-0.2, 47.0]
+  parent: tower
+- name: blade5
+  outline:
+  - [0, 58]
+  - [7.8, 50.2]
+  - [9.4, 52.3]
+  parent: tower

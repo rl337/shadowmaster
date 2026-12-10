@@ -66,6 +66,17 @@ class Part:
 class Rod:
     part: str
     kind: str  # main | hand
+    at: Point | None = None   # where the stick meets the figure (figure coordinates); None = not drawn
+    length: float = 80.0      # how far the stick runs straight down from ``at``
+    width: float = 0.8        # stick thickness
+
+    def outline(self) -> list[Point] | None:
+        """The stick's silhouette: a thin bar from ``at`` straight down, held from below the stage."""
+        if self.at is None:
+            return None
+        x, y = self.at
+        w = self.width / 2
+        return [(x - w, y), (x + w, y), (x + w, y - self.length), (x - w, y - self.length)]
 
 
 @dataclass
@@ -154,7 +165,8 @@ def figure_from_spec(spec: dict) -> Figure:
     roots = [p for p in parts.values() if p.parent is None]
     if len(roots) != 1:
         raise PlanError(f"figure {fid}: expected one root part, found {len(roots)}")
-    rods = [Rod(r["part"], r.get("kind", "main")) for r in spec.get("rods", [])]
+    rods = [Rod(r["part"], r.get("kind", "main"), tuple(r["at"]) if r.get("at") else None,
+                float(r.get("length", 80.0)), float(r.get("width", 0.8))) for r in spec.get("rods", [])]
     for r in rods:
         if r.part not in parts:
             raise PlanError(f"figure {fid}: rod on missing part {r.part}")
