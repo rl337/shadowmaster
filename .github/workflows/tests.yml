@@ -2,7 +2,7 @@ name: Tests
 on: [pull_request, push]
 jobs:
   stories:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # pinned: a ubuntu-latest (26.04) runner came up without the Ubuntu archive, so apt had no ffmpeg
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
