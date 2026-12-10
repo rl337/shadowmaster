@@ -74,9 +74,11 @@
      "prop": "Turkeys",
      "band": "D1",
      "lights": [
-      "K"
+      "K",
+      "O1",
+      "W"
      ],
-     "motion": "walk along ridge crest"
+     "motion": "walk the ridge crest during the Alleghenies line, then fade"
     },
     {
      "id": "land_l01",

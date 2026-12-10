@@ -82,3 +82,9 @@ def test_layer_cast_by_its_own_soft_lamp_is_blurred_and_grey():
     near = frame[row, int((150 - 61) * k)]
     far = frame[row, int((150 + 60 * 350 / 240) * k)]
     assert near < 20 < far < frame[row, int(150 * k)]
+
+
+def test_size_override_sets_the_radius():
+    light = Stage(300, BANDS, SeededNoise()).rig_light("K", "electric", radius_cm=1)
+    light.size_cm = 6
+    assert light.radius_cm == 3

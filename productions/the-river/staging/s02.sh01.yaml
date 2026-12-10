@@ -241,6 +241,8 @@ steps:
       start: s02.l04.start
       end: s02.l04.end+3s
 - do:
+    fade_prop: {id: turkeys, to: 0.0, start: s02.l05.start-1.2s, end: s02.l05.start}
+- do:
     mark_slide:
       id: O1
       rivers: []

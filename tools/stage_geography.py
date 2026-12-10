@@ -96,6 +96,9 @@ def main(root: Path) -> None:
                 step("move_prop", id="turkeys", path=[[-260, -58], [260, -58]], start=f"{lid}.start",
                      end=f"{lid}.end+3s"),
             ]
+            nxt = lines[lines.index(lid) + 1]
+            choreography.append(step("fade_prop", id="turkeys", to=0.0, start=f"{nxt}.start-{FADE_S}s",
+                                     end=f"{nxt}.start"))
             prop_ids.append("turkeys")
         # Background layer: one far range for the whole scene, cast only by the soft wash.
         choreography[:0] = [
@@ -144,13 +147,13 @@ def main(root: Path) -> None:
 
         # Scene props: the terrain set pieces this scene now uses.
         sp = next(s for s in props_doc["scenes"] if s["scene"] == scene)
-        keep = [p for p in sp["props"] if p["id"] in ("foothill", "turkeys")]
-        keep = [p for p in keep if p["id"] != "foothill"]
+        keep = []
         keep.insert(0, {"id": "foothill", "prop": "Far range (background layer)", "band": "D3", "lights": ["W"],
                         "motion": "drifts slowly across the whole scene; cast only by the soft wash W, so it is "
                                   "big, blurred and grey behind the sharp black near terrain"})
-        if scene == "s02" and not any(p["id"] == "turkeys" for p in keep):
-            keep.append({"id": "turkeys", "prop": "Turkeys", "band": "D1", "lights": ["K", "O1", "W"], "motion": "walk the ridge crest"})
+        if scene == "s02":
+            keep.append({"id": "turkeys", "prop": "Turkeys", "band": "D1", "lights": ["K", "O1", "W"],
+                         "motion": "walk the ridge crest during the Alleghenies line, then fade"})
         for pid, terrain in new_props.items():
             first = pid.split("_")[1]
             keep.append({"id": pid, "prop": f"Terrain: {terrain.replace('_', ' ')}", "band": "D1", "lights": ["K", "O1", "W"],

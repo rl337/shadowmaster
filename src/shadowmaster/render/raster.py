@@ -89,8 +89,9 @@ class RasterRenderer(FrameRenderer):
             color = np.asarray(light.color, dtype=np.float32)
             if light.slide is not None:
                 # Focused projector: light lands only where the slide sends it.
+                # Its back still shapes the source the puppets see (penumbra), not where the light lands.
                 field = self.acetate.transmission(light.slide, t).astype(np.float32).copy()
-                comps = [(None, 1.0, field)]
+                comps = [(c, c.weight, field) for c in light.components(light.position(t)[2])]
             else:
                 comps = [(c, c.weight, stage.light_falloff(light, t, self.sx, self.sy, c).astype(np.float32)[..., None])
                          for c in light.components(light.position(t)[2])]
@@ -100,7 +101,7 @@ class RasterRenderer(FrameRenderer):
                     geom = stage.shadow(prop.id, light.id, t)
                     if geom is None:
                         continue
-                    penumbra = geom.components[index][1] if comp is not None else geom.penumbra_cm
+                    penumbra = geom.components[index][1]
                     m = self.mask(geom, penumbra_cm=penumbra)[..., None]
                     mat = prop.figure.material
                     opacity = mat.opacity * prop.opacity.at(t)

@@ -139,9 +139,16 @@ class AcetateRenderer:
                 r = 3.2 * self.k
                 d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=rgb + (255,), width=max(2, int(0.8 * self.k)))
                 d.text((cx + r * 1.2, cy - r), place["name"], font=self.font, fill=rgb + (255,))
-        layer = layer.filter(ImageFilter.GaussianBlur(max(0.1, slide.focus_cm / 2) * self.k))
+        # Blur premultiplied colour so soft stroke edges keep the marker's hue instead of going dark.
         marker = np.asarray(layer, dtype=np.float32) / 255.0
         alpha = marker[..., 3:4]
+        radius = max(0.1, slide.focus_cm / 2) * self.k
+        premult = np.concatenate([marker[..., :3] * alpha, alpha], axis=2)
+        blurred = np.stack([np.asarray(Image.fromarray((premult[..., c] * 255).astype(np.uint8))
+                                       .filter(ImageFilter.GaussianBlur(radius)), dtype=np.float32) / 255.0
+                            for c in range(4)], axis=2)
+        alpha = blurred[..., 3:4]
+        marker = np.concatenate([blurred[..., :3] / np.maximum(alpha, 1e-4), alpha], axis=2)
         # A transparent marker filters the light: inside a stroke, only the marker colour passes.
         filtered = base * (1 - alpha) + base * marker[..., :3] * alpha
         return filtered

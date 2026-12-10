@@ -118,6 +118,10 @@ class Light:
     def size_cm(self) -> float:
         return 2 * self.radius_cm
 
+    @size_cm.setter
+    def size_cm(self, diameter: float) -> None:
+        self.radius_cm = diameter / 2
+
     def components(self, lamp_z: float) -> list[Component]:
         r = self.radius_cm
         if self.back == "spherical":
