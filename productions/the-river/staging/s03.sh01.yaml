@@ -506,6 +506,13 @@ steps:
       start: s03.l02.start
 - do:
     mark_slide:
+      id: O2
+      slide: west
+      rivers: [yellowstone, milk, white, cheyenne]
+      color: '#7b98c8'
+      start: s03.l02.start
+- do:
+    mark_slide:
       id: O1
       slide: west
       rivers: [cannonball, musselshell, james, sioux]
@@ -516,6 +523,13 @@ steps:
 - do:
     mark_slide:
       id: O1
+      slide: west
+      rivers: [cannonball, musselshell, james, sioux]
+      color: '#7b98c8'
+      start: s03.l03.start
+- do:
+    mark_slide:
+      id: O2
       slide: west
       rivers: [cannonball, musselshell, james, sioux]
       color: '#7b98c8'
@@ -539,12 +553,26 @@ steps:
 - do:
     mark_slide:
       id: O2
+      slide: west
+      rivers: [judith, grand, osage, platte]
+      color: '#7b98c8'
+      start: s03.l04.start
+- do:
+    mark_slide:
+      id: O2
       slide: north
       rivers: [skunk, salt, black, minnesota]
       places: []
       color: '#1f5fff'
       start: s03.l04.start
       end: s03.l05.start
+- do:
+    mark_slide:
+      id: O1
+      slide: north
+      rivers: [skunk, salt, black, minnesota]
+      color: '#7b98c8'
+      start: s03.l05.start
 - do:
     mark_slide:
       id: O2
@@ -561,6 +589,13 @@ steps:
       color: '#1f5fff'
       start: s03.l05.start
       end: s03.l06.start
+- do:
+    mark_slide:
+      id: O1
+      slide: north
+      rivers: [rock, illinois, kankakee]
+      color: '#7b98c8'
+      start: s03.l06.start
 - do:
     mark_slide:
       id: O2
@@ -586,6 +621,13 @@ steps:
       start: s03.l07.start
 - do:
     mark_slide:
+      id: O2
+      slide: east
+      rivers: [allegheny, monongahela, kanawha, muskingum]
+      color: '#7b98c8'
+      start: s03.l07.start
+- do:
+    mark_slide:
       id: O1
       slide: east
       rivers: [miami, wabash, licking, green]
@@ -596,6 +638,13 @@ steps:
 - do:
     mark_slide:
       id: O1
+      slide: east
+      rivers: [miami, wabash, licking, green]
+      color: '#7b98c8'
+      start: s03.l08.start
+- do:
+    mark_slide:
+      id: O2
       slide: east
       rivers: [miami, wabash, licking, green]
       color: '#7b98c8'
@@ -619,12 +668,26 @@ steps:
 - do:
     mark_slide:
       id: O2
+      slide: east
+      rivers: [cumberland, kentucky, tennessee]
+      color: '#7b98c8'
+      start: s03.l09.start
+- do:
+    mark_slide:
+      id: O2
       slide: south
       rivers: [ouachita, wichita, red, yazoo]
       places: []
       color: '#1f5fff'
       start: s03.l09.start
       end: s03.l10.start
+- do:
+    mark_slide:
+      id: O1
+      slide: south
+      rivers: [ouachita, wichita, red, yazoo]
+      color: '#7b98c8'
+      start: s03.l10.start
 - do:
     mark_slide:
       id: O2
@@ -651,12 +714,26 @@ steps:
 - do:
     mark_slide:
       id: O2
+      slide: west
+      rivers: [missouri]
+      color: '#7b98c8'
+      start: s03.l11.start
+- do:
+    mark_slide:
+      id: O2
       slide: east
       rivers: [ohio]
       places: [alleghenies]
       color: '#1f5fff'
       start: s03.l11.start
       end: s03.l12.start
+- do:
+    mark_slide:
+      id: O1
+      slide: east
+      rivers: [ohio]
+      color: '#7b98c8'
+      start: s03.l12.start
 - do:
     mark_slide:
       id: O2
@@ -682,6 +759,13 @@ steps:
       start: s03.l13.start
 - do:
     mark_slide:
+      id: O2
+      slide: south
+      rivers: [arkansas]
+      color: '#7b98c8'
+      start: s03.l13.start
+- do:
+    mark_slide:
       id: O1
       slide: south
       rivers: [red]
@@ -699,12 +783,26 @@ steps:
 - do:
     mark_slide:
       id: O2
+      slide: south
+      rivers: [red]
+      color: '#7b98c8'
+      start: s03.l14.start
+- do:
+    mark_slide:
+      id: O2
       slide: north
       rivers: [mississippi]
       places: [minnesota]
       color: '#1f5fff'
       start: s03.l14.start
       end: s03.l15.start
+- do:
+    mark_slide:
+      id: O1
+      slide: north
+      rivers: [mississippi]
+      color: '#7b98c8'
+      start: s03.l15.start
 - do:
     mark_slide:
       id: O2

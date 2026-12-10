@@ -156,8 +156,10 @@ def main(root: Path) -> None:
             choreography.append(step("mark_slide", id=proj, slide=sheet, rivers=rivers, places=m.get("places") or [],
                                      color=BLUE, start=f"{lid}.start", end=f"{nxt}.start" if nxt else None))
             if scene == "s03" and rivers != "all" and rivers and nxt:
-                choreography.append(step("mark_slide", id=proj, slide=sheet, rivers=rivers, color=FADED,
-                                         start=f"{nxt}.start"))
+                # The lighter overlay stays with its map sheet, whichever projector the sheet goes on next.
+                for other in PROJECTORS:
+                    choreography.append(step("mark_slide", id=other, slide=sheet, rivers=rivers, color=FADED,
+                                             start=f"{nxt}.start"))
 
         for n, shot in enumerate(shots):
             steps = [

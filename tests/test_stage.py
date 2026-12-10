@@ -65,3 +65,16 @@ def test_terrain_moves_continuously_across_a_shot_boundary(tmp_path):
             other = start_b.props[pid]
             assert abs(prop.x.at(t) - other.x.at(0)) < 1.0
             assert abs(prop.opacity.at(t) - other.opacity.at(0)) < 0.1
+
+
+def test_litany_traces_follow_their_sheet_to_either_projector(tmp_path):
+    reg = registry(PreviewConfig)
+    session = Session(tmp_path, [REPO])
+    reg.call(session, "load_production", {"path": "productions/the-river"})
+    shot = session.production.shots["s03.sh03"]
+    faded = {}
+    for s in shot.staging:
+        m = s["do"].get("mark_slide")
+        if m and m.get("color") == "#7b98c8":
+            faded.setdefault((m["slide"], tuple(m["rivers"])), set()).add(m["id"])
+    assert faded and all(ids == {"O1", "O2"} for ids in faded.values())
