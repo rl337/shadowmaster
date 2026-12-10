@@ -178,7 +178,7 @@ class MeasureShadow(Verb):
             return {"prop_id": prop.id, "light_id": params["light_id"], "present": False}
         left, bottom, right, top = self.ruler.extent(geom)
         fx0, fy0, fx1, fy1 = prop.figure.bounds()
-        scale = (top - bottom) / (fy1 - fy0)
+        scale = (top - bottom) / ((fy1 - fy0) * prop.scale)
         lamp = stage.lights[params["light_id"]].position(t)
         expected = optics.scale(lamp[2], prop.depth_cm)
         result = {

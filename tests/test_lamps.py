@@ -115,3 +115,23 @@ def test_slide_change_holds_from_before_the_shot():
     assert tray.showing(0).name == "b"
     with pytest.raises(PlanError):
         tray.show("c", 0)
+
+
+def test_a_prop_behind_a_lamp_casts_no_shadow_from_it():
+    stage = Stage(300, {"D1": 10.0, "D5": 340.0}, SeededNoise())
+    stage.rig_light("O", "electric", position_cm=[110, 0, 300])
+    stage.rig_light("K", "electric", position_cm=[0, 0, 750])
+    stage.place_prop("p", figure_from_spec(BUILTIN_FIGURES["test_card_20cm"]), "D5", lights=["O", "K"], scale=0.5)
+    assert stage.shadow("p", "O", 0) is None
+    geom = stage.shadow("p", "K", 0)
+    assert geom is not None and geom.scale == pytest.approx(750 / 410)
+    ys = [y for o, _ in geom.parts.values() for _, y in o]
+    assert max(ys) - min(ys) == pytest.approx(20 * 0.5 * 750 / 410)
+
+
+def test_spotlight_cone_cuts_off_outside_its_beam():
+    stage = Stage(300, BANDS, SeededNoise())
+    light = stage.rig_light("K", "electric", position_cm=[0, 0, 750], beam_deg=36, beam_soft_deg=2)
+    inside = stage.light_falloff(light, 0, np.array(150.0), np.array(0.0))
+    outside = stage.light_falloff(light, 0, np.array(300.0), np.array(0.0))
+    assert inside > 0.9 and outside == 0

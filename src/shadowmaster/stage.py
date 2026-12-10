@@ -113,6 +113,8 @@ class Light:
     reflector_radius_cm: float = 12.0
     reflectivity: float = 0.85
     focal_cm: float = 4.0
+    beam_deg: float | None = None  # spotlight: full cone angle of the beam (None = an open lamp)
+    beam_soft_deg: float = 3.0     # how gradually the spot's edge falls off
 
     @property
     def size_cm(self) -> float:
@@ -158,6 +160,7 @@ class PlacedProp:
     angles: dict[str, float] = field(default_factory=dict)
     visible: list[tuple[int, int]] | None = None  # sample windows when on stage
     opacity: Track = field(default_factory=lambda: Track(1.0))  # 0 = faded out entirely
+    scale: float = 1.0  # size of this cut-out relative to the figure as drawn (a smaller copy for a deep band)
 
     def on_stage(self, t: int) -> bool:
         if self.opacity.at(t) <= 0.001:
@@ -196,7 +199,8 @@ class Stage:
                   color: str | None = None,
                   intensity: float | None = None, flicker_seed: int | None = None, bands=None,
                   slide_doc: dict | None = None, slides: dict | None = None, show: str | None = None,
-                  throw_width_cm: float = 480.0, aim_cm=None,
+                  throw_width_cm: float = 480.0, aim_cm=None, beam_deg: float | None = None,
+                  beam_soft_deg: float = 3.0, slide_mask_bottom: float = 0.0, slide_mask_soft_cm: float = 25.0,
                   top_cut: dict | None = None, **_) -> Light:
         if kind not in LIGHT_KINDS:
             raise PlanError(f"unknown light kind {kind}")
@@ -228,11 +232,12 @@ class Stage:
 
             slide = build_tray(slide_doc, slides, show, throw_width_cm=float(throw_width_cm),
                                focus_cm=float(focus_blur_cm), edge_cm=float(slide_edge_cm),
-                               vignette=float(slide_vignette))
+                               vignette=float(slide_vignette), mask_bottom=float(slide_mask_bottom),
+                               mask_soft_cm=float(slide_mask_soft_cm))
         light = Light(id, kind, _hex(color or default_color), float(radius_cm), bands,
                       (flicker_seed if flicker_seed is not None else 1) if flickers else None, tracks, slide,
                       dict(top_cut) if top_cut else None, back, float(reflector_radius_cm), float(reflectivity),
-                      float(focal_cm))
+                      float(focal_cm), None if beam_deg is None else float(beam_deg), float(beam_soft_deg))
         self.lights[id] = light
         return light
 
@@ -247,11 +252,14 @@ class Stage:
         return light
 
     def place_prop(self, id: str, figure: Figure, band: str, x_cm: float = 0.0, y_cm: float = 0.0,
-                   lights=None, visible=None, opacity: float = 1.0, **_) -> PlacedProp:
+                   lights=None, visible=None, opacity: float = 1.0, scale: float = 1.0, **_) -> PlacedProp:
         if band not in self.bands:
             raise PlanError(f"prop {id}: unknown band {band}")
+        if scale <= 0:
+            raise PlanError(f"prop {id}: scale must be positive")
         prop = PlacedProp(id, figure, band, self.bands[band], list(lights or self.lights), Track(x_cm), Track(y_cm),
-                          visible=[tuple(v) for v in visible] if visible else None, opacity=Track(float(opacity)))
+                          visible=[tuple(v) for v in visible] if visible else None, opacity=Track(float(opacity)),
+                          scale=float(scale))
         self.props[id] = prop
         return prop
 
@@ -331,11 +339,13 @@ class Stage:
             return None
         lamp = light.position(t)
         d = prop.depth_cm
-        ox, oy = prop.x.at(t), prop.y.at(t)
+        if d >= lamp[2]:
+            return None  # the prop stands behind this lamp: its light never reaches it on the way to the screen
+        ox, oy, s = prop.x.at(t), prop.y.at(t), prop.scale
         parts = {}
         xs, ys = [], []
         for name, (outline, holes) in prop.figure.posed(prop.angles).items():
-            proj = lambda pts: [optics.project((ox + px, oy + py), d, lamp) for px, py in pts]  # noqa: E731
+            proj = lambda pts: [optics.project((ox + s * px, oy + s * py), d, lamp) for px, py in pts]  # noqa: E731
             o = proj(outline)
             parts[name] = (o, [proj(h) for h in holes])
             xs += [p[0] for p in o]
@@ -355,6 +365,11 @@ class Stage:
             fall = np.exp(-r2 / (2 * sigma * sigma))
         else:
             fall = (z * z / (z * z + r2)) ** 1.5
+        if light.beam_deg:
+            # A spotlight's cone: full inside half the beam angle, gone a little outside it.
+            off = np.degrees(np.arctan(np.sqrt(r2) / z))
+            edge = (off - light.beam_deg / 2) / max(1e-6, light.beam_soft_deg) + 0.5
+            fall = fall * (1 - np.clip(edge, 0, 1))
         if light.top_cut:
             # A barn door above the beam: light fades to ``floor`` over ``soft_cm`` above ``y_cm``.
             cut = light.top_cut

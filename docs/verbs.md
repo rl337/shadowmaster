@@ -9,7 +9,7 @@ The verb layer is the programmatic interface for producing shows. Each verb is a
 | built | `define_figure` | id, parts[], joints[], rods[], material | Create a puppet or prop from silhouettes, joints, rod points and hide material. | figure_id, part_count, joint_count |
 | built | `rig_light` | id, kind (flame, electric, colored, wash, overhead), position_cm, radius_cm, back (black, spherical, parabolic), reflector_radius_cm, reflectivity, focal_cm, color, flicker_seed, bands[] | Place a light rig and the depth bands it casts. | light_id, bands |
 | built | `move_light` | id, move (dolly, truck, pedestal, pan, tilt, intensity; orbit planned), from, to, start, end, easing | Animate a light rig like a camera. | light_id, keyframes |
-| built | `place_prop` | id, figure, band, x_cm, y_cm, lights[] | Put a figure on stage at a depth band. | prop_id, depth_cm |
+| built | `place_prop` | id, figure, band, x_cm, y_cm, scale (a smaller or larger cut-out of the figure), lights[] | Put a figure on stage at a depth band. | prop_id, depth_cm |
 | built | `move_prop` | id, path, start, end, easing | rod_tip paths | Move a prop, or drive an articulated figure by its rods. | prop_id, keyframes |
 | planned | `draw_laser` | id, path, text or map, color, start, end, sync | Draw front-laser paths, lettering or the growing basin map. | laser_id, strokes |
 | planned | `cue_sound` | line_id | beat, kind, part | Compile a sound cue into a submediant note. | note_id, frame |
@@ -79,6 +79,17 @@ with the lamp `L` cm away. What sits behind the source is `back`:
   and every shadow gets a hard core (from the source) inside a soft halo (from the dish mouth).
 
 `intensity` is the brightness at the hot spot, so changing the back changes beam shape and softness, not exposure.
+### No incidental shadows
+
+A lamp only shadows props standing between it and the screen. Overhead projectors stand in front of
+the puppets (closer to the screen), so their beams never cross a puppet and never cast a second,
+offset shadow. In scenes 02-03 the key K is a tight spotlight 750 cm back (`radius_cm: 0.6`,
+`beam_deg: 36`, a cone that just covers the screen), the near terrain stands at D5 (340 cm, behind
+the projector line) and the far range at D6 (450 cm) by the wash W at 900 cm. The cut-outs are made
+smaller (`place_prop scale`) so they print the same size as before. Projectors get
+`slide_mask_bottom` (an opaque card held over the bottom of the glass, soft edge `slide_mask_soft_cm`)
+so the map stays off the near terrain.
+
 ### Layered shadows
 
 Depth alone puts the blurriest layer next to the lamp, where it is also the biggest and moves most when the

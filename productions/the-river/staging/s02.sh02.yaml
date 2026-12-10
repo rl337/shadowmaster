@@ -7,14 +7,14 @@ steps:
     rig_light:
       id: K
       kind: flame
-      position_cm: [0, 0, 300]
-      radius_cm: 3
-      back: parabolic
-      reflector_radius_cm: 18
-      focal_cm: 4
+      position_cm: [0, 0, 750]
+      radius_cm: 0.6
+      back: spherical
+      beam_deg: 36
+      beam_soft_deg: 3
       flicker_seed: 7
       intensity: 0.9
-      bands: [D0, D1, D2, D3]
+      bands: [D5]
       top_cut: {y_cm: -50, soft_cm: 45, floor: 0.3}
 - do:
     rig_light:
@@ -24,7 +24,7 @@ steps:
       aim_cm: [0, 15]
       radius_cm: 4
       back: spherical
-      bands: [D1]
+      bands: []
       focus_blur_cm: 1.2
       slide: maps/basin.json
       slides:
@@ -45,6 +45,7 @@ steps:
           span_deg: 36
       show: west
       throw_width_cm: 520
+      slide_mask_bottom: 0.36
       intensity: 0.0
 - do:
     rig_light:
@@ -54,7 +55,7 @@ steps:
       aim_cm: [0, 15]
       radius_cm: 4
       back: spherical
-      bands: [D1]
+      bands: []
       focus_blur_cm: 1.2
       slide: maps/basin.json
       slides:
@@ -75,48 +76,51 @@ steps:
           span_deg: 36
       show: east
       throw_width_cm: 520
+      slide_mask_bottom: 0.36
       intensity: 0.0
 - do:
     rig_light:
       id: W
       kind: wash
-      position_cm: [0, -40, 350]
-      radius_cm: 10
+      position_cm: [0, 0, 900]
+      radius_cm: 5
       back: black
       intensity: 0.8
-      bands: [D1, D3]
+      bands: [D5, D6]
       top_cut: {y_cm: -20, soft_cm: 35, floor: 0.0}
 - do:
     place_prop:
       id: foothill
       figure: foothill_ridge
-      band: D3
-      x_cm: 25
-      y_cm: -50
+      band: D6
+      x_cm: 18.0
+      y_cm: -27.3
+      scale: 0.7292
       lights: [W]
 - do:
     move_prop:
       id: foothill
       path:
-      - [25, -50]
-      - [-25, -50]
+      - [18.0, -27.3]
+      - [-18.0, -27.3]
       start: s02.l01.start-1.2s
       end: s02.l10.end+1.2s
 - do:
     place_prop:
       id: land_l01
       figure: idaho_sawtooth
-      band: D1
-      x_cm: 70
-      y_cm: -95
-      lights: [K, O1, O2, W]
+      band: D5
+      x_cm: 38.27
+      y_cm: -51.93
+      scale: 0.5655
+      lights: [K, W]
       opacity: 1.0
 - do:
     move_prop:
       id: land_l01
       path:
-      - [70, -95]
-      - [-70, -95]
+      - [38.27, -51.93]
+      - [-38.27, -51.93]
       start: s02.l01.start-1.2s
       end: s02.l01.end+1.2s
 - do:
@@ -125,10 +129,11 @@ steps:
     place_prop:
       id: land_l02
       figure: glacier_peaks
-      band: D1
-      x_cm: -70
-      y_cm: -95
-      lights: [K, O1, O2, W]
+      band: D5
+      x_cm: -38.27
+      y_cm: -51.93
+      scale: 0.5655
+      lights: [K, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l02, to: 1.0, start: s02.l02.start-1.2s, end: s02.l02.start}
@@ -136,8 +141,8 @@ steps:
     move_prop:
       id: land_l02
       path:
-      - [-70, -95]
-      - [70, -95]
+      - [-38.27, -51.93]
+      - [38.27, -51.93]
       start: s02.l02.start-1.2s
       end: s02.l02.end+1.2s
 - do:
@@ -146,10 +151,11 @@ steps:
     place_prop:
       id: land_l03
       figure: new_york_hills
-      band: D1
-      x_cm: 70
-      y_cm: -95
-      lights: [K, O1, O2, W]
+      band: D5
+      x_cm: 38.27
+      y_cm: -51.93
+      scale: 0.5655
+      lights: [K, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l03, to: 1.0, start: s02.l03.start-1.2s, end: s02.l03.start}
@@ -157,8 +163,8 @@ steps:
     move_prop:
       id: land_l03
       path:
-      - [70, -95]
-      - [-70, -95]
+      - [38.27, -51.93]
+      - [-38.27, -51.93]
       start: s02.l03.start-1.2s
       end: s02.l03.end+1.2s
 - do:
@@ -167,10 +173,11 @@ steps:
     place_prop:
       id: land_l04
       figure: allegheny_ridges_wide
-      band: D1
-      x_cm: -70
-      y_cm: -95
-      lights: [K, O1, O2, W]
+      band: D5
+      x_cm: -38.27
+      y_cm: -51.93
+      scale: 0.5655
+      lights: [K, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l04, to: 1.0, start: s02.l04.start-1.2s, end: s02.l04.start}
@@ -178,8 +185,8 @@ steps:
     move_prop:
       id: land_l04
       path:
-      - [-70, -95]
-      - [70, -95]
+      - [-38.27, -51.93]
+      - [38.27, -51.93]
       start: s02.l04.start-1.2s
       end: s02.l04.end+1.2s
 - do:
@@ -188,10 +195,11 @@ steps:
     place_prop:
       id: land_l05
       figure: minnesota_pines
-      band: D1
-      x_cm: 70
-      y_cm: -95
-      lights: [K, O1, O2, W]
+      band: D5
+      x_cm: 38.27
+      y_cm: -51.93
+      scale: 0.5655
+      lights: [K, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l05, to: 1.0, start: s02.l05.start-1.2s, end: s02.l05.start}
@@ -199,8 +207,8 @@ steps:
     move_prop:
       id: land_l05
       path:
-      - [70, -95]
-      - [-70, -95]
+      - [38.27, -51.93]
+      - [-38.27, -51.93]
       start: s02.l05.start-1.2s
       end: s02.l05.end+1.2s
 - do:
@@ -209,10 +217,11 @@ steps:
     place_prop:
       id: land_l06
       figure: gulf_delta
-      band: D1
-      x_cm: -70
-      y_cm: -95
-      lights: [K, O1, O2, W]
+      band: D5
+      x_cm: -38.27
+      y_cm: -51.93
+      scale: 0.5655
+      lights: [K, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l06, to: 1.0, start: s02.l06.start-1.2s, end: s02.l06.start}
@@ -220,8 +229,8 @@ steps:
     move_prop:
       id: land_l06
       path:
-      - [-70, -95]
-      - [70, -95]
+      - [-38.27, -51.93]
+      - [38.27, -51.93]
       start: s02.l06.start-1.2s
       end: s02.l06.end+1.2s
 - do:
@@ -230,10 +239,11 @@ steps:
     place_prop:
       id: land_l07
       figure: streams_wide
-      band: D1
-      x_cm: 70
-      y_cm: -95
-      lights: [K, O1, O2, W]
+      band: D5
+      x_cm: 38.27
+      y_cm: -51.93
+      scale: 0.5655
+      lights: [K, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l07, to: 1.0, start: s02.l07.start-1.2s, end: s02.l07.start}
@@ -241,8 +251,8 @@ steps:
     move_prop:
       id: land_l07
       path:
-      - [70, -95]
-      - [-70, -95]
+      - [38.27, -51.93]
+      - [-38.27, -51.93]
       start: s02.l07.start-1.2s
       end: s02.l09.end+1.2s
 - do:
@@ -251,10 +261,11 @@ steps:
     place_prop:
       id: land_l10
       figure: gulf_delta
-      band: D1
-      x_cm: -70
-      y_cm: -95
-      lights: [K, O1, O2, W]
+      band: D5
+      x_cm: -38.27
+      y_cm: -51.93
+      scale: 0.5655
+      lights: [K, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l10, to: 1.0, start: s02.l10.start-1.2s, end: s02.l10.start}
@@ -262,18 +273,19 @@ steps:
     move_prop:
       id: land_l10
       path:
-      - [-70, -95]
-      - [70, -95]
+      - [-38.27, -51.93]
+      - [38.27, -51.93]
       start: s02.l10.start-1.2s
       end: s02.l10.end+1.2s
 - do:
     place_prop:
       id: turkeys
       figure: turkey
-      band: D1
-      x_cm: -260
-      y_cm: -58
-      lights: [K, O1, O2, W]
+      band: D5
+      x_cm: -142.13
+      y_cm: -31.71
+      scale: 0.5655
+      lights: [K, W]
       opacity: 0.0
 - do:
     fade_prop: {id: turkeys, to: 1.0, start: s02.l04.start, end: s02.l04.start+0.5s}
@@ -281,8 +293,8 @@ steps:
     move_prop:
       id: turkeys
       path:
-      - [-260, -58]
-      - [260, -58]
+      - [-142.13, -31.71]
+      - [142.13, -31.71]
       start: s02.l04.start
       end: s02.l04.end+3s
 - do:

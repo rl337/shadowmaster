@@ -72,6 +72,8 @@ class SlideTray:
     focus_cm: float = 0.8             # projector focus: blur of the ink and marker on the screen
     edge_cm: float = 6.0              # softness of the image border
     vignette: float = 0.25            # how much dimmer the sheet's corners are than its centre
+    mask_bottom: float = 0.0          # share of the image, from the bottom, cut off by an opaque card
+    mask_soft_cm: float = 25.0        # the card is held above the glass, out of focus: a soft edge on the screen
     marks: list[Mark] = field(default_factory=list)
 
     def showing(self, t: int) -> Sheet:
@@ -244,13 +246,18 @@ class AcetateRenderer:
 
     # --- screen space ------------------------------------------------------
     def _grid(self, tray: SlideTray, proj: Projection):
-        key = (id(tray), tuple(np.round(proj.p, 3)), tuple(np.round(proj.a, 6)), proj.hw)
+        key = (id(tray), tuple(np.round(proj.p, 3)), tuple(np.round(proj.a, 6)), proj.hw, tray.mask_bottom, tray.mask_soft_cm)
         if key not in self._grids:
             u, v, irr = proj.sheet_coords(self.sx, self.sy)
             # Image border: soft over edge_cm; corners dimmer (condenser/Fresnel falloff).
             soft_u = tray.edge_cm / proj.hw
             soft_v = tray.edge_cm / proj.hh
             aperture = (np.clip((1 - np.abs(u)) / soft_u + 0.5, 0, 1) * np.clip((1 - np.abs(v)) / soft_v + 0.5, 0, 1))
+            if tray.mask_bottom > 0:
+                # A card held just above the glass: out of the focal plane, so its edge is soft.
+                v_card = -1 + 2 * tray.mask_bottom
+                w = np.clip((v - v_card) / (tray.mask_soft_cm / proj.hh) + 0.5, 0, 1)
+                aperture = aperture * w * w * (3 - 2 * w)
             gain = aperture * (1 - tray.vignette * np.clip((u * u + v * v) / 2, 0, 1)) * irr
             self._grids[key] = (u, v, gain.astype(np.float32))
         return self._grids[key]

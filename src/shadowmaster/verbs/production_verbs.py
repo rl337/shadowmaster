@@ -323,6 +323,7 @@ class ExplainGeometry(Verb):
         size = stage.lights[light_id].size_cm
         d = prop.depth_cm
         _, fy0, _, fy1 = prop.figure.bounds()
+        fy0, fy1 = fy0 * prop.scale, fy1 * prop.scale
         y_bottom, y_top = prop.y.at(t) + fy0, prop.y.at(t) + fy1
         k = optics.scale(lz, d)
         values = {
