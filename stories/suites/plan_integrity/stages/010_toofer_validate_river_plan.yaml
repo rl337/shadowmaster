@@ -1,0 +1,55 @@
+id: toofer_validate_river_plan
+suite: plan_integrity
+persona: toofer
+title: Reject a production plan with a dangling reference
+narrative: Toofer loads The River production with the static backend and runs validate_plan over everything.
+  The full plan validates cleanly. He then loads a copy where shot s03.sh01 names a prop that no scene
+  declares, and validate_plan refuses it, naming the shot and the missing prop.
+implementation: LoadProductionVerb reads narration.json, shot-plan.json and scene-props.json through the
+  injected Filesystem. ValidatePlanVerb resolves every line, prop, band and light id.
+validation: 'Two steps: the real plan validates; the broken fixture fails with one error naming s03.sh01.'
+footnotes: []
+kind: user_story
+environment:
+  production: the-river
+  backend: static
+  filesystem:
+    type: temp
+graph: null
+steps:
+- do:
+    load_production:
+      path: productions/the-river
+  expect:
+  - kind: equals
+    key: scene_count
+    value: 22
+  - kind: equals
+    key: shot_count
+    value: 60
+- do:
+    validate_plan:
+      scope: all
+  expect:
+  - kind: equals
+    key: valid
+    value: true
+- do:
+    load_production:
+      path: fixtures/the-river-missing-prop
+- do:
+    validate_plan:
+      scope: all
+  expect:
+  - kind: equals
+    key: valid
+    value: false
+  - kind: contains
+    key: errors
+    value: s03.sh01
+complete:
+  expect:
+  - kind: equals
+    key: valid
+    value: false
+cleanup: []

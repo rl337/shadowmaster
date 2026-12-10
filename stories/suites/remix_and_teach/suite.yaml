@@ -1,0 +1,10 @@
+id: remix_and_teach
+title: Remix, teach and archive
+persona: bob
+execution:
+  mode: parallel
+vars: {}
+setup:
+- ensure_workspace
+cleanup: []
+workspace: temp

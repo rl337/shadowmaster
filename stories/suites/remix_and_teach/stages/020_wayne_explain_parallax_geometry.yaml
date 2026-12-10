@@ -1,0 +1,39 @@
+id: wayne_explain_parallax_geometry
+suite: remix_and_teach
+persona: wayne_chung
+title: Generate a side-view diagram of a shot for a lesson
+narrative: Wayne asks explain_geometry for shot s02.sh01 and the foothill prop. He gets an SVG side view
+  with the lamp, prop and screen to scale and the computed scale and shift values, which match measure_shadow
+  on the rendered frame.
+implementation: ExplainGeometryVerb draws from the same plan and geometry service the renderer uses.
+validation: Diagram values equal measured values.
+footnotes: []
+kind: user_story
+environment:
+  production: the-river
+  backend: static
+  filesystem:
+    type: temp
+graph: null
+steps:
+- do:
+    load_production:
+      path: productions/the-river
+- do:
+    explain_geometry:
+      shot_id: s02.sh01
+      prop_id: foothill
+  save: diagram
+- do:
+    measure_shadow:
+      prop_id: foothill
+      frame: 0
+      light_id: W
+  save: measured
+complete:
+  expect:
+  - kind: equals
+    key: diagram.values.scale
+    value_from: measured.scale
+    tolerance: 0.005
+cleanup: []

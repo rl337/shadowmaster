@@ -1,0 +1,49 @@
+id: alice_follows_captions
+suite: milestone_headwaters
+persona: alice
+title: Follow the narration with closed captions
+narrative: Alice watches the headwaters scene with captions on. Every narration line of scene 02 appears
+  once, in order, inside the shot it belongs to, long enough to read and never on top of another line.
+  The caption track is still there in the browser copy she plays.
+implementation: CaptionScene plans cues from each shot's line ids (timing estimated by word count until
+  the narration audio is aligned); RenderScene muxes them as a mov_text track and ExportPlayback copies it.
+validation: Ten cues for ten lines, in order, no overlaps, each at least 1.5 s; the playback copy carries
+  a mov_text subtitle stream.
+footnotes:
+- Captions show line ids when the narration text is not in the checkout (it is not committed; see docs/sources.md).
+kind: user_story
+environment:
+  production: the-river
+  backend: static
+  filesystem:
+    type: suite
+graph: null
+steps:
+- do:
+    caption_scene:
+      scene_id: s02
+      out: build/s02.vtt
+  expect:
+  - kind: equals
+    key: cue_count
+    value: 10
+  - kind: equals
+    key: lines_in_order
+    value: true
+  - kind: equals
+    key: overlaps
+    value: 0
+  - kind: gte
+    key: shortest_cue_s
+    value: 1.5
+- do:
+    export_playback:
+      source: build/s02.mp4
+      codec: aac
+      out: build/s02-captioned.web.mp4
+complete:
+  expect:
+  - kind: contains
+    key: subtitle_tracks
+    value: mov_text
+cleanup: []

@@ -1,0 +1,41 @@
+id: eridani_rebuild_from_archive
+suite: remix_and_teach
+persona: eridani
+title: Rebuild a scene byte-for-byte from its archive
+narrative: Eridani archives scene 02 (plan, narration audio, score, seeds and tool versions), deletes
+  the build, restores from the archive on a clean workspace and renders again. The video frames and audio
+  match the original exactly.
+implementation: ArchiveSceneVerb records inputs and versions; renders are deterministic given seeds.
+validation: Frame and audio digests equal.
+footnotes: []
+kind: user_story
+environment:
+  production: the-river
+  backend: static
+  filesystem:
+    type: temp
+graph: null
+steps:
+- do:
+    archive_scene:
+      scene_id: s02
+      out: archive/s02.tar
+  save: orig
+- do:
+    restore_archive:
+      path: archive/s02.tar
+      workspace: clean
+- do:
+    render_scene:
+      scene_id: s02
+      out: build/s02-rebuilt.mp4
+  save: rebuilt
+complete:
+  expect:
+  - kind: equals
+    key: rebuilt.frames_sha256
+    value_from: orig.frames_sha256
+  - kind: equals
+    key: rebuilt.audio_sha256
+    value_from: orig.audio_sha256
+cleanup: []

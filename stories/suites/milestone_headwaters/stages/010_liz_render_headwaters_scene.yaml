@@ -1,0 +1,50 @@
+id: liz_render_headwaters_scene
+suite: milestone_headwaters
+persona: liz
+title: Render the headwaters scene from the plan
+narrative: Liz loads The River, validates the plan, compiles the score, and renders scene 02 to video
+  with no manual edits. The video has the expected frame count at 24 fps and its audio matches submediant's
+  own render sample for sample.
+implementation: RenderSceneVerb walks the scene's shots; CompileScoreVerb calls EquipmentStudio through
+  the injected SoundtrackRenderer.
+validation: Frame count, audio digest equality with a direct submediant render, and a file on disk.
+footnotes: []
+kind: user_story
+environment:
+  production: the-river
+  backend: static
+  filesystem:
+    type: suite
+graph: null
+steps:
+- do:
+    load_production:
+      path: productions/the-river
+- do:
+    validate_plan:
+      scope: scene
+      id: s02
+  expect:
+  - kind: equals
+    key: valid
+    value: true
+- do:
+    compile_score:
+      score: score/headwaters.song.json
+      binding: score/binding.json
+      studio: studios/river.equipment.json
+  save: score
+- do:
+    render_scene:
+      scene_id: s02
+      out: build/s02.mp4
+  save: scene
+complete:
+  expect:
+  - kind: equals
+    key: scene.audio_sha256
+    value_from: score.sha256
+  - kind: gte
+    key: scene.duration_s
+    value: 20
+cleanup: []

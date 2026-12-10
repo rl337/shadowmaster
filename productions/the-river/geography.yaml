@@ -1,0 +1,47 @@
+# Places named in the narration of scenes 02-03, line by line.
+# map:     which sheet is on the projector (slide) and what its overlay marks in blue while the line plays
+#          (rivers by id from maps/basin.json, places by id, or "all")
+# terrain: the shadow set piece that drifts across the screen for the line
+# Lines that name no place keep the previous terrain on screen.
+format: shadowmaster.geography
+version: 2
+# Stylized classroom sheets cut from maps/basin.json: city dots and names as landmarks, rivers in ink,
+# no coastline. center [lon, lat]; span_deg = longitude across the sheet (its height follows the glass).
+# Two projectors either side of the key lamp take turns: each new sheet goes on the dark projector and
+# dissolves in as the other fades.
+slides:
+  west:  {center: [-106.0, 44.0], span_deg: 26}   # Idaho, the Rockies, the upper Missouri country
+  north: {center: [-91.0, 42.5], span_deg: 16}    # upper Mississippi: Minnesota, Iowa, Illinois
+  east:  {center: [-79.0, 40.5], span_deg: 18}    # Ohio valley, the Alleghenies, toward New York
+  south: {center: [-91.5, 31.5], span_deg: 20}    # lower Mississippi, Red and Arkansas, the Gulf
+  basin: {center: [-94.0, 39.0], span_deg: 36}    # the whole river system
+lines:
+  # Scene 02, Headwaters
+  s02.l01: {places: [Idaho], map: {slide: west, places: [idaho]}, terrain: idaho_sawtooth}
+  s02.l02: {places: [Rocky Mountains], map: {slide: west, places: [rockies], rivers: [missouri]}, terrain: glacier_peaks}
+  s02.l03: {places: [New York], map: {slide: east, places: [new_york]}, terrain: new_york_hills}
+  s02.l04: {places: [Allegheny Mountains], map: {slide: east, places: [alleghenies], rivers: [allegheny]}, terrain: allegheny_ridges_wide}
+  s02.l05: {places: [Minnesota], map: {slide: north, places: [minnesota], rivers: [mississippi]}, terrain: minnesota_pines}
+  s02.l06: {places: [Mississippi River, Gulf of Mexico], map: {slide: south, rivers: [mississippi], places: [gulf]}, terrain: gulf_delta}
+  s02.l07: {places: [two-thirds of the continent], map: {slide: basin, rivers: all}, terrain: streams_wide}
+  s02.l08: {places: [], map: {slide: basin, rivers: all}}
+  s02.l09: {places: [two-thirds of the continent], map: {slide: basin, rivers: all}}
+  s02.l10: {places: [Mississippi River, Gulf of Mexico], map: {slide: south, rivers: [mississippi], places: [gulf]}, terrain: gulf_delta}
+  # Scene 03, The Tributaries (each named tributary in blue; terrain by region)
+  s03.l01: {places: [Yellowstone, Milk, White, Cheyenne], map: {slide: west, rivers: [yellowstone, milk, white, cheyenne]}, terrain: badlands_bison}
+  s03.l02: {places: [Cannonball, Musselshell, James, Sioux], map: {slide: west, rivers: [cannonball, musselshell, james, sioux]}, terrain: high_plains}
+  s03.l03: {places: [Judith, Grand, Osage, Platte], map: {slide: west, rivers: [judith, grand, osage, platte]}, terrain: badlands_bison}
+  s03.l04: {places: [Skunk, Salt, Black, Minnesota], map: {slide: north, rivers: [skunk, salt, black, minnesota]}, terrain: prairie_farm}
+  s03.l05: {places: [Rock, Illinois, Kankakee], map: {slide: north, rivers: [rock, illinois, kankakee]}, terrain: prairie_farm}
+  s03.l06: {places: [Allegheny, Monongahela, Kanawha, Muskingum], map: {slide: east, rivers: [allegheny, monongahela, kanawha, muskingum]}, terrain: allegheny_ridges_wide}
+  s03.l07: {places: [Miami, Wabash, Licking, Green], map: {slide: east, rivers: [miami, wabash, licking, green]}, terrain: river_bluffs}
+  s03.l08: {places: [Cumberland, Kentucky, Tennessee], map: {slide: south, rivers: [cumberland, kentucky, tennessee]}, terrain: river_bluffs}
+  s03.l09: {places: [Ouachita, Wichita, Red, Yazoo], map: {slide: south, rivers: [ouachita, wichita, red, yazoo]}, terrain: gulf_delta}
+  s03.l10: {places: [Missouri, Rocky Mountains], map: {slide: west, rivers: [missouri], places: [rockies]}, terrain: glacier_peaks}
+  s03.l11: {places: [Ohio, Allegheny Mountains], map: {slide: east, rivers: [ohio], places: [alleghenies]}, terrain: allegheny_ridges_wide}
+  s03.l12: {places: [Arkansas, Great Divide], map: {slide: south, rivers: [arkansas]}, terrain: high_plains}
+  s03.l13: {places: [Red, Texas], map: {slide: south, rivers: [red]}, terrain: high_plains}
+  s03.l14: {places: [Mississippi valley, Minnesota], map: {slide: north, rivers: [mississippi], places: [minnesota]}, terrain: minnesota_pines}
+  s03.l15: {places: [], map: {slide: basin, rivers: all}, terrain: streams_wide}
+  s03.l16: {places: [two-thirds of the continent], map: {slide: basin, rivers: all}}
+  s03.l17: {places: [Mississippi River, Gulf of Mexico], map: {slide: south, rivers: [mississippi], places: [gulf]}, terrain: gulf_delta}

@@ -1,0 +1,61 @@
+id: cow
+material: opaque_hide
+note: 'Foreground rod puppet: a cow. Feet at y=0; the stick is visible between the legs.'
+parts:
+- name: body
+  outline:
+  - [-15, 8]
+  - [-16, 14]
+  - [-14, 17]
+  - [6, 17]
+  - [10, 19]
+  - [13, 20]
+  - [16, 18]
+  - [17, 15]
+  - [14, 13]
+  - [12, 13]
+  - [10, 9]
+  - [5, 7]
+  - [-10, 7]
+- name: leg0
+  outline:
+  - [-13.0, 0]
+  - [-11.0, 0]
+  - [-11.0, 10]
+  - [-13.0, 10]
+  parent: body
+- name: leg1
+  outline:
+  - [-9.0, 0]
+  - [-7.0, 0]
+  - [-7.0, 10]
+  - [-9.0, 10]
+  parent: body
+- name: leg2
+  outline:
+  - [5.0, 0]
+  - [7.0, 0]
+  - [7.0, 10]
+  - [5.0, 10]
+  parent: body
+- name: leg3
+  outline:
+  - [8.0, 0]
+  - [10.0, 0]
+  - [10.0, 10]
+  - [8.0, 10]
+  parent: body
+- name: tail
+  outline:
+  - [-15, 14]
+  - [-17, 13]
+  - [-18, 6]
+  - [-17, 6]
+  - [-16, 12]
+  parent: body
+rods:
+- part: body
+  kind: main
+  at: [-2, 8]
+  length: 60
+  width: 0.8

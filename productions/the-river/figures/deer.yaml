@@ -1,0 +1,63 @@
+id: deer
+material: opaque_hide
+note: 'Foreground rod puppet: a white-tailed deer. Feet at y=0.'
+parts:
+- name: body
+  outline:
+  - [-10, 12]
+  - [-11, 15]
+  - [-8, 17]
+  - [6, 17]
+  - [8, 22]
+  - [9, 26]
+  - [12, 27]
+  - [14, 25]
+  - [11, 23]
+  - [10, 17]
+  - [9, 13]
+  - [5, 12]
+  - [-7, 12]
+- name: leg0
+  outline:
+  - [-8.6, 0]
+  - [-7.4, 0]
+  - [-7.4, 14]
+  - [-8.6, 14]
+  parent: body
+- name: leg1
+  outline:
+  - [-5.6, 0]
+  - [-4.4, 0]
+  - [-4.4, 14]
+  - [-5.6, 14]
+  parent: body
+- name: leg2
+  outline:
+  - [4.4, 0]
+  - [5.6, 0]
+  - [5.6, 14]
+  - [4.4, 14]
+  parent: body
+- name: leg3
+  outline:
+  - [6.4, 0]
+  - [7.6, 0]
+  - [7.6, 14]
+  - [6.4, 14]
+  parent: body
+- name: antlers
+  outline:
+  - [10, 27]
+  - [8, 31]
+  - [9, 31]
+  - [10.5, 28.5]
+  - [12, 32]
+  - [13, 32]
+  - [11.5, 27]
+  parent: body
+rods:
+- part: body
+  kind: main
+  at: [-1, 12]
+  length: 60
+  width: 0.7

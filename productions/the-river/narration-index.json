@@ -1,0 +1,439 @@
+{
+ "format": "shadowmaster.narration-index",
+ "version": 1,
+ "title": "The River",
+ "source": {
+  "text": "https://archive.org/download/riverparelorentz00lorerich/riverparelorentz00lorerich_djvu.txt",
+  "film": "https://catalog.archives.gov/id/13593",
+  "note": "Line text is not stored in this repository. Put a cleaned narration.json under local/ to attach text."
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "title": "The Body of the Nation",
+   "kind": "epigraph",
+   "lineIds": [
+    "s01.l01",
+    "s01.l02",
+    "s01.l03",
+    "s01.l04",
+    "s01.l05",
+    "s01.l06",
+    "s01.l07",
+    "s01.l08",
+    "s01.l09",
+    "s01.l10"
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "Headwaters",
+   "kind": "narration",
+   "lineIds": [
+    "s02.l01",
+    "s02.l02",
+    "s02.l03",
+    "s02.l04",
+    "s02.l05",
+    "s02.l06",
+    "s02.l07",
+    "s02.l08",
+    "s02.l09",
+    "s02.l10"
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "The Tributaries",
+   "kind": "narration",
+   "lineIds": [
+    "s03.l01",
+    "s03.l02",
+    "s03.l03",
+    "s03.l04",
+    "s03.l05",
+    "s03.l06",
+    "s03.l07",
+    "s03.l08",
+    "s03.l09",
+    "s03.l10",
+    "s03.l11",
+    "s03.l12",
+    "s03.l13",
+    "s03.l14",
+    "s03.l15",
+    "s03.l16",
+    "s03.l17"
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "The Levee",
+   "kind": "narration",
+   "lineIds": [
+    "s04.l01",
+    "s04.l02",
+    "s04.l03",
+    "s04.l04",
+    "s04.l05",
+    "s04.l06",
+    "s04.l07",
+    "s04.l08",
+    "s04.l09",
+    "s04.l10",
+    "s04.l11",
+    "s04.l12",
+    "s04.l13",
+    "s04.l14",
+    "s04.l15",
+    "s04.l16",
+    "s04.l17",
+    "s04.l18"
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "Cotton King",
+   "kind": "narration",
+   "lineIds": [
+    "s05.l01",
+    "s05.l02",
+    "s05.l03",
+    "s05.l04",
+    "s05.l05",
+    "s05.l06",
+    "s05.l07"
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "The War",
+   "kind": "narration",
+   "lineIds": [
+    "s06.l01",
+    "s06.l02",
+    "s06.l03",
+    "s06.l04",
+    "s06.l05",
+    "s06.l06"
+   ]
+  },
+  {
+   "id": "s07",
+   "title": "Lee's Farewell",
+   "kind": "insert",
+   "lineIds": [
+    "s07.l01",
+    "s07.l02",
+    "s07.l03",
+    "s07.l04",
+    "s07.l05",
+    "s07.l06",
+    "s07.l07"
+   ]
+  },
+  {
+   "id": "s08",
+   "title": "Lumber",
+   "kind": "narration",
+   "lineIds": [
+    "s08.l01",
+    "s08.l02",
+    "s08.l03",
+    "s08.l04",
+    "s08.l05",
+    "s08.l06",
+    "s08.l07",
+    "s08.l08",
+    "s08.l09",
+    "s08.l10",
+    "s08.l11",
+    "s08.l12",
+    "s08.l13",
+    "s08.l14",
+    "s08.l15",
+    "s08.l16"
+   ]
+  },
+  {
+   "id": "s09",
+   "title": "Iron, Coal and Cities",
+   "kind": "narration",
+   "lineIds": [
+    "s09.l01",
+    "s09.l02",
+    "s09.l03",
+    "s09.l04",
+    "s09.l05",
+    "s09.l06",
+    "s09.l07",
+    "s09.l08",
+    "s09.l09",
+    "s09.l10",
+    "s09.l11",
+    "s09.l12",
+    "s09.l13",
+    "s09.l14",
+    "s09.l15",
+    "s09.l16",
+    "s09.l17",
+    "s09.l18",
+    "s09.l19",
+    "s09.l20",
+    "s09.l21"
+   ]
+  },
+  {
+   "id": "s10",
+   "title": "At What a Cost",
+   "kind": "narration",
+   "lineIds": [
+    "s10.l01",
+    "s10.l02",
+    "s10.l03",
+    "s10.l04",
+    "s10.l05",
+    "s10.l06",
+    "s10.l07",
+    "s10.l08",
+    "s10.l09",
+    "s10.l10"
+   ]
+  },
+  {
+   "id": "s11",
+   "title": "The Water Comes Down",
+   "kind": "narration",
+   "lineIds": [
+    "s11.l01",
+    "s11.l02",
+    "s11.l03",
+    "s11.l04",
+    "s11.l05",
+    "s11.l06",
+    "s11.l07",
+    "s11.l08",
+    "s11.l09",
+    "s11.l10",
+    "s11.l11",
+    "s11.l12",
+    "s11.l13",
+    "s11.l14",
+    "s11.l15",
+    "s11.l16",
+    "s11.l17",
+    "s11.l18",
+    "s11.l19",
+    "s11.l20",
+    "s11.l21",
+    "s11.l22"
+   ]
+  },
+  {
+   "id": "s12",
+   "title": "The Long Vigil",
+   "kind": "narration",
+   "lineIds": [
+    "s12.l01",
+    "s12.l02",
+    "s12.l03",
+    "s12.l04",
+    "s12.l05",
+    "s12.l06",
+    "s12.l07",
+    "s12.l08",
+    "s12.l09",
+    "s12.l10",
+    "s12.l11",
+    "s12.l12"
+   ]
+  },
+  {
+   "id": "s13",
+   "title": "The Flood Fight",
+   "kind": "narration",
+   "lineIds": [
+    "s13.l01",
+    "s13.l02",
+    "s13.l03",
+    "s13.l04",
+    "s13.l05",
+    "s13.l06",
+    "s13.l07",
+    "s13.l08",
+    "s13.l09",
+    "s13.l10",
+    "s13.l11",
+    "s13.l12",
+    "s13.l13",
+    "s13.l14",
+    "s13.l15",
+    "s13.l16",
+    "s13.l17",
+    "s13.l18",
+    "s13.l19",
+    "s13.l20",
+    "s13.l21",
+    "s13.l22"
+   ]
+  },
+  {
+   "id": "s14",
+   "title": "The River Claims Her Valley",
+   "kind": "narration",
+   "lineIds": [
+    "s14.l01",
+    "s14.l02",
+    "s14.l03",
+    "s14.l04",
+    "s14.l05",
+    "s14.l06",
+    "s14.l07",
+    "s14.l08",
+    "s14.l09",
+    "s14.l10",
+    "s14.l11",
+    "s14.l12",
+    "s14.l13"
+   ]
+  },
+  {
+   "id": "s15",
+   "title": "Topsoil to the Gulf",
+   "kind": "narration",
+   "lineIds": [
+    "s15.l01",
+    "s15.l02",
+    "s15.l03",
+    "s15.l04",
+    "s15.l05",
+    "s15.l06",
+    "s15.l07",
+    "s15.l08"
+   ]
+  },
+  {
+   "id": "s16",
+   "title": "Poor Land, Poor People",
+   "kind": "narration",
+   "lineIds": [
+    "s16.l01",
+    "s16.l02",
+    "s16.l03",
+    "s16.l04",
+    "s16.l05",
+    "s16.l06",
+    "s16.l07",
+    "s16.l08",
+    "s16.l09",
+    "s16.l10",
+    "s16.l11",
+    "s16.l12",
+    "s16.l13",
+    "s16.l14",
+    "s16.l15",
+    "s16.l16",
+    "s16.l17",
+    "s16.l18",
+    "s16.l19",
+    "s16.l20"
+   ]
+  },
+  {
+   "id": "s17",
+   "title": "Out of Joint",
+   "kind": "narration",
+   "lineIds": [
+    "s17.l01",
+    "s17.l02",
+    "s17.l03",
+    "s17.l04",
+    "s17.l05",
+    "s17.l06",
+    "s17.l07",
+    "s17.l08",
+    "s17.l09",
+    "s17.l10",
+    "s17.l11",
+    "s17.l12",
+    "s17.l13"
+   ]
+  },
+  {
+   "id": "s18",
+   "title": "The Dams",
+   "kind": "narration",
+   "lineIds": [
+    "s18.l01",
+    "s18.l02",
+    "s18.l03",
+    "s18.l04",
+    "s18.l05"
+   ]
+  },
+  {
+   "id": "s19",
+   "title": "Roots to Hold the Water",
+   "kind": "narration",
+   "lineIds": [
+    "s19.l01",
+    "s19.l02",
+    "s19.l03",
+    "s19.l04",
+    "s19.l05",
+    "s19.l06",
+    "s19.l07"
+   ]
+  },
+  {
+   "id": "s20",
+   "title": "Homesteads",
+   "kind": "narration",
+   "lineIds": [
+    "s20.l01",
+    "s20.l02",
+    "s20.l03",
+    "s20.l04"
+   ]
+  },
+  {
+   "id": "s21",
+   "title": "Power",
+   "kind": "narration",
+   "lineIds": [
+    "s21.l01",
+    "s21.l02",
+    "s21.l03",
+    "s21.l04",
+    "s21.l05",
+    "s21.l06",
+    "s21.l07"
+   ]
+  },
+  {
+   "id": "s22",
+   "title": "Epilogue",
+   "kind": "epilogue",
+   "lineIds": [
+    "s22.l01",
+    "s22.l02",
+    "s22.l03",
+    "s22.l04",
+    "s22.l05",
+    "s22.l06",
+    "s22.l07",
+    "s22.l08",
+    "s22.l09",
+    "s22.l10",
+    "s22.l11",
+    "s22.l12",
+    "s22.l13",
+    "s22.l14",
+    "s22.l15",
+    "s22.l16",
+    "s22.l17",
+    "s22.l18"
+   ]
+  }
+ ]
+}

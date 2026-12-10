@@ -1,0 +1,31 @@
+id: alice_watches_playback_copy
+suite: milestone_headwaters
+persona: alice
+title: Watch the scene in a browser
+narrative: Alice opens the playback copy of the headwaters scenes in an ordinary browser. It plays with
+  sound, and its picture matches the lossless master.
+implementation: ExportPlaybackVerb runs FFmpeg through the injected ProcessRunner to make an AAC-LC copy
+  with the video stream copied.
+validation: Codec is aac; video stream digest equals the master's.
+footnotes: []
+kind: user_story
+environment:
+  production: the-river
+  backend: static
+  filesystem:
+    type: suite
+graph: null
+steps:
+- do:
+    export_playback:
+      source: build/s02.mp4
+      codec: aac
+complete:
+  expect:
+  - kind: equals
+    key: codec
+    value: aac
+  - kind: equals
+    key: video_stream_matches_master
+    value: true
+cleanup: []

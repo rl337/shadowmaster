@@ -1,0 +1,10 @@
+id: light_and_parallax
+title: Lights, depth and parallax behave like real optics
+persona: taloneth
+execution:
+  mode: parallel
+vars: {}
+setup:
+- ensure_workspace
+cleanup: []
+workspace: temp

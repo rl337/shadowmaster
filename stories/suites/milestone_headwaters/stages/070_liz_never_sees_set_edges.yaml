@@ -1,0 +1,38 @@
+id: liz_never_sees_set_edges
+suite: milestone_headwaters
+persona: liz
+title: Never see the end of a set piece
+narrative: Liz watches the headwaters and the tributary litany. Each place drifts slowly across the screen
+  and cross-fades into the next, and at no moment does a terrain piece show its end or its bottom edge,
+  even at the far end of its drift.
+implementation: Terrain figures are marked fullbleed; InspectEdges stages every shot and samples every half
+  second, projecting each full-bleed prop's shadow from every lamp that casts it.
+validation: Zero exposed edges across scenes 02 and 03, with a nonzero number of checks.
+footnotes: []
+kind: user_story
+environment:
+  production: the-river
+  backend: static
+  filesystem:
+    type: suite
+graph: null
+steps:
+- do:
+    inspect_edges:
+      scene_id: s02
+  expect:
+  - kind: equals
+    key: exposed_edges
+    value: 0
+  - kind: gte
+    key: checks
+    value: 100
+- do:
+    inspect_edges:
+      scene_id: s03
+complete:
+  expect:
+  - kind: equals
+    key: exposed_edges
+    value: 0
+cleanup: []

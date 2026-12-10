@@ -1,0 +1,55 @@
+id: bob_restage_with_new_lights
+suite: remix_and_teach
+persona: bob
+title: Re-stage a scene with different lights without touching the original
+narrative: Bob forks scene 02 into his own variant, swaps the flame key for a colored electric rig, and
+  renders it. The original scene's plan digest and render are unchanged.
+implementation: ForkSceneVerb copies plan entries under a new id; overrides never write the source plan.
+validation: Original digest unchanged; variant renders.
+footnotes: []
+kind: user_story
+environment:
+  production: the-river
+  backend: static
+  filesystem:
+    type: temp
+graph: null
+steps:
+- do:
+    load_production:
+      path: productions/the-river
+- do:
+    fork_scene:
+      scene_id: s02
+      as: s02-bob
+  save: fork
+- do:
+    rig_light:
+      id: K
+      scene: s02-bob
+      kind: colored
+      color: '#3a7bd5'
+      position_cm:
+      - 0
+      - 0
+      - 300
+      size_cm: 4
+      bands:
+      - D0
+      - D1
+      - D2
+      - D3
+- do:
+    render_scene:
+      scene_id: s02-bob
+      out: build/s02-bob.mp4
+- do:
+    plan_digest:
+      scene_id: s02
+  save: after
+complete:
+  expect:
+  - kind: equals
+    key: after.digest
+    value_from: fork.source_digest
+cleanup: []

@@ -1,0 +1,52 @@
+id: fence
+material: opaque_hide
+note: Foreground split-rail fence section, 60 wide.
+parts:
+- name: rails
+  outline:
+  - [-30, 7]
+  - [30, 7]
+  - [30, 9]
+  - [-30, 9]
+- name: rail2
+  outline:
+  - [-30, 3]
+  - [30, 3]
+  - [30, 5]
+  - [-30, 5]
+  parent: rails
+- name: post0
+  outline:
+  - [-31, 0]
+  - [-29, 0]
+  - [-29, 12]
+  - [-31, 12]
+  parent: rails
+- name: post1
+  outline:
+  - [-16, 0]
+  - [-14, 0]
+  - [-14, 12]
+  - [-16, 12]
+  parent: rails
+- name: post2
+  outline:
+  - [-1, 0]
+  - [1, 0]
+  - [1, 12]
+  - [-1, 12]
+  parent: rails
+- name: post3
+  outline:
+  - [14, 0]
+  - [16, 0]
+  - [16, 12]
+  - [14, 12]
+  parent: rails
+- name: post4
+  outline:
+  - [29, 0]
+  - [31, 0]
+  - [31, 12]
+  - [29, 12]
+  parent: rails

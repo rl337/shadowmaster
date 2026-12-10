@@ -1,0 +1,44 @@
+id: jill_lock_scene_needs_sources
+suite: plan_integrity
+persona: jill
+title: Refuse to lock a rewritten scene with unsourced claims
+narrative: Jill loads the production and tries to lock the rewritten levee scene. One narration line asserts
+  a historical fact with no source attached, so lock_scene refuses and lists the line. She attaches a
+  source and the lock succeeds.
+implementation: 'LockSceneVerb checks each narration line marked claim: true has at least one source entry.'
+validation: Refusal names s04.l02; after adding a source, locked is true.
+footnotes: []
+kind: user_story
+environment:
+  production: the-river
+  backend: static
+  filesystem:
+    type: temp
+graph: null
+steps:
+- do:
+    load_production:
+      path: fixtures/the-river-rewrite-draft
+- do:
+    lock_scene:
+      scene_id: s04
+  expect:
+  - kind: equals
+    key: locked
+    value: false
+  - kind: contains
+    key: unsourced_lines
+    value: s04.l02
+- do:
+    attach_source:
+      line_id: s04.l02
+      source: https://example.org/levee-labor-history
+- do:
+    lock_scene:
+      scene_id: s04
+complete:
+  expect:
+  - kind: equals
+    key: locked
+    value: true
+cleanup: []

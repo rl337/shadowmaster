@@ -1,0 +1,10 @@
+id: plan_integrity
+title: Keep the production plan exact
+persona: toofer
+execution:
+  mode: parallel
+vars: {}
+setup:
+- ensure_workspace
+cleanup: []
+workspace: temp

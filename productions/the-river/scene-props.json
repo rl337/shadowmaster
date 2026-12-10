@@ -1,0 +1,2469 @@
+{
+ "format": "shadowmaster.scene-props",
+ "version": 1,
+ "title": "The River",
+ "stage": {
+  "lampDistanceCm": 300,
+  "bands": {
+   "D0": {
+    "depthCm": 0,
+    "label": "pressed to screen"
+   },
+   "D1": {
+    "depthCm": 10,
+    "label": "just off the screen"
+   },
+   "D2": {
+    "depthCm": 45,
+    "label": "mid"
+   },
+   "D3": {
+    "depthCm": 110,
+    "label": "toward the lamp"
+   },
+   "D4": {
+    "depthCm": 200,
+    "label": "at the lamp"
+   },
+   "D5": {
+    "depthCm": 330,
+    "label": "foreground, just behind the projector line"
+   },
+   "D6": {
+    "depthCm": 390,
+    "label": "near background (place terrain)"
+   },
+   "D7": {
+    "depthCm": 480,
+    "label": "far background (distant range)"
+   }
+  },
+  "lights": {
+   "K": "Key flame: oil-lamp point source, 300 cm behind screen center, warm, seeded flicker",
+   "E": "Cool electric: small source, 300 cm, steady white-blue",
+   "C": "Colored rig: gelled spot on a track, 250 cm, color and position animated",
+   "W": "Back wash: large soft source, 350 cm, dim fill that keeps far layers as soft haze",
+   "O1": "Overhead projector 1, stage left of the key lamp, aimed at screen centre: stylized map sheets (black ink blocks light, coloured marker passes its colour); its image keystones across the whole screen",
+   "O2": "Overhead projector 2, stage right: the same, mirrored; the two take turns so each new sheet dissolves in over the last",
+   "F": "Front laser: audience side, draws on the screen, casts no shadows"
+  }
+ },
+ "scenes": [
+  {
+   "scene": "s01",
+   "title": "The Body of the Nation",
+   "lightPlan": "K fades up from black; F letters the epigraph.",
+   "parallax": "None; static title.",
+   "props": [
+    {
+     "id": "faint_river_line",
+     "prop": "Faint river line",
+     "band": "F",
+     "lights": [
+      "F"
+     ],
+     "motion": "drawn left to right under the text"
+    }
+   ]
+  },
+  {
+   "scene": "s02",
+   "title": "Headwaters",
+   "lightPlan": "K tight key spot and W soft wash side by side 750 cm back: the foreground blocks both (black), the place terrain only K (grey), the far range only W (pale, blurred); overhead projectors O1 (stage left) and O2 (stage right) stand either side of K, each keystoned across the whole screen, and dissolve between stylized map sheets (cities as landmarks), each named river or place traced in blue marker on an overlay.",
+   "parallax": "Lamp truck: the distant range at the screen barely moves and stays sharp, the mid range drifts, and the foreground foothill near the lamp sweeps past big and soft, like a camera move.",
+   "props": [
+    {
+     "id": "foothill",
+     "prop": "Far range (far background)",
+     "band": "D7",
+     "lights": [
+      "W"
+     ],
+     "motion": "drifts slowly across the whole scene; cast only by the soft wash W, so it is big, blurred and pale behind the grey terrain"
+    },
+    {
+     "id": "turkeys",
+     "prop": "Turkeys (rod puppets)",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "walk the ground line during the Alleghenies line, then fade"
+    },
+    {
+     "id": "land_l01",
+     "prop": "Terrain: idaho sawtooth",
+     "band": "D6",
+     "lights": [
+      "K",
+      "W"
+     ],
+     "motion": "fades in on s02.l01, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l01_pine0",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l01, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l01_pine1",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l01, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l01_deer2",
+     "prop": "Foreground: deer",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l01, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l01_pine3",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l01, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "ground",
+     "prop": "Ground line with grass tufts (foreground floor)",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "a fixed ledge; the foreground puppets are carried along it"
+    },
+    {
+     "id": "land_l02",
+     "prop": "Terrain: glacier peaks",
+     "band": "D6",
+     "lights": [
+      "K",
+      "W"
+     ],
+     "motion": "fades in on s02.l02, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l02_pine0",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l02, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l02_deer1",
+     "prop": "Foreground: deer",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l02, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l02_pine2",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l02, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l02_pine3",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l02, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l03",
+     "prop": "Terrain: new york hills",
+     "band": "D6",
+     "lights": [
+      "K",
+      "W"
+     ],
+     "motion": "fades in on s02.l03, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l03_fence0",
+     "prop": "Foreground: fence",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l03, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l03_cow1",
+     "prop": "Foreground: cow",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l03, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l03_barn2",
+     "prop": "Foreground: barn",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l03, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l03_fence3",
+     "prop": "Foreground: fence",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l03, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l04",
+     "prop": "Terrain: allegheny ridges wide",
+     "band": "D6",
+     "lights": [
+      "K",
+      "W"
+     ],
+     "motion": "fades in on s02.l04, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l04_pine0",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l04, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l04_pine1",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l04, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l04_deer2",
+     "prop": "Foreground: deer",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l04, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l04_pine3",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l04, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l05",
+     "prop": "Terrain: minnesota pines",
+     "band": "D6",
+     "lights": [
+      "K",
+      "W"
+     ],
+     "motion": "fades in on s02.l05, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l05_pine0",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l05, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l05_pine1",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l05, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l05_deer2",
+     "prop": "Foreground: deer",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l05, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l05_pine3",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l05, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l05_pine4",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l05, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l06",
+     "prop": "Terrain: gulf delta",
+     "band": "D6",
+     "lights": [
+      "K",
+      "W"
+     ],
+     "motion": "fades in on s02.l06, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l06_reeds0",
+     "prop": "Foreground: reeds",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l06, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l06_heron1",
+     "prop": "Foreground: heron",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l06, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l06_reeds2",
+     "prop": "Foreground: reeds",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l06, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l06_reeds3",
+     "prop": "Foreground: reeds",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l06, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l06_heron4",
+     "prop": "Foreground: heron",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l06, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l07",
+     "prop": "Terrain: streams wide",
+     "band": "D6",
+     "lights": [
+      "K",
+      "W"
+     ],
+     "motion": "fades in on s02.l07, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l07_cow0",
+     "prop": "Foreground: cow",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l07, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l07_cow1",
+     "prop": "Foreground: cow",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l07, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l07_fence2",
+     "prop": "Foreground: fence",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l07, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l07_windmill3",
+     "prop": "Foreground: windmill",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l07, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l10",
+     "prop": "Terrain: gulf delta",
+     "band": "D6",
+     "lights": [
+      "K",
+      "W"
+     ],
+     "motion": "fades in on s02.l10, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l10_reeds0",
+     "prop": "Foreground: reeds",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l10, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l10_heron1",
+     "prop": "Foreground: heron",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l10, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l10_reeds2",
+     "prop": "Foreground: reeds",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l10, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l10_reeds3",
+     "prop": "Foreground: reeds",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l10, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l10_heron4",
+     "prop": "Foreground: heron",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s02.l10, drifts sideways, fades out for the next place"
+    }
+   ]
+  },
+  {
+   "scene": "s03",
+   "title": "The Tributaries",
+   "lightPlan": "K tight key spot and W soft wash side by side 750 cm back: the foreground blocks both (black), the place terrain only K (grey), the far range only W (pale, blurred); overhead projectors O1 (stage left) and O2 (stage right) stand either side of K, each keystoned across the whole screen, and dissolve between stylized map sheets (cities as landmarks), each named river or place traced in blue marker on an overlay.",
+   "parallax": "C jumps position per name, so each flashed landscape lands at a different scale and offset behind the map.",
+   "props": [
+    {
+     "id": "foothill",
+     "prop": "Far range (far background)",
+     "band": "D7",
+     "lights": [
+      "W"
+     ],
+     "motion": "drifts slowly across the whole scene; cast only by the soft wash W, so it is big, blurred and pale behind the grey terrain"
+    },
+    {
+     "id": "land_l01",
+     "prop": "Terrain: badlands bison",
+     "band": "D6",
+     "lights": [
+      "K",
+      "W"
+     ],
+     "motion": "fades in on s03.l01, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l01_bison0",
+     "prop": "Foreground: bison",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l01, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l01_bison1",
+     "prop": "Foreground: bison",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l01, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l01_bison2",
+     "prop": "Foreground: bison",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l01, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l01_bison3",
+     "prop": "Foreground: bison",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l01, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "ground",
+     "prop": "Ground line with grass tufts (foreground floor)",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "a fixed ledge; the foreground puppets are carried along it"
+    },
+    {
+     "id": "land_l02",
+     "prop": "Terrain: high plains",
+     "band": "D6",
+     "lights": [
+      "K",
+      "W"
+     ],
+     "motion": "fades in on s03.l02, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l02_windmill0",
+     "prop": "Foreground: windmill",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l02, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l02_cow1",
+     "prop": "Foreground: cow",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l02, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l02_fence2",
+     "prop": "Foreground: fence",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l02, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l02_cow3",
+     "prop": "Foreground: cow",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l02, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l03",
+     "prop": "Terrain: badlands bison",
+     "band": "D6",
+     "lights": [
+      "K",
+      "W"
+     ],
+     "motion": "fades in on s03.l03, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l03_bison0",
+     "prop": "Foreground: bison",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l03, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l03_bison1",
+     "prop": "Foreground: bison",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l03, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l03_bison2",
+     "prop": "Foreground: bison",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l03, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l03_bison3",
+     "prop": "Foreground: bison",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l03, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l04",
+     "prop": "Terrain: prairie farm",
+     "band": "D6",
+     "lights": [
+      "K",
+      "W"
+     ],
+     "motion": "fades in on s03.l04, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l04_barn0",
+     "prop": "Foreground: barn",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l04, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l04_fence1",
+     "prop": "Foreground: fence",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l04, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l04_cow2",
+     "prop": "Foreground: cow",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l04, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l04_windmill3",
+     "prop": "Foreground: windmill",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l04, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l05",
+     "prop": "Terrain: prairie farm",
+     "band": "D6",
+     "lights": [
+      "K",
+      "W"
+     ],
+     "motion": "fades in on s03.l05, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l05_barn0",
+     "prop": "Foreground: barn",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l05, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l05_fence1",
+     "prop": "Foreground: fence",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l05, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l05_cow2",
+     "prop": "Foreground: cow",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l05, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l05_windmill3",
+     "prop": "Foreground: windmill",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l05, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l06",
+     "prop": "Terrain: allegheny ridges wide",
+     "band": "D6",
+     "lights": [
+      "K",
+      "W"
+     ],
+     "motion": "fades in on s03.l06, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l06_pine0",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l06, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l06_pine1",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l06, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l06_deer2",
+     "prop": "Foreground: deer",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l06, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l06_pine3",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l06, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l07",
+     "prop": "Terrain: river bluffs",
+     "band": "D6",
+     "lights": [
+      "K",
+      "W"
+     ],
+     "motion": "fades in on s03.l07, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l07_pine0",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l07, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l07_deer1",
+     "prop": "Foreground: deer",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l07, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l07_pine2",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l07, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l07_reeds3",
+     "prop": "Foreground: reeds",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l07, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l08",
+     "prop": "Terrain: river bluffs",
+     "band": "D6",
+     "lights": [
+      "K",
+      "W"
+     ],
+     "motion": "fades in on s03.l08, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l08_pine0",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l08, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l08_deer1",
+     "prop": "Foreground: deer",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l08, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l08_pine2",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l08, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l08_reeds3",
+     "prop": "Foreground: reeds",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l08, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l09",
+     "prop": "Terrain: gulf delta",
+     "band": "D6",
+     "lights": [
+      "K",
+      "W"
+     ],
+     "motion": "fades in on s03.l09, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l09_reeds0",
+     "prop": "Foreground: reeds",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l09, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l09_heron1",
+     "prop": "Foreground: heron",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l09, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l09_reeds2",
+     "prop": "Foreground: reeds",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l09, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l09_reeds3",
+     "prop": "Foreground: reeds",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l09, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l09_heron4",
+     "prop": "Foreground: heron",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l09, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l10",
+     "prop": "Terrain: glacier peaks",
+     "band": "D6",
+     "lights": [
+      "K",
+      "W"
+     ],
+     "motion": "fades in on s03.l10, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l10_pine0",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l10, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l10_deer1",
+     "prop": "Foreground: deer",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l10, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l10_pine2",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l10, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l10_pine3",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l10, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l11",
+     "prop": "Terrain: allegheny ridges wide",
+     "band": "D6",
+     "lights": [
+      "K",
+      "W"
+     ],
+     "motion": "fades in on s03.l11, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l11_pine0",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l11, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l11_pine1",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l11, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l11_deer2",
+     "prop": "Foreground: deer",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l11, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l11_pine3",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l11, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l12",
+     "prop": "Terrain: high plains",
+     "band": "D6",
+     "lights": [
+      "K",
+      "W"
+     ],
+     "motion": "fades in on s03.l12, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l12_windmill0",
+     "prop": "Foreground: windmill",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l12, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l12_cow1",
+     "prop": "Foreground: cow",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l12, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l12_fence2",
+     "prop": "Foreground: fence",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l12, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l12_cow3",
+     "prop": "Foreground: cow",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l12, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l13",
+     "prop": "Terrain: high plains",
+     "band": "D6",
+     "lights": [
+      "K",
+      "W"
+     ],
+     "motion": "fades in on s03.l13, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l13_windmill0",
+     "prop": "Foreground: windmill",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l13, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l13_cow1",
+     "prop": "Foreground: cow",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l13, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l13_fence2",
+     "prop": "Foreground: fence",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l13, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l13_cow3",
+     "prop": "Foreground: cow",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l13, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l14",
+     "prop": "Terrain: minnesota pines",
+     "band": "D6",
+     "lights": [
+      "K",
+      "W"
+     ],
+     "motion": "fades in on s03.l14, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l14_pine0",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l14, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l14_pine1",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l14, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l14_deer2",
+     "prop": "Foreground: deer",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l14, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l14_pine3",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l14, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l14_pine4",
+     "prop": "Foreground: pine",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l14, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l15",
+     "prop": "Terrain: streams wide",
+     "band": "D6",
+     "lights": [
+      "K",
+      "W"
+     ],
+     "motion": "fades in on s03.l15, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l15_cow0",
+     "prop": "Foreground: cow",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l15, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l15_cow1",
+     "prop": "Foreground: cow",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l15, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l15_fence2",
+     "prop": "Foreground: fence",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l15, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l15_windmill3",
+     "prop": "Foreground: windmill",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l15, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l17",
+     "prop": "Terrain: gulf delta",
+     "band": "D6",
+     "lights": [
+      "K",
+      "W"
+     ],
+     "motion": "fades in on s03.l17, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l17_reeds0",
+     "prop": "Foreground: reeds",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l17, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l17_heron1",
+     "prop": "Foreground: heron",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l17, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l17_reeds2",
+     "prop": "Foreground: reeds",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l17, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l17_reeds3",
+     "prop": "Foreground: reeds",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l17, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l17_heron4",
+     "prop": "Foreground: heron",
+     "band": "D5",
+     "lights": [
+      "K",
+      "W",
+      "E"
+     ],
+     "motion": "fades in on s03.l17, drifts sideways, fades out for the next place"
+    }
+   ]
+  },
+  {
+   "scene": "s04",
+   "title": "The Levee",
+   "lightPlan": "K warm key; E added for the wide delta shot; K pans to follow the haulers.",
+   "parallax": "Haulers at D1 track the pan while the far town at D3 slides against them.",
+   "props": [
+    {
+     "id": "levee",
+     "prop": "Levee",
+     "band": "D1",
+     "lights": [
+      "K",
+      "E"
+     ],
+     "motion": "grows in length across screen"
+    },
+    {
+     "id": "city_markers",
+     "prop": "City markers",
+     "band": "F",
+     "lights": [
+      "F"
+     ],
+     "motion": "stamped along the levee"
+    },
+    {
+     "id": "worker_with_basket_articulated",
+     "prop": "Worker with basket (articulated)",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "work loop, many phase-offset copies"
+    },
+    {
+     "id": "mule_and_cart_articulated",
+     "prop": "Mule and cart (articulated)",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "haul loop"
+    },
+    {
+     "id": "colonial_workers_short_dyke",
+     "prop": "Colonial workers, short dyke",
+     "band": "D0",
+     "lights": [
+      "K"
+     ],
+     "motion": "pressed, sepia translucent hide"
+    },
+    {
+     "id": "new_orleans_skyline",
+     "prop": "New Orleans skyline",
+     "band": "D1",
+     "lights": [
+      "W"
+     ],
+     "motion": "static, faint distant haze"
+    },
+    {
+     "id": "delta_plain",
+     "prop": "Delta plain",
+     "band": "D2",
+     "lights": [
+      "E"
+     ],
+     "motion": "flood shadow spills across, then walled back"
+    }
+   ]
+  },
+  {
+   "scene": "s05",
+   "title": "Cotton King",
+   "lightPlan": "K warm; C amber spot follows the bales.",
+   "parallax": "Bales pressed at D0 stay put in size while the steamboat at D2 drifts behind and the far shore at D3 slides slower.",
+   "props": [
+    {
+     "id": "cotton_bales",
+     "prop": "Cotton bales",
+     "band": "D0",
+     "lights": [
+      "K",
+      "C"
+     ],
+     "motion": "roll down ramp, translucent warm"
+    },
+    {
+     "id": "ramp",
+     "prop": "Ramp",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "static"
+    },
+    {
+     "id": "steamboat",
+     "prop": "Steamboat",
+     "band": "D2",
+     "lights": [
+      "K"
+     ],
+     "motion": "crosses left to right, sinks lower per bale"
+    },
+    {
+     "id": "far_shore_and_gin_house",
+     "prop": "Far shore and gin house",
+     "band": "D1",
+     "lights": [
+      "W"
+     ],
+     "motion": "static, faint distant haze"
+    }
+   ]
+  },
+  {
+   "scene": "s06",
+   "title": "The War",
+   "lightPlan": "K alone, guttering; W off.",
+   "parallax": "Soldiers exit by walking toward the lamp: D1 to D4, growing and blurring.",
+   "props": [
+    {
+     "id": "marching_soldiers",
+     "prop": "Marching soldiers",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "march across, thin out"
+    },
+    {
+     "id": "flag",
+     "prop": "Flag",
+     "band": "D2",
+     "lights": [
+      "K"
+     ],
+     "motion": "carried, sags"
+    },
+    {
+     "id": "soldier_exits",
+     "prop": "Soldier exits",
+     "band": "D4",
+     "lights": [
+      "K"
+     ],
+     "motion": "dissolve toward lamp"
+    },
+    {
+     "id": "eroded_field",
+     "prop": "Eroded field",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "replaces soldiers"
+    }
+   ]
+  },
+  {
+   "scene": "s07",
+   "title": "Lee's Farewell",
+   "lightPlan": "K low; F letters text if not narrated.",
+   "parallax": "None; held image.",
+   "props": [
+    {
+     "id": "horse_and_rider",
+     "prop": "Horse and rider",
+     "band": "D2",
+     "lights": [
+      "K"
+     ],
+     "motion": "still"
+    }
+   ]
+  },
+  {
+   "scene": "s08",
+   "title": "Lumber",
+   "lightPlan": "K for forest; E for train; C cold green on trees.",
+   "parallax": "Trees planted at D0/D1 stay sharp; river and logs at D2 drift past behind; K trucks during log drive.",
+   "props": [
+    {
+     "id": "tree_puppets_8_species",
+     "prop": "Tree puppets (8 species)",
+     "band": "D0",
+     "lights": [
+      "K",
+      "C"
+     ],
+     "motion": "planted one per name, lacework"
+    },
+    {
+     "id": "train",
+     "prop": "Train",
+     "band": "D2",
+     "lights": [
+      "E"
+     ],
+     "motion": "crosses, steamboat fades"
+    },
+    {
+     "id": "steamboat",
+     "prop": "Steamboat",
+     "band": "D2",
+     "lights": [
+      "K"
+     ],
+     "motion": "fades out"
+    },
+    {
+     "id": "lumberjacks_articulated",
+     "prop": "Lumberjacks (articulated)",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "felling loop"
+    },
+    {
+     "id": "logs",
+     "prop": "Logs",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "fall, then drift"
+    },
+    {
+     "id": "log_raft",
+     "prop": "Log raft",
+     "band": "D2",
+     "lights": [
+      "K"
+     ],
+     "motion": "drifts downriver"
+    },
+    {
+     "id": "town_stamps",
+     "prop": "Town stamps",
+     "band": "F",
+     "lights": [
+      "F"
+     ],
+     "motion": "St. Paul, St. Louis, St. Joe"
+    }
+   ]
+  },
+  {
+   "scene": "s09",
+   "title": "Iron, Coal and Cities",
+   "lightPlan": "E primary (cold); K returns for cotton; C red-orange behind mills.",
+   "parallax": "Skylines start near the lamp at D3 (huge, soft) and settle to D1 (sharp), as if arriving from foreground into place; E trucks across the city pairs.",
+   "props": [
+    {
+     "id": "distant_hills",
+     "prop": "Distant hills",
+     "band": "D1",
+     "lights": [
+      "W"
+     ],
+     "motion": "static, faint"
+    },
+    {
+     "id": "coal_barges",
+     "prop": "Coal barges",
+     "band": "D2",
+     "lights": [
+      "E"
+     ],
+     "motion": "move downriver"
+    },
+    {
+     "id": "smokestacks_and_mills",
+     "prop": "Smokestacks and mills",
+     "band": "D2",
+     "lights": [
+      "E",
+      "C"
+     ],
+     "motion": "grow up from below"
+    },
+    {
+     "id": "smoke",
+     "prop": "Smoke",
+     "band": "D3",
+     "lights": [
+      "C"
+     ],
+     "motion": "rising particles"
+    },
+    {
+     "id": "rail_lines",
+     "prop": "Rail lines",
+     "band": "F",
+     "lights": [
+      "F"
+     ],
+     "motion": "drawn west and south"
+    },
+    {
+     "id": "bale_stacks",
+     "prop": "Bale stacks",
+     "band": "D0",
+     "lights": [
+      "K"
+     ],
+     "motion": "stack faster"
+    },
+    {
+     "id": "city_skylines_10",
+     "prop": "City skylines (10)",
+     "band": "D3",
+     "lights": [
+      "E"
+     ],
+     "motion": "each pair moves D3 to D1 on its beat"
+    }
+   ]
+  },
+  {
+   "scene": "s10",
+   "title": "At What a Cost",
+   "lightPlan": "K then cold E only; C orange glow behind hills.",
+   "parallax": "Hill layers at D1/D2/D3 are cut top-down in order, foreground (D3) to distant (D1), so the landscape flattens.",
+   "props": [
+    {
+     "id": "tree_puppets",
+     "prop": "Tree puppets",
+     "band": "D0",
+     "lights": [
+      "K"
+     ],
+     "motion": "fall as named"
+    },
+    {
+     "id": "hills_distant_layer",
+     "prop": "Hills, distant layer",
+     "band": "D1",
+     "lights": [
+      "E",
+      "C"
+     ],
+     "motion": "tops sliced away"
+    },
+    {
+     "id": "hills_mid",
+     "prop": "Hills, mid",
+     "band": "D2",
+     "lights": [
+      "E",
+      "C"
+     ],
+     "motion": "tops sliced"
+    },
+    {
+     "id": "hills_foreground_layer",
+     "prop": "Hills, foreground layer",
+     "band": "D3",
+     "lights": [
+      "E",
+      "C"
+     ],
+     "motion": "tops sliced"
+    },
+    {
+     "id": "burn_glow",
+     "prop": "Burn glow",
+     "band": "D4",
+     "lights": [
+      "C"
+     ],
+     "motion": "orange wash through cut tops"
+    }
+   ]
+  },
+  {
+   "scene": "s11",
+   "title": "The Water Comes Down",
+   "lightPlan": "E cool; W for rain haze; F for years and map.",
+   "parallax": "Distant rain at D1 is faint and slow; foreground rain at D3 is big, soft and fast, giving depth.",
+   "props": [
+    {
+     "id": "bare_hills",
+     "prop": "Bare hills",
+     "band": "D2",
+     "lights": [
+      "E"
+     ],
+     "motion": "static"
+    },
+    {
+     "id": "rain_distant",
+     "prop": "Rain, distant",
+     "band": "D1",
+     "lights": [
+      "W"
+     ],
+     "motion": "falls slow and faint"
+    },
+    {
+     "id": "rain_foreground",
+     "prop": "Rain, foreground",
+     "band": "D3",
+     "lights": [
+      "E"
+     ],
+     "motion": "big soft streaks falling fast"
+    },
+    {
+     "id": "runoff_streams",
+     "prop": "Runoff streams",
+     "band": "D1",
+     "lights": [
+      "E"
+     ],
+     "motion": "pour downhill"
+    },
+    {
+     "id": "water_level",
+     "prop": "Water level",
+     "band": "D0",
+     "lights": [
+      "E"
+     ],
+     "motion": "rises a notch per year"
+    },
+    {
+     "id": "basin_map_red",
+     "prop": "Basin map (red)",
+     "band": "F",
+     "lights": [
+      "F"
+     ],
+     "motion": "redrawn with the second litany"
+    }
+   ]
+  },
+  {
+   "scene": "s12",
+   "title": "The Long Vigil",
+   "lightPlan": "K at levee watch posts; E behind the water.",
+   "parallax": "K trucks slowly the length of the levee: watchmen at D1 hold while a foreground post at D3 sweeps past.",
+   "props": [
+    {
+     "id": "levee",
+     "prop": "Levee",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "static"
+    },
+    {
+     "id": "watchmen",
+     "prop": "Watchmen",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "stand at intervals"
+    },
+    {
+     "id": "river_gauge",
+     "prop": "River gauge",
+     "band": "D0",
+     "lights": [
+      "K"
+     ],
+     "motion": "marked post, water climbs"
+    },
+    {
+     "id": "water_body",
+     "prop": "Water body",
+     "band": "D2",
+     "lights": [
+      "E"
+     ],
+     "motion": "rises per call"
+    },
+    {
+     "id": "far_bank",
+     "prop": "Far bank",
+     "band": "D1",
+     "lights": [
+      "W"
+     ],
+     "motion": "static, faint"
+    }
+   ]
+  },
+  {
+   "scene": "s13",
+   "title": "The Flood Fight",
+   "lightPlan": "Two lamps K and C at different angles so every call has an echo shadow; E for crowd.",
+   "parallax": "C swings 40 cm between paired calls, so the echo shadow of each figure shifts by depth.",
+   "props": [
+    {
+     "id": "telegraph_and_messenger",
+     "prop": "Telegraph and messenger",
+     "band": "D1",
+     "lights": [
+      "K",
+      "C"
+     ],
+     "motion": "double shadow per call"
+    },
+    {
+     "id": "rescue_boats",
+     "prop": "Rescue boats",
+     "band": "D2",
+     "lights": [
+      "E"
+     ],
+     "motion": "pour in from left"
+    },
+    {
+     "id": "sandbag_line",
+     "prop": "Sandbag line",
+     "band": "D1",
+     "lights": [
+      "E"
+     ],
+     "motion": "built by work loop"
+    },
+    {
+     "id": "rescuers_articulated",
+     "prop": "Rescuers (articulated)",
+     "band": "D1",
+     "lights": [
+      "E"
+     ],
+     "motion": "haul loop"
+    },
+    {
+     "id": "banners",
+     "prop": "Banners",
+     "band": "D2",
+     "lights": [
+      "E"
+     ],
+     "motion": "march across"
+    },
+    {
+     "id": "refugee_line",
+     "prop": "Refugee line",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "walk, bundles"
+    },
+    {
+     "id": "tents",
+     "prop": "Tents",
+     "band": "D1",
+     "lights": [
+      "W"
+     ],
+     "motion": "appear in rows, faint"
+    },
+    {
+     "id": "numbers_and_city_names",
+     "prop": "Numbers and city names",
+     "band": "F",
+     "lights": [
+      "F"
+     ],
+     "motion": "lettered"
+    }
+   ]
+  },
+  {
+   "scene": "s14",
+   "title": "The River Claims Her Valley",
+   "lightPlan": "K guttering; E behind water.",
+   "parallax": "Floating houses at D1 and cattle at D2 drift at different rates under a lamp sway as the water rises.",
+   "props": [
+    {
+     "id": "levee_breach",
+     "prop": "Levee breach",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "breaks open"
+    },
+    {
+     "id": "flood_water",
+     "prop": "Flood water",
+     "band": "D0",
+     "lights": [
+      "E"
+     ],
+     "motion": "fills screen from bottom"
+    },
+    {
+     "id": "houses",
+     "prop": "Houses",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "float loose"
+    },
+    {
+     "id": "cattle",
+     "prop": "Cattle",
+     "band": "D2",
+     "lights": [
+      "K"
+     ],
+     "motion": "float"
+    },
+    {
+     "id": "skylines",
+     "prop": "Skylines",
+     "band": "D1",
+     "lights": [
+      "W"
+     ],
+     "motion": "sink, faint"
+    }
+   ]
+  },
+  {
+   "scene": "s15",
+   "title": "Topsoil to the Gulf",
+   "lightPlan": "E low and steady; W haze.",
+   "parallax": "Plowman moves right across D1 while abandoned fields stay behind at D2.",
+   "props": [
+    {
+     "id": "hillsides",
+     "prop": "Hillsides",
+     "band": "D2",
+     "lights": [
+      "E"
+     ],
+     "motion": "soil particles stream off"
+    },
+    {
+     "id": "plowman_mule_and_plow_articulate",
+     "prop": "Plowman, mule and plow (articulated)",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "plow loop, then move on"
+    },
+    {
+     "id": "gullied_fields",
+     "prop": "Gullied fields",
+     "band": "D2",
+     "lights": [
+      "E"
+     ],
+     "motion": "left behind"
+    },
+    {
+     "id": "delta",
+     "prop": "Delta",
+     "band": "D1",
+     "lights": [
+      "E"
+     ],
+     "motion": "soil pours in"
+    },
+    {
+     "id": "tonnage",
+     "prop": "Tonnage",
+     "band": "F",
+     "lights": [
+      "F"
+     ],
+     "motion": "lettered"
+    }
+   ]
+  },
+  {
+   "scene": "s16",
+   "title": "Poor Land, Poor People",
+   "lightPlan": "K warm but dim; family pressed for close-up.",
+   "parallax": "Close-up: family at D0 sharp, shack at D2 slightly larger and softer; K dollies toward the screen so the shack shrinks and settles while the family holds.",
+   "props": [
+    {
+     "id": "tenant_shack",
+     "prop": "Tenant shack",
+     "band": "D2",
+     "lights": [
+      "K"
+     ],
+     "motion": "static"
+    },
+    {
+     "id": "cracked_field",
+     "prop": "Cracked field",
+     "band": "D1",
+     "lights": [
+      "W"
+     ],
+     "motion": "static, faint behind the family"
+    },
+    {
+     "id": "sharecropper_family_articulated",
+     "prop": "Sharecropper family (articulated)",
+     "band": "D0",
+     "lights": [
+      "K"
+     ],
+     "motion": "pressed, sharp"
+    },
+    {
+     "id": "store_counter_and_ledger",
+     "prop": "Store counter and ledger",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "set change"
+    },
+    {
+     "id": "children",
+     "prop": "Children",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "grow across a time cut"
+    },
+    {
+     "id": "quote",
+     "prop": "Quote",
+     "band": "F",
+     "lights": [
+      "F"
+     ],
+     "motion": "lettered"
+    }
+   ]
+  },
+  {
+   "scene": "s17",
+   "title": "Out of Joint",
+   "lightPlan": "F map; C amber dust from left; E blue flood from right.",
+   "parallax": "C and E converge from opposite sides; dust at D3 and floods at D2 move at different rates.",
+   "props": [
+    {
+     "id": "state_map",
+     "prop": "State map",
+     "band": "F",
+     "lights": [
+      "F"
+     ],
+     "motion": "drawn"
+    },
+    {
+     "id": "dust",
+     "prop": "Dust",
+     "band": "D3",
+     "lights": [
+      "C"
+     ],
+     "motion": "blows in from left"
+    },
+    {
+     "id": "flood",
+     "prop": "Flood",
+     "band": "D2",
+     "lights": [
+      "E"
+     ],
+     "motion": "rises from right"
+    },
+    {
+     "id": "forest_icons",
+     "prop": "Forest icons",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "nine of ten removed"
+    }
+   ]
+  },
+  {
+   "scene": "s18",
+   "title": "The Dams",
+   "lightPlan": "E steady replaces K; W rain haze.",
+   "parallax": "Dam rises from D3 toward D1 and sharpens; lock chain recedes D1 to D3 down the river.",
+   "props": [
+    {
+     "id": "valley",
+     "prop": "Valley",
+     "band": "D1",
+     "lights": [
+      "W"
+     ],
+     "motion": "static, faint"
+    },
+    {
+     "id": "norris_dam",
+     "prop": "Norris Dam",
+     "band": "D2",
+     "lights": [
+      "E"
+     ],
+     "motion": "rises"
+    },
+    {
+     "id": "reservoir_water",
+     "prop": "Reservoir water",
+     "band": "D1",
+     "lights": [
+      "E"
+     ],
+     "motion": "pools behind dam"
+    },
+    {
+     "id": "dam_and_lock_chain",
+     "prop": "Dam and lock chain",
+     "band": "D2",
+     "lights": [
+      "E"
+     ],
+     "motion": "steps down to D3"
+    }
+   ]
+  },
+  {
+   "scene": "s19",
+   "title": "Roots to Hold the Water",
+   "lightPlan": "K warm returns with E.",
+   "parallax": "Seedlings at D0 grow while a faint forest fills in under the wash.",
+   "props": [
+    {
+     "id": "seedlings_to_trees",
+     "prop": "Seedlings to trees",
+     "band": "D0",
+     "lights": [
+      "K"
+     ],
+     "motion": "planted, grow"
+    },
+    {
+     "id": "ccc_planters_articulated",
+     "prop": "CCC planters (articulated)",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "plant loop"
+    },
+    {
+     "id": "distant_new_forest",
+     "prop": "Distant new forest",
+     "band": "D1",
+     "lights": [
+      "W"
+     ],
+     "motion": "fills in, faint"
+    },
+    {
+     "id": "roots",
+     "prop": "Roots",
+     "band": "F",
+     "lights": [
+      "F"
+     ],
+     "motion": "drawn holding water"
+    },
+    {
+     "id": "contour_fields",
+     "prop": "Contour fields",
+     "band": "D2",
+     "lights": [
+      "E"
+     ],
+     "motion": "redrawn as strips"
+    }
+   ]
+  },
+  {
+   "scene": "s20",
+   "title": "Homesteads",
+   "lightPlan": "K warm; C warm interior glow.",
+   "parallax": "Builders at D1 work on a frame at D2; C inside the frame turns on.",
+   "props": [
+    {
+     "id": "house_frame",
+     "prop": "House frame",
+     "band": "D2",
+     "lights": [
+      "K",
+      "C"
+     ],
+     "motion": "raised"
+    },
+    {
+     "id": "homesteaders_articulated",
+     "prop": "Homesteaders (articulated)",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "hammer loop"
+    },
+    {
+     "id": "hands_and_coins",
+     "prop": "Hands and coins",
+     "band": "D0",
+     "lights": [
+      "K"
+     ],
+     "motion": "pressed hand shadows"
+    }
+   ]
+  },
+  {
+   "scene": "s21",
+   "title": "Power",
+   "lightPlan": "E for turbines; C for windows; all lights up at the end.",
+   "parallax": "Poles step from D3 down to D0, so they shrink and sharpen into the distance; all rigs truck together on the last line.",
+   "props": [
+    {
+     "id": "turbine_cutaway",
+     "prop": "Turbine cutaway",
+     "band": "D1",
+     "lights": [
+      "E"
+     ],
+     "motion": "spins"
+    },
+    {
+     "id": "power_poles",
+     "prop": "Power poles",
+     "band": "D3",
+     "lights": [
+      "E"
+     ],
+     "motion": "nearest pole at D3, each next one a band closer to the screen, so the line recedes"
+    },
+    {
+     "id": "houses_with_windows",
+     "prop": "Houses with windows",
+     "band": "D1",
+     "lights": [
+      "C"
+     ],
+     "motion": "light up in sequence"
+    },
+    {
+     "id": "power_lines",
+     "prop": "Power lines",
+     "band": "F",
+     "lights": [
+      "F"
+     ],
+     "motion": "drawn on the beat"
+    }
+   ]
+  },
+  {
+   "scene": "s22",
+   "title": "Epilogue",
+   "lightPlan": "Pending rewrite.",
+   "parallax": "Pending.",
+   "props": []
+  }
+ ]
+}

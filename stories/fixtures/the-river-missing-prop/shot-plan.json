@@ -1,0 +1,1505 @@
+{
+ "format": "shadowmaster.shot-plan",
+ "version": 1,
+ "title": "The River",
+ "note": "Planned against the original narration; scenes map one to one onto the planned rewrite.",
+ "shots": [
+  {
+   "scene": "s01",
+   "lines": "",
+   "title": "Lamp up",
+   "desc": "Black screen; a single flame lamp fades up and the cloth glows warm.",
+   "props": [
+    "screen"
+   ],
+   "caps": [
+    "light.flame",
+    "light.fade"
+   ],
+   "sound": "low drone",
+   "id": "s01.sh01",
+   "lineIds": [],
+   "estSeconds": 6
+  },
+  {
+   "scene": "s01",
+   "lines": "1-10",
+   "title": "Epigraph",
+   "desc": "Twain epigraph lettered across the screen by a front laser, one sentence at a time, while a faint river line draws underneath.",
+   "props": [],
+   "caps": [
+    "laser.text",
+    "laser.draw"
+   ],
+   "sound": "sparse marimba",
+   "id": "s01.sh02",
+   "lineIds": [
+    "s01.l01",
+    "s01.l02",
+    "s01.l03",
+    "s01.l04",
+    "s01.l05",
+    "s01.l06",
+    "s01.l07",
+    "s01.l08",
+    "s01.l09",
+    "s01.l10"
+   ],
+   "estSeconds": 179
+  },
+  {
+   "scene": "s02",
+   "lines": "1-2",
+   "title": "Glacier peaks",
+   "desc": "Layered mountain range rises from the screen base, far layers soft and large, near layers sharp. Lamp dollies slowly toward screen.",
+   "props": [
+    "mountain range (3 depth layers)"
+   ],
+   "caps": [
+    "set.layers",
+    "set.grow",
+    "light.move",
+    "light.flame"
+   ],
+   "sound": "",
+   "id": "s02.sh01",
+   "lineIds": [
+    "s02.l01",
+    "s02.l02"
+   ],
+   "estSeconds": 11,
+   "propIds": [
+    "foothill",
+    "land_l01",
+    "land_l02",
+    "land_l03",
+    "land_l04",
+    "land_l05",
+    "land_l06",
+    "land_l07",
+    "land_l10",
+    "turkeys"
+   ]
+  },
+  {
+   "scene": "s02",
+   "lines": "3-5",
+   "title": "Ridges east",
+   "desc": "Truck the lamp sideways to reveal Allegheny ridges with turkey silhouettes; Minnesota lakes as cut-outs.",
+   "props": [
+    "ridge layers",
+    "turkey",
+    "lake cut-outs"
+   ],
+   "caps": [
+    "set.layers",
+    "light.move",
+    "fig.rigid"
+   ],
+   "sound": "",
+   "id": "s02.sh02",
+   "lineIds": [
+    "s02.l03",
+    "s02.l04",
+    "s02.l05"
+   ],
+   "estSeconds": 16,
+   "propIds": [
+    "land_l01",
+    "land_l02",
+    "land_l03",
+    "land_l04",
+    "land_l05",
+    "land_l06",
+    "land_l07",
+    "land_l10",
+    "turkeys"
+   ]
+  },
+  {
+   "scene": "s02",
+   "lines": "6-10",
+   "title": "Water gathers",
+   "desc": "Thin streams run down every slope and join a trunk river crossing the screen; laser traces each join.",
+   "props": [
+    "stream paths",
+    "trunk river"
+   ],
+   "caps": [
+    "fx.water",
+    "laser.draw"
+   ],
+   "sound": "rising strings",
+   "id": "s02.sh03",
+   "lineIds": [
+    "s02.l06",
+    "s02.l07",
+    "s02.l08",
+    "s02.l09",
+    "s02.l10"
+   ],
+   "estSeconds": 31,
+   "propIds": [
+    "land_l01",
+    "land_l02",
+    "land_l03",
+    "land_l04",
+    "land_l05",
+    "land_l06",
+    "land_l07",
+    "land_l10",
+    "turkeys"
+   ]
+  },
+  {
+   "scene": "s03",
+   "lines": "1-9",
+   "title": "Litany: tributaries",
+   "desc": "Each name is a beat: a laser draws that tributary into a growing basin map; a matching landscape silhouette flashes behind (plains, bison, bluffs).",
+   "props": [
+    "basin map",
+    "bison",
+    "bluffs",
+    "plains grass"
+   ],
+   "caps": [
+    "laser.draw",
+    "laser.map",
+    "sync.beat",
+    "set.swap"
+   ],
+   "sound": "percussion pulse per name",
+   "id": "s03.sh01",
+   "lineIds": [
+    "s03.l01",
+    "s03.l02",
+    "s03.l03",
+    "s03.l04",
+    "s03.l05",
+    "s03.l06",
+    "s03.l07",
+    "s03.l08",
+    "s03.l09"
+   ],
+   "estSeconds": 53,
+   "propIds": [
+    "land_l01",
+    "land_l02",
+    "land_l03",
+    "land_l04",
+    "land_l05",
+    "land_l06",
+    "land_l07",
+    "land_l08",
+    "land_l09",
+    "land_l10",
+    "land_l11",
+    "land_l12",
+    "land_l13",
+    "land_l14",
+    "land_l15",
+    "land_l17",
+    "steam_calliope"
+   ]
+  },
+  {
+   "scene": "s03",
+   "lines": "10-14",
+   "title": "The long rivers",
+   "desc": "Missouri, Ohio, Arkansas, Red: four long sweeps drawn from the edges inward, each with its mileage stamped.",
+   "props": [
+    "basin map"
+   ],
+   "caps": [
+    "laser.draw",
+    "laser.text",
+    "sync.beat"
+   ],
+   "sound": "",
+   "id": "s03.sh02",
+   "lineIds": [
+    "s03.l10",
+    "s03.l11",
+    "s03.l12",
+    "s03.l13",
+    "s03.l14"
+   ],
+   "estSeconds": 32,
+   "propIds": [
+    "land_l01",
+    "land_l02",
+    "land_l03",
+    "land_l04",
+    "land_l05",
+    "land_l06",
+    "land_l07",
+    "land_l08",
+    "land_l09",
+    "land_l10",
+    "land_l11",
+    "land_l12",
+    "land_l13",
+    "land_l14",
+    "land_l15",
+    "land_l17"
+   ]
+  },
+  {
+   "scene": "s03",
+   "lines": "15-17",
+   "title": "Down to the Gulf",
+   "desc": "All streams flow; camera-like pull back as the lamp moves far, the whole map shrinks to the delta.",
+   "props": [
+    "basin map",
+    "delta"
+   ],
+   "caps": [
+    "fx.water",
+    "light.move",
+    "laser.map"
+   ],
+   "sound": "full ensemble hit",
+   "id": "s03.sh03",
+   "lineIds": [
+    "s03.l15",
+    "s03.l16",
+    "s03.l17"
+   ],
+   "estSeconds": 18,
+   "propIds": [
+    "land_l01",
+    "land_l02",
+    "land_l03",
+    "land_l04",
+    "land_l05",
+    "land_l06",
+    "land_l07",
+    "land_l08",
+    "land_l09",
+    "land_l10",
+    "land_l11",
+    "land_l12",
+    "land_l13",
+    "land_l14",
+    "land_l15",
+    "land_l17"
+   ]
+  },
+  {
+   "scene": "s04",
+   "lines": "1-6",
+   "title": "City to city",
+   "desc": "City names stamp along a levee line drawn left to right; the levee rises as a long low silhouette.",
+   "props": [
+    "levee",
+    "city markers"
+   ],
+   "caps": [
+    "laser.text",
+    "set.grow",
+    "sync.beat"
+   ],
+   "sound": "stamp hits",
+   "id": "s04.sh01",
+   "lineIds": [
+    "s04.l01",
+    "s04.l02",
+    "s04.l03",
+    "s04.l04",
+    "s04.l05",
+    "s04.l06"
+   ],
+   "estSeconds": 19
+  },
+  {
+   "scene": "s04",
+   "lines": "7-8",
+   "title": "Men and mules",
+   "desc": "Repeating work cycle: workers with baskets and mules hauling carts across the levee; many instances offset in phase.",
+   "props": [
+    "worker (articulated)",
+    "mule (articulated)",
+    "cart",
+    "basket"
+   ],
+   "caps": [
+    "fig.articulated",
+    "fig.crowd",
+    "anim.loop",
+    "sound.foley"
+   ],
+   "sound": "steps and hooves on the beat",
+   "id": "s04.sh02",
+   "lineIds": [
+    "s04.l07",
+    "s04.l08"
+   ],
+   "estSeconds": 12
+  },
+  {
+   "scene": "s04",
+   "lines": "9",
+   "title": "Spanish and French dykes",
+   "desc": "Old-style figures (tricorn, cart) build a short dyke at New Orleans in sepia-tinted translucent hide.",
+   "props": [
+    "colonial worker",
+    "small dyke",
+    "New Orleans skyline"
+   ],
+   "caps": [
+    "fig.translucent",
+    "fig.press",
+    "light.colored"
+   ],
+   "sound": "",
+   "id": "s04.sh03",
+   "lineIds": [
+    "s04.l09"
+   ],
+   "estSeconds": 20
+  },
+  {
+   "scene": "s04",
+   "lines": "10-13",
+   "title": "The delta",
+   "desc": "Wide shot: the levee stretches the full screen; the old river spills a flood shadow across the plain, then is walled back.",
+   "props": [
+    "levee",
+    "delta plain"
+   ],
+   "caps": [
+    "fx.flood",
+    "set.layers"
+   ],
+   "sound": "",
+   "id": "s04.sh04",
+   "lineIds": [
+    "s04.l10",
+    "s04.l11",
+    "s04.l12",
+    "s04.l13"
+   ],
+   "estSeconds": 42
+  },
+  {
+   "scene": "s04",
+   "lines": "14-18",
+   "title": "Refrain",
+   "desc": "Men and mules again, faster; city stamps repeat.",
+   "props": [
+    "worker",
+    "mule"
+   ],
+   "caps": [
+    "fig.crowd",
+    "anim.loop",
+    "laser.text",
+    "sync.beat"
+   ],
+   "sound": "",
+   "id": "s04.sh05",
+   "lineIds": [
+    "s04.l14",
+    "s04.l15",
+    "s04.l16",
+    "s04.l17",
+    "s04.l18"
+   ],
+   "estSeconds": 17
+  },
+  {
+   "scene": "s05",
+   "lines": "1-2",
+   "title": "Cotton king",
+   "desc": "Cotton bales roll in as warm translucent figures pressed to the screen; steamboat silhouette passes behind.",
+   "props": [
+    "cotton bale",
+    "steamboat"
+   ],
+   "caps": [
+    "fig.translucent",
+    "fig.press",
+    "anim.roll"
+   ],
+   "sound": "bale thuds",
+   "id": "s05.sh01",
+   "lineIds": [
+    "s05.l01",
+    "s05.l02"
+   ],
+   "estSeconds": 15
+  },
+  {
+   "scene": "s05",
+   "lines": "3-7",
+   "title": "Rolled them off",
+   "desc": "Each state name rolls a bale down a ramp onto a boat on the downbeat; boat sinks lower with each.",
+   "props": [
+    "ramp",
+    "bale",
+    "steamboat"
+   ],
+   "caps": [
+    "anim.roll",
+    "sync.beat",
+    "laser.text"
+   ],
+   "sound": "",
+   "id": "s05.sh02",
+   "lineIds": [
+    "s05.l03",
+    "s05.l04",
+    "s05.l05",
+    "s05.l06",
+    "s05.l07"
+   ],
+   "estSeconds": 19
+  },
+  {
+   "scene": "s06",
+   "lines": "1-2",
+   "title": "We fought a war",
+   "desc": "Lights drop to one guttering flame; marching soldier silhouettes cross, thinning out.",
+   "props": [
+    "soldier (articulated)",
+    "flag"
+   ],
+   "caps": [
+    "light.flame",
+    "fig.crowd",
+    "anim.walk"
+   ],
+   "sound": "distant drum",
+   "id": "s06.sh01",
+   "lineIds": [
+    "s06.l01",
+    "s06.l02"
+   ],
+   "estSeconds": 15
+  },
+  {
+   "scene": "s06",
+   "lines": "3-6",
+   "title": "Land twice impoverished",
+   "desc": "Soldiers dissolve (move toward lamp, grow and blur) into a cracked, eroded field.",
+   "props": [
+    "eroded field"
+   ],
+   "caps": [
+    "fig.dissolve",
+    "set.swap"
+   ],
+   "sound": "",
+   "id": "s06.sh02",
+   "lineIds": [
+    "s06.l03",
+    "s06.l04",
+    "s06.l05",
+    "s06.l06"
+   ],
+   "estSeconds": 45
+  },
+  {
+   "scene": "s07",
+   "lines": "1-7",
+   "title": "Farewell",
+   "desc": "Single horse and rider held still in silhouette; text lettered by laser or narrated (to decide).",
+   "props": [
+    "horse and rider"
+   ],
+   "caps": [
+    "fig.rigid",
+    "laser.text"
+   ],
+   "sound": "",
+   "id": "s07.sh01",
+   "lineIds": [
+    "s07.l01",
+    "s07.l02",
+    "s07.l03",
+    "s07.l04",
+    "s07.l05",
+    "s07.l06",
+    "s07.l07"
+   ],
+   "estSeconds": 100
+  },
+  {
+   "scene": "s08",
+   "lines": "1-5",
+   "title": "Tree litany",
+   "desc": "Each species is a lacework tree puppet planted upright at the screen base as named.",
+   "props": [
+    "black spruce",
+    "Norway pine",
+    "Douglas fir",
+    "red cedar",
+    "scarlet oak",
+    "shagbark hickory",
+    "hemlock",
+    "aspen"
+   ],
+   "caps": [
+    "fig.lacework",
+    "set.plant",
+    "sync.beat"
+   ],
+   "sound": "",
+   "id": "s08.sh01",
+   "lineIds": [
+    "s08.l01",
+    "s08.l02",
+    "s08.l03",
+    "s08.l04",
+    "s08.l05"
+   ],
+   "estSeconds": 18
+  },
+  {
+   "scene": "s08",
+   "lines": "6-7",
+   "title": "Railroads kill steamboats",
+   "desc": "A train silhouette crosses and the steamboat fades.",
+   "props": [
+    "train",
+    "steamboat"
+   ],
+   "caps": [
+    "fig.rigid",
+    "anim.move"
+   ],
+   "sound": "",
+   "id": "s08.sh02",
+   "lineIds": [
+    "s08.l06",
+    "s08.l07"
+   ],
+   "estSeconds": 14
+  },
+  {
+   "scene": "s08",
+   "lines": "8-11",
+   "title": "Heads up!",
+   "desc": "Lumberjack figures fell trees; logs crash into the river.",
+   "props": [
+    "lumberjack (articulated)",
+    "axe",
+    "logs"
+   ],
+   "caps": [
+    "fig.articulated",
+    "fig.cut",
+    "sound.foley"
+   ],
+   "sound": "axe chops, 'Heads up!' crash",
+   "id": "s08.sh03",
+   "lineIds": [
+    "s08.l08",
+    "s08.l09",
+    "s08.l10",
+    "s08.l11"
+   ],
+   "estSeconds": 12
+  },
+  {
+   "scene": "s08",
+   "lines": "12-16",
+   "title": "Log drive",
+   "desc": "Rafts of logs drift downriver past St. Paul, St. Louis, St. Joe stamps.",
+   "props": [
+    "logs",
+    "raft",
+    "river"
+   ],
+   "caps": [
+    "fx.water",
+    "anim.move",
+    "laser.text"
+   ],
+   "sound": "",
+   "id": "s08.sh04",
+   "lineIds": [
+    "s08.l12",
+    "s08.l13",
+    "s08.l14",
+    "s08.l15",
+    "s08.l16"
+   ],
+   "estSeconds": 21
+  },
+  {
+   "scene": "s09",
+   "lines": "1-6",
+   "title": "Iron and coal",
+   "desc": "Coal barges down three rivers; hard-edged shadows under cold electric light.",
+   "props": [
+    "coal barge",
+    "hills"
+   ],
+   "caps": [
+    "light.electric",
+    "light.multi",
+    "anim.move"
+   ],
+   "sound": "",
+   "id": "s09.sh01",
+   "lineIds": [
+    "s09.l01",
+    "s09.l02",
+    "s09.l03",
+    "s09.l04",
+    "s09.l05",
+    "s09.l06"
+   ],
+   "estSeconds": 25
+  },
+  {
+   "scene": "s09",
+   "lines": "7-8",
+   "title": "Mills and railroads",
+   "desc": "Smokestacks scale up from far depth; rail lines lay themselves west and south.",
+   "props": [
+    "smokestack",
+    "rail line",
+    "factory"
+   ],
+   "caps": [
+    "set.grow",
+    "laser.draw",
+    "fx.smoke"
+   ],
+   "sound": "machine rhythm",
+   "id": "s09.sh02",
+   "lineIds": [
+    "s09.l07",
+    "s09.l08"
+   ],
+   "estSeconds": 24
+  },
+  {
+   "scene": "s09",
+   "lines": "9-12",
+   "title": "Ten, fifteen million bales",
+   "desc": "Cotton returns warm; bales stack faster, stamped with destination countries.",
+   "props": [
+    "bale"
+   ],
+   "caps": [
+    "fig.crowd",
+    "laser.text",
+    "light.colored"
+   ],
+   "sound": "",
+   "id": "s09.sh03",
+   "lineIds": [
+    "s09.l09",
+    "s09.l10",
+    "s09.l11",
+    "s09.l12"
+   ],
+   "estSeconds": 22
+  },
+  {
+   "scene": "s09",
+   "lines": "13-21",
+   "title": "A hundred cities",
+   "desc": "City skylines pop up in pairs on each pair of names; final wide shot of a built continent.",
+   "props": [
+    "skylines (10)"
+   ],
+   "caps": [
+    "set.grow",
+    "sync.beat",
+    "set.layers"
+   ],
+   "sound": "stamp pairs",
+   "id": "s09.sh04",
+   "lineIds": [
+    "s09.l13",
+    "s09.l14",
+    "s09.l15",
+    "s09.l16",
+    "s09.l17",
+    "s09.l18",
+    "s09.l19",
+    "s09.l20",
+    "s09.l21"
+   ],
+   "estSeconds": 35
+  },
+  {
+   "scene": "s10",
+   "lines": "1-3",
+   "title": "Trees again",
+   "desc": "The tree puppets return, but each falls as named.",
+   "props": [
+    "tree puppets"
+   ],
+   "caps": [
+    "fig.cut",
+    "sync.beat"
+   ],
+   "sound": "",
+   "id": "s10.sh01",
+   "lineIds": [
+    "s10.l01",
+    "s10.l02",
+    "s10.l03"
+   ],
+   "estSeconds": 12
+  },
+  {
+   "scene": "s10",
+   "lines": "4-5",
+   "title": "At what a cost",
+   "desc": "Freeze. Lights drop to a single cold lamp.",
+   "props": [],
+   "caps": [
+    "light.fade"
+   ],
+   "sound": "",
+   "id": "s10.sh02",
+   "lineIds": [
+    "s10.l04",
+    "s10.l05"
+   ],
+   "estSeconds": 11
+  },
+  {
+   "scene": "s10",
+   "lines": "6-10",
+   "title": "Cut the top off",
+   "desc": "Hill silhouettes have their tops sliced away layer by layer; burned slopes glow orange from a colored lamp behind.",
+   "props": [
+    "hills (sliceable)"
+   ],
+   "caps": [
+    "fig.cut",
+    "light.colored",
+    "fx.fire"
+   ],
+   "sound": "",
+   "id": "s10.sh03",
+   "lineIds": [
+    "s10.l06",
+    "s10.l07",
+    "s10.l08",
+    "s10.l09",
+    "s10.l10"
+   ],
+   "estSeconds": 35
+  },
+  {
+   "scene": "s11",
+   "lines": "1-5",
+   "title": "Water comes downhill",
+   "desc": "Rain; runoff streams pour down bare hills.",
+   "props": [
+    "bare hills"
+   ],
+   "caps": [
+    "fx.rain",
+    "fx.water"
+   ],
+   "sound": "rain",
+   "id": "s11.sh01",
+   "lineIds": [
+    "s11.l01",
+    "s11.l02",
+    "s11.l03",
+    "s11.l04",
+    "s11.l05"
+   ],
+   "estSeconds": 26
+  },
+  {
+   "scene": "s11",
+   "lines": "6-10",
+   "title": "Flood years",
+   "desc": "Years punched out by laser as the water level climbs a notch each.",
+   "props": [
+    "water level"
+   ],
+   "caps": [
+    "laser.text",
+    "fx.flood",
+    "sync.beat"
+   ],
+   "sound": "",
+   "id": "s11.sh02",
+   "lineIds": [
+    "s11.l06",
+    "s11.l07",
+    "s11.l08",
+    "s11.l09",
+    "s11.l10"
+   ],
+   "estSeconds": 8
+  },
+  {
+   "scene": "s11",
+   "lines": "11-22",
+   "title": "Second litany",
+   "desc": "States and rivers redrawn onto the basin map, now red, converging on the Mississippi.",
+   "props": [
+    "basin map"
+   ],
+   "caps": [
+    "laser.map",
+    "laser.draw",
+    "sync.beat"
+   ],
+   "sound": "",
+   "id": "s11.sh03",
+   "lineIds": [
+    "s11.l11",
+    "s11.l12",
+    "s11.l13",
+    "s11.l14",
+    "s11.l15",
+    "s11.l16",
+    "s11.l17",
+    "s11.l18",
+    "s11.l19",
+    "s11.l20",
+    "s11.l21",
+    "s11.l22"
+   ],
+   "estSeconds": 56
+  },
+  {
+   "scene": "s12",
+   "lines": "1-6",
+   "title": "The long vigil",
+   "desc": "Levee line with figures standing watch at intervals.",
+   "props": [
+    "levee",
+    "watchman"
+   ],
+   "caps": [
+    "fig.rigid",
+    "fig.crowd"
+   ],
+   "sound": "",
+   "id": "s12.sh01",
+   "lineIds": [
+    "s12.l01",
+    "s12.l02",
+    "s12.l03",
+    "s12.l04",
+    "s12.l05",
+    "s12.l06"
+   ],
+   "estSeconds": 21
+  },
+  {
+   "scene": "s12",
+   "lines": "7-12",
+   "title": "River rising",
+   "desc": "A gauge silhouette; each city call raises the water shadow a notch on a drum hit.",
+   "props": [
+    "river gauge",
+    "levee"
+   ],
+   "caps": [
+    "fx.flood",
+    "sync.beat"
+   ],
+   "sound": "drum per call",
+   "id": "s12.sh02",
+   "lineIds": [
+    "s12.l07",
+    "s12.l08",
+    "s12.l09",
+    "s12.l10",
+    "s12.l11",
+    "s12.l12"
+   ],
+   "estSeconds": 21
+  },
+  {
+   "scene": "s13",
+   "lines": "1-8",
+   "title": "Calls for help",
+   "desc": "Each call appears twice via two lamps at different angles: the shadow and its echo.",
+   "props": [
+    "telegraph",
+    "messenger"
+   ],
+   "caps": [
+    "light.multi",
+    "light.move",
+    "sync.beat"
+   ],
+   "sound": "telegraph clicks",
+   "id": "s13.sh01",
+   "lineIds": [
+    "s13.l01",
+    "s13.l02",
+    "s13.l03",
+    "s13.l04",
+    "s13.l05",
+    "s13.l06",
+    "s13.l07",
+    "s13.l08"
+   ],
+   "estSeconds": 29
+  },
+  {
+   "scene": "s13",
+   "lines": "9-15",
+   "title": "Armies down the river",
+   "desc": "Boats, sandbag lines and marching rescuers pour in; organization banners.",
+   "props": [
+    "rescue boat",
+    "sandbag",
+    "banner"
+   ],
+   "caps": [
+    "fig.crowd",
+    "anim.loop"
+   ],
+   "sound": "",
+   "id": "s13.sh02",
+   "lineIds": [
+    "s13.l09",
+    "s13.l10",
+    "s13.l11",
+    "s13.l12",
+    "s13.l13",
+    "s13.l14",
+    "s13.l15"
+   ],
+   "estSeconds": 45
+  },
+  {
+   "scene": "s13",
+   "lines": "16-22",
+   "title": "Food and water",
+   "desc": "Lines of refugees with bundles; city names stamped; numbers lettered.",
+   "props": [
+    "refugee figures",
+    "bundle",
+    "tent"
+   ],
+   "caps": [
+    "fig.crowd",
+    "laser.text",
+    "anim.walk"
+   ],
+   "sound": "",
+   "id": "s13.sh03",
+   "lineIds": [
+    "s13.l16",
+    "s13.l17",
+    "s13.l18",
+    "s13.l19",
+    "s13.l20",
+    "s13.l21",
+    "s13.l22"
+   ],
+   "estSeconds": 40
+  },
+  {
+   "scene": "s14",
+   "lines": "1-6",
+   "title": "The levee breaks",
+   "desc": "Water floods the full screen; houses and livestock float loose; flame lamp gutters.",
+   "props": [
+    "house",
+    "cow",
+    "levee"
+   ],
+   "caps": [
+    "fx.flood",
+    "fig.float",
+    "light.flame"
+   ],
+   "sound": "roar",
+   "id": "s14.sh01",
+   "lineIds": [
+    "s14.l01",
+    "s14.l02",
+    "s14.l03",
+    "s14.l04",
+    "s14.l05",
+    "s14.l06"
+   ],
+   "estSeconds": 23
+  },
+  {
+   "scene": "s14",
+   "lines": "7-13",
+   "title": "Years again",
+   "desc": "Year list over the flooded valley, slow; cities sink.",
+   "props": [
+    "skylines"
+   ],
+   "caps": [
+    "laser.text",
+    "fx.flood"
+   ],
+   "sound": "",
+   "id": "s14.sh02",
+   "lineIds": [
+    "s14.l07",
+    "s14.l08",
+    "s14.l09",
+    "s14.l10",
+    "s14.l11",
+    "s14.l12",
+    "s14.l13"
+   ],
+   "estSeconds": 17
+  },
+  {
+   "scene": "s15",
+   "lines": "1-3",
+   "title": "Year in, year out",
+   "desc": "Slow rain on hillsides; soil streams away as particles.",
+   "props": [
+    "hillside"
+   ],
+   "caps": [
+    "fx.rain",
+    "fx.particles"
+   ],
+   "sound": "",
+   "id": "s15.sh01",
+   "lineIds": [
+    "s15.l01",
+    "s15.l02",
+    "s15.l03"
+   ],
+   "estSeconds": 33
+  },
+  {
+   "scene": "s15",
+   "lines": "4-6",
+   "title": "Dug and moved West",
+   "desc": "Plow figure works a field, abandons it, moves right and repeats; fields left gullied behind.",
+   "props": [
+    "plowman (articulated)",
+    "mule",
+    "plow",
+    "fields"
+   ],
+   "caps": [
+    "fig.articulated",
+    "anim.loop",
+    "set.swap"
+   ],
+   "sound": "",
+   "id": "s15.sh02",
+   "lineIds": [
+    "s15.l04",
+    "s15.l05",
+    "s15.l06"
+   ],
+   "estSeconds": 32
+  },
+  {
+   "scene": "s15",
+   "lines": "7-8",
+   "title": "Into the Gulf",
+   "desc": "Soil pours into the delta; a laser counts tonnage.",
+   "props": [
+    "delta"
+   ],
+   "caps": [
+    "fx.particles",
+    "laser.text"
+   ],
+   "sound": "",
+   "id": "s15.sh03",
+   "lineIds": [
+    "s15.l07",
+    "s15.l08"
+   ],
+   "estSeconds": 21
+  },
+  {
+   "scene": "s16",
+   "lines": "1-4",
+   "title": "Poor land, poor people",
+   "desc": "A tenant shack and cracked field; figures thin.",
+   "props": [
+    "shack",
+    "field"
+   ],
+   "caps": [
+    "set.layers",
+    "fig.rigid"
+   ],
+   "sound": "",
+   "id": "s16.sh01",
+   "lineIds": [
+    "s16.l01",
+    "s16.l02",
+    "s16.l03",
+    "s16.l04"
+   ],
+   "estSeconds": 29
+  },
+  {
+   "scene": "s16",
+   "lines": "5-10",
+   "title": "Down on their knees",
+   "desc": "Sharecropper family pressed to the screen for sharp close-up detail.",
+   "props": [
+    "sharecropper family (articulated)"
+   ],
+   "caps": [
+    "fig.press",
+    "fig.articulated"
+   ],
+   "sound": "",
+   "id": "s16.sh02",
+   "lineIds": [
+    "s16.l05",
+    "s16.l06",
+    "s16.l07",
+    "s16.l08",
+    "s16.l09",
+    "s16.l10"
+   ],
+   "estSeconds": 33
+  },
+  {
+   "scene": "s16",
+   "lines": "11-15",
+   "title": "No new continent",
+   "desc": "Store counter with credit ledger; children grow up across a time cut.",
+   "props": [
+    "store counter",
+    "ledger",
+    "children"
+   ],
+   "caps": [
+    "set.swap",
+    "fig.grow"
+   ],
+   "sound": "",
+   "id": "s16.sh03",
+   "lineIds": [
+    "s16.l11",
+    "s16.l12",
+    "s16.l13",
+    "s16.l14",
+    "s16.l15"
+   ],
+   "estSeconds": 30
+  },
+  {
+   "scene": "s16",
+   "lines": "16-20",
+   "title": "Ill-clad, ill-housed",
+   "desc": "Quote lettered by laser over a slow pull back to the whole valley.",
+   "props": [],
+   "caps": [
+    "laser.text",
+    "light.move"
+   ],
+   "sound": "",
+   "id": "s16.sh04",
+   "lineIds": [
+    "s16.l16",
+    "s16.l17",
+    "s16.l18",
+    "s16.l19",
+    "s16.l20"
+   ],
+   "estSeconds": 25
+  },
+  {
+   "scene": "s17",
+   "lines": "1-3",
+   "title": "Out of joint",
+   "desc": "Laser map of the states; dust blows from the left, floods from the right.",
+   "props": [
+    "state map"
+   ],
+   "caps": [
+    "laser.map",
+    "fx.particles",
+    "fx.flood"
+   ],
+   "sound": "",
+   "id": "s17.sh01",
+   "lineIds": [
+    "s17.l01",
+    "s17.l02",
+    "s17.l03"
+   ],
+   "estSeconds": 26
+  },
+  {
+   "scene": "s17",
+   "lines": "4-9",
+   "title": "The numbers",
+   "desc": "Statistics punched out on the beat; forest icons removed nine of ten.",
+   "props": [
+    "forest icons"
+   ],
+   "caps": [
+    "laser.text",
+    "sync.beat",
+    "fig.cut"
+   ],
+   "sound": "",
+   "id": "s17.sh02",
+   "lineIds": [
+    "s17.l04",
+    "s17.l05",
+    "s17.l06",
+    "s17.l07",
+    "s17.l08",
+    "s17.l09"
+   ],
+   "estSeconds": 67
+  },
+  {
+   "scene": "s17",
+   "lines": "10-13",
+   "title": "Can be controlled",
+   "desc": "Tributary arms lit one by one, ending on 'put it together again'.",
+   "props": [
+    "basin map"
+   ],
+   "caps": [
+    "laser.map"
+   ],
+   "sound": "",
+   "id": "s17.sh03",
+   "lineIds": [
+    "s17.l10",
+    "s17.l11",
+    "s17.l12",
+    "s17.l13"
+   ],
+   "estSeconds": 46
+  },
+  {
+   "scene": "s18",
+   "lines": "1-2",
+   "title": "TVA",
+   "desc": "The Tennessee valley in deep rain; cold steady electric light replaces the flame.",
+   "props": [
+    "valley"
+   ],
+   "caps": [
+    "light.electric",
+    "fx.rain"
+   ],
+   "sound": "",
+   "id": "s18.sh01",
+   "lineIds": [
+    "s18.l01",
+    "s18.l02"
+   ],
+   "estSeconds": 46
+  },
+  {
+   "scene": "s18",
+   "lines": "3-4",
+   "title": "Norris Dam",
+   "desc": "A massive dam rises; water pools behind it.",
+   "props": [
+    "Norris Dam"
+   ],
+   "caps": [
+    "set.grow",
+    "fx.water"
+   ],
+   "sound": "construction rhythm",
+   "id": "s18.sh02",
+   "lineIds": [
+    "s18.l03",
+    "s18.l04"
+   ],
+   "estSeconds": 29
+  },
+  {
+   "scene": "s18",
+   "lines": "5",
+   "title": "Locked and dammed",
+   "desc": "A chain of dams steps down the river; locks fill in sequence.",
+   "props": [
+    "dam chain",
+    "lock"
+   ],
+   "caps": [
+    "fx.water",
+    "anim.loop"
+   ],
+   "sound": "",
+   "id": "s18.sh03",
+   "lineIds": [
+    "s18.l05"
+   ],
+   "estSeconds": 26
+  },
+  {
+   "scene": "s19",
+   "lines": "1-5",
+   "title": "Roots",
+   "desc": "Seedlings planted at the screen base grow into trees; laser draws roots holding water.",
+   "props": [
+    "seedling",
+    "walnut",
+    "pine",
+    "CCC planters"
+   ],
+   "caps": [
+    "set.plant",
+    "fig.grow",
+    "laser.draw"
+   ],
+   "sound": "",
+   "id": "s19.sh01",
+   "lineIds": [
+    "s19.l01",
+    "s19.l02",
+    "s19.l03",
+    "s19.l04",
+    "s19.l05"
+   ],
+   "estSeconds": 58
+  },
+  {
+   "scene": "s19",
+   "lines": "6-7",
+   "title": "Contour fields",
+   "desc": "Fields redrawn as contour strips.",
+   "props": [
+    "contour fields"
+   ],
+   "caps": [
+    "set.swap",
+    "laser.draw"
+   ],
+   "sound": "",
+   "id": "s19.sh02",
+   "lineIds": [
+    "s19.l06",
+    "s19.l07"
+   ],
+   "estSeconds": 25
+  },
+  {
+   "scene": "s20",
+   "lines": "1-3",
+   "title": "Model community",
+   "desc": "Homesteaders raise a house frame; warm interior light comes on behind.",
+   "props": [
+    "house frame",
+    "homesteaders"
+   ],
+   "caps": [
+    "fig.articulated",
+    "anim.loop",
+    "light.colored"
+   ],
+   "sound": "hammering",
+   "id": "s20.sh01",
+   "lineIds": [
+    "s20.l01",
+    "s20.l02",
+    "s20.l03"
+   ],
+   "estSeconds": 38
+  },
+  {
+   "scene": "s20",
+   "lines": "4",
+   "title": "A stake",
+   "desc": "Coins pass hand to hand in silhouette.",
+   "props": [
+    "hands",
+    "coins"
+   ],
+   "caps": [
+    "fig.hand"
+   ],
+   "sound": "",
+   "id": "s20.sh02",
+   "lineIds": [
+    "s20.l04"
+   ],
+   "estSeconds": 25
+  },
+  {
+   "scene": "s21",
+   "lines": "1-2",
+   "title": "Water is power",
+   "desc": "Turbines turn inside the dam in cutaway.",
+   "props": [
+    "turbine"
+   ],
+   "caps": [
+    "anim.loop",
+    "fig.rigid"
+   ],
+   "sound": "",
+   "id": "s21.sh01",
+   "lineIds": [
+    "s21.l01",
+    "s21.l02"
+   ],
+   "estSeconds": 17
+  },
+  {
+   "scene": "s21",
+   "lines": "3-6",
+   "title": "Power for the valley",
+   "desc": "Power lines run across the valley drawn by laser on the beat; windows light up.",
+   "props": [
+    "power lines",
+    "houses"
+   ],
+   "caps": [
+    "laser.draw",
+    "light.colored",
+    "sync.beat"
+   ],
+   "sound": "",
+   "id": "s21.sh02",
+   "lineIds": [
+    "s21.l03",
+    "s21.l04",
+    "s21.l05",
+    "s21.l06"
+   ],
+   "estSeconds": 27
+  },
+  {
+   "scene": "s21",
+   "lines": "7",
+   "title": "Make the river work",
+   "desc": "All lights and lasers up; final chord.",
+   "props": [],
+   "caps": [
+    "light.multi",
+    "laser.draw"
+   ],
+   "sound": "final chord",
+   "id": "s21.sh03",
+   "lineIds": [
+    "s21.l07"
+   ],
+   "estSeconds": 7
+  },
+  {
+   "scene": "s22",
+   "lines": "",
+   "title": "Epilogue (pending rewrite)",
+   "desc": "Held until the rewrite decides its use.",
+   "props": [],
+   "caps": [],
+   "sound": "",
+   "id": "s22.sh01",
+   "lineIds": [],
+   "estSeconds": 6
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+  "format": "submediant.binding",
+  "version": 1,
+  "assignments": [
+    {"part": "melody", "device": "xylophone"},
+    {"part": "pulse", "device": "drums"}
+  ]
+}
