@@ -82,8 +82,8 @@ steps:
     rig_light:
       id: W
       kind: wash
-      position_cm: [0, 0, 900]
-      radius_cm: 5
+      position_cm: [0, 0, 750]
+      radius_cm: 4
       back: black
       intensity: 0.8
       bands: [D5, D6]
@@ -93,16 +93,16 @@ steps:
       id: foothill
       figure: foothill_ridge
       band: D6
-      x_cm: 18.0
-      y_cm: -27.3
-      scale: 0.7292
+      x_cm: 14.4
+      y_cm: -21.84
+      scale: 0.5833
       lights: [W]
 - do:
     move_prop:
       id: foothill
       path:
-      - [18.0, -27.3]
-      - [-18.0, -27.3]
+      - [14.4, -21.84]
+      - [-14.4, -21.84]
       start: s02.l01.start-1.2s
       end: s02.l10.end+1.2s
 - do:

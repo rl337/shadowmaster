@@ -91,3 +91,15 @@ def test_a_river_named_again_is_never_traced_twice_at_once(tmp_path):
         for t in times:
             seen = [r for m in tray.active_marks(t) for r in m.rivers]
             assert len(seen) == len(set(seen)), (light, t)
+
+
+def test_every_lamp_on_a_puppet_prints_it_the_same_size(tmp_path):
+    """No incidental double shadows: all lamps that cast one puppet magnify it equally."""
+    reg = registry(PreviewConfig)
+    session = Session(tmp_path, [REPO])
+    reg.call(session, "load_production", {"path": "productions/the-river"})
+    reg.call(session, "render_frame", {"shot_id": "s02.sh02", "frame": 0})
+    stage = session.stage
+    for prop in stage.props.values():
+        scales = {round(g.scale, 4) for l in stage.lights for g in [stage.shadow(prop.id, l, 0)] if g is not None}
+        assert len(scales) <= 1, (prop.id, scales)

@@ -43,7 +43,7 @@ FAR_DRIFT_CM = 36     # and drifts about half as far as the near terrain: parall
 K_Z = 750             # key spotlight distance behind the screen
 NEAR_BAND = "D5"      # near terrain and turkeys: just behind the projector line
 NEAR_D = 340
-W_Z = 900             # soft wash, furthest back
+W_Z = 750             # soft wash, beside the key: same magnification, so no second offset shadow
 FAR_BAND = "D6"       # the far range, near the wash
 FAR_D = 450
 OLD_NEAR = 300 / (300 - 10)  # the screen size the terrain was designed for (10 cm off the cloth, lamp at 300)
@@ -200,7 +200,7 @@ def main(root: Path) -> None:
                        slide_mask_bottom=OHP_CARD, intensity=0.0)
                   for proj, x in zip(PROJECTORS, OHP_X)],
                 # A big, dim, soft source close behind the far layer: its shadows are wide and pale.
-                step("rig_light", id="W", kind="wash", position_cm=[0, 0, W_Z], radius_cm=5, back="black",
+                step("rig_light", id="W", kind="wash", position_cm=[0, 0, W_Z], radius_cm=4, back="black",
                      intensity=0.8, bands=[NEAR_BAND, FAR_BAND], top_cut={"y_cm": -20, "soft_cm": 35, "floor": 0.0}),
             ]
             shot_props = list(prop_ids)

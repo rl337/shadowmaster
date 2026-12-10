@@ -85,7 +85,8 @@ A lamp only shadows props standing between it and the screen. Overhead projector
 the puppets (closer to the screen), so their beams never cross a puppet and never cast a second,
 offset shadow. In scenes 02-03 the key K is a tight spotlight 750 cm back (`radius_cm: 0.6`,
 `beam_deg: 36`, a cone that just covers the screen), the near terrain stands at D5 (340 cm, behind
-the projector line) and the far range at D6 (450 cm) by the wash W at 900 cm. The cut-outs are made
+the projector line) and the far range at D6 (450 cm). The wash W stands beside the key at 750 cm: lamps at the same
+place magnify a puppet equally, so W only adds a soft halo around the key's shadow, never a second offset one. The cut-outs are made
 smaller (`place_prop scale`) so they print the same size as before. Projectors get
 `slide_mask_bottom` (an opaque card held over the bottom of the glass, soft edge `slide_mask_soft_cm`)
 so the map stays off the near terrain.
