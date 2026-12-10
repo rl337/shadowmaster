@@ -31,6 +31,8 @@
    "E": "Cool electric: small source, 300 cm, steady white-blue",
    "C": "Colored rig: gelled spot on a track, 250 cm, color and position animated",
    "W": "Back wash: large soft source, 350 cm, dim fill that keeps far layers as soft haze",
+   "O1": "Overhead projector 1: classroom acetate (the basin map); a focused rectangle where black ink blocks light and coloured marker passes its colour",
+   "O2": "Overhead projector 2: a second acetate (spare; for a second map, lettering or a cross-fade)",
    "F": "Front laser: audience side, draws on the screen, casts no shadows"
   }
  },
@@ -55,27 +57,9 @@
   {
    "scene": "s02",
    "title": "Headwaters",
-   "lightPlan": "K center; W fill; K trucks 60 cm left to right over the scene.",
+   "lightPlan": "K key flame on the terrain; O1 overhead projector throws the basin-map acetate and traces each named river or place in blue marker.",
    "parallax": "Lamp truck: the distant range at the screen barely moves and stays sharp, the mid range drifts, and the foreground foothill near the lamp sweeps past big and soft, like a camera move.",
    "props": [
-    {
-     "id": "range_distant",
-     "prop": "Rocky peaks, distant range",
-     "band": "D0",
-     "lights": [
-      "K"
-     ],
-     "motion": "static, sharp focal plane"
-    },
-    {
-     "id": "range_mid",
-     "prop": "Rocky peaks, mid range",
-     "band": "D2",
-     "lights": [
-      "K"
-     ],
-     "motion": "static"
-    },
     {
      "id": "foothill",
      "prop": "Foothill ridge, foreground",
@@ -87,15 +71,6 @@
      "motion": "static; sweeps past in the lamp truck"
     },
     {
-     "id": "allegheny",
-     "prop": "Allegheny ridges",
-     "band": "D2",
-     "lights": [
-      "K"
-     ],
-     "motion": "slides in from right on a track"
-    },
-    {
      "id": "turkeys",
      "prop": "Turkeys",
      "band": "D1",
@@ -105,85 +80,252 @@
      "motion": "walk along ridge crest"
     },
     {
-     "id": "lakes",
-     "prop": "Minnesota lake cut-outs",
-     "band": "D2",
-     "lights": [
-      "K",
-      "W"
-     ],
-     "motion": "static; light shows through cut holes"
-    },
-    {
-     "id": "streams",
-     "prop": "Stream paths",
+     "id": "land_l01",
+     "prop": "Terrain: idaho sawtooth",
      "band": "D1",
      "lights": [
-      "K"
+      "K",
+      "O1"
      ],
-     "motion": "water flows down slopes"
+     "motion": "fades in on s02.l01, drifts sideways, fades out for the next place"
     },
     {
-     "id": "trunk_river",
-     "prop": "Trunk river",
-     "band": "D0",
+     "id": "land_l02",
+     "prop": "Terrain: glacier peaks",
+     "band": "D1",
      "lights": [
-      "K"
+      "K",
+      "O1"
      ],
-     "motion": "widens as streams join"
+     "motion": "fades in on s02.l02, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l03",
+     "prop": "Terrain: new york hills",
+     "band": "D1",
+     "lights": [
+      "K",
+      "O1"
+     ],
+     "motion": "fades in on s02.l03, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l04",
+     "prop": "Terrain: allegheny ridges wide",
+     "band": "D1",
+     "lights": [
+      "K",
+      "O1"
+     ],
+     "motion": "fades in on s02.l04, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l05",
+     "prop": "Terrain: minnesota pines",
+     "band": "D1",
+     "lights": [
+      "K",
+      "O1"
+     ],
+     "motion": "fades in on s02.l05, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l06",
+     "prop": "Terrain: gulf delta",
+     "band": "D1",
+     "lights": [
+      "K",
+      "O1"
+     ],
+     "motion": "fades in on s02.l06, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l07",
+     "prop": "Terrain: streams wide",
+     "band": "D1",
+     "lights": [
+      "K",
+      "O1"
+     ],
+     "motion": "fades in on s02.l07, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l10",
+     "prop": "Terrain: gulf delta",
+     "band": "D1",
+     "lights": [
+      "K",
+      "O1"
+     ],
+     "motion": "fades in on s02.l10, drifts sideways, fades out for the next place"
     }
    ]
   },
   {
    "scene": "s03",
    "title": "The Tributaries",
-   "lightPlan": "W low; K dims to 40%; F carries the map; C flashes a landscape behind each name.",
+   "lightPlan": "K key flame on the terrain; O1 overhead projector throws the basin-map acetate and traces each named river or place in blue marker.",
    "parallax": "C jumps position per name, so each flashed landscape lands at a different scale and offset behind the map.",
    "props": [
     {
-     "id": "basin_map",
-     "prop": "Basin map",
-     "band": "F",
-     "lights": [
-      "F"
-     ],
-     "motion": "grows one tributary per beat"
-    },
-    {
-     "id": "plains_grass",
-     "prop": "Plains grass strip",
-     "band": "D2",
-     "lights": [
-      "C"
-     ],
-     "motion": "flashes on Western names"
-    },
-    {
-     "id": "bison",
-     "prop": "Bison herd",
-     "band": "D2",
-     "lights": [
-      "C"
-     ],
-     "motion": "walks during Yellowstone/Cheyenne/Sioux"
-    },
-    {
-     "id": "bluffs",
-     "prop": "River bluffs",
+     "id": "land_l01",
+     "prop": "Terrain: badlands bison",
      "band": "D1",
      "lights": [
-      "C"
+      "K",
+      "O1"
      ],
-     "motion": "flashes on Ohio-valley names"
+     "motion": "fades in on s03.l01, drifts sideways, fades out for the next place"
     },
     {
-     "id": "delta",
-     "prop": "Delta outline",
+     "id": "land_l02",
+     "prop": "Terrain: high plains",
      "band": "D1",
      "lights": [
-      "K"
+      "K",
+      "O1"
      ],
-     "motion": "revealed at 'runs to the Gulf'"
+     "motion": "fades in on s03.l02, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l03",
+     "prop": "Terrain: badlands bison",
+     "band": "D1",
+     "lights": [
+      "K",
+      "O1"
+     ],
+     "motion": "fades in on s03.l03, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l04",
+     "prop": "Terrain: prairie farm",
+     "band": "D1",
+     "lights": [
+      "K",
+      "O1"
+     ],
+     "motion": "fades in on s03.l04, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l05",
+     "prop": "Terrain: prairie farm",
+     "band": "D1",
+     "lights": [
+      "K",
+      "O1"
+     ],
+     "motion": "fades in on s03.l05, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l06",
+     "prop": "Terrain: allegheny ridges wide",
+     "band": "D1",
+     "lights": [
+      "K",
+      "O1"
+     ],
+     "motion": "fades in on s03.l06, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l07",
+     "prop": "Terrain: river bluffs",
+     "band": "D1",
+     "lights": [
+      "K",
+      "O1"
+     ],
+     "motion": "fades in on s03.l07, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l08",
+     "prop": "Terrain: river bluffs",
+     "band": "D1",
+     "lights": [
+      "K",
+      "O1"
+     ],
+     "motion": "fades in on s03.l08, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l09",
+     "prop": "Terrain: gulf delta",
+     "band": "D1",
+     "lights": [
+      "K",
+      "O1"
+     ],
+     "motion": "fades in on s03.l09, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l10",
+     "prop": "Terrain: glacier peaks",
+     "band": "D1",
+     "lights": [
+      "K",
+      "O1"
+     ],
+     "motion": "fades in on s03.l10, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l11",
+     "prop": "Terrain: allegheny ridges wide",
+     "band": "D1",
+     "lights": [
+      "K",
+      "O1"
+     ],
+     "motion": "fades in on s03.l11, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l12",
+     "prop": "Terrain: high plains",
+     "band": "D1",
+     "lights": [
+      "K",
+      "O1"
+     ],
+     "motion": "fades in on s03.l12, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l13",
+     "prop": "Terrain: high plains",
+     "band": "D1",
+     "lights": [
+      "K",
+      "O1"
+     ],
+     "motion": "fades in on s03.l13, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l14",
+     "prop": "Terrain: minnesota pines",
+     "band": "D1",
+     "lights": [
+      "K",
+      "O1"
+     ],
+     "motion": "fades in on s03.l14, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l15",
+     "prop": "Terrain: streams wide",
+     "band": "D1",
+     "lights": [
+      "K",
+      "O1"
+     ],
+     "motion": "fades in on s03.l15, drifts sideways, fades out for the next place"
+    },
+    {
+     "id": "land_l17",
+     "prop": "Terrain: gulf delta",
+     "band": "D1",
+     "lights": [
+      "K",
+      "O1"
+     ],
+     "motion": "fades in on s03.l17, drifts sideways, fades out for the next place"
     }
    ]
   },

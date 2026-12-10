@@ -21,10 +21,10 @@ from .verbs.base import Verb, VerbRegistry
 
 VERBS = [
     plan.LoadProduction, plan.ValidatePlan, plan.ForkScene, plan.PlanDigest, plan.LockScene, plan.AttachSource,
-    stagecraft.DefineFigure, stagecraft.RigLight, stagecraft.MoveLight, stagecraft.PlaceProp, stagecraft.MoveProp,
+    stagecraft.DefineFigure, stagecraft.RigLight, stagecraft.MoveLight, stagecraft.PlaceProp, stagecraft.MoveProp, stagecraft.FadeProp, stagecraft.MarkSlide,
     stagecraft.MeasureShadow, stagecraft.MeasureParallax,
     production_verbs.RenderFrame, production_verbs.CompileScore, production_verbs.RenderScene,
-    production_verbs.RenderShot, production_verbs.ExportPlayback, production_verbs.CaptionScene, production_verbs.ExplainGeometry,
+    production_verbs.RenderShot, production_verbs.ExportPlayback, production_verbs.CaptionScene, production_verbs.InspectEdges, production_verbs.InspectMap, production_verbs.ExplainGeometry,
 ]
 
 
@@ -37,7 +37,7 @@ class ShadowmasterConfig(Config):
         noise = SeededNoise()
         profile = PROFILES[self.profile_name]
         renderer = RasterRenderer(profile)
-        stager = ShotStager(noise)
+        stager = ShotStager(noise, fs)
         encoder = VideoEncoder(runner)
         self.register_instance(Filesystem, fs)
         self.register_instance(ProcessRunner, runner)

@@ -36,8 +36,24 @@ Time values are integer frames on the 24 kHz audio clock unless a key ends in `_
 | built | `lock_scene` | scene_id | Lock a scene; refuses while a claim lacks a source. | locked, unsourced_lines[] |
 | built | `attach_source` | line_id, source | Source every unsourced claim on a line. | claims |
 | built | `caption_scene` | scene_id, out | Plan narration captions (estimated timing until alignment) and write WebVTT + SRT. | cue_count, lines_in_order, overlaps, cues[] |
+| built | `fade_prop` | id, to, start, end, easing | Fade a prop's shadow in or out (opacity 0 to 1). | prop_id, keyframes |
+| built | `mark_slide` | id (overhead projector), rivers[] or all, places[], color, start, end, draw_s | Trace rivers or ring places on the acetate in marker, drawn on progressively. | light_id, marks |
+| built | `inspect_edges` | scene_id or shot_id, every_s | Check no full-bleed set piece shows an end or bottom edge at any sampled time. | exposed_edges, checks, examples[] |
+| built | `inspect_map` | scene_id | Check every place a line names is traced on the acetate while it is spoken. | lines_naming_places, untraced_lines[] |
 | planned | `explain_frame`, `load_figure`, `sample_joint`, `archive_scene`, `restore_archive` | | Named by stories in `stories/pending.yaml`. | |
 
 `render_scene` takes `captions: off | track | burn` (default `track`: a toggleable mov_text caption track plus `.srt`/`.vtt` sidecars; `burn` also draws them into the picture).
 
 `rig_light`, `move_light`, `place_prop` and `move_prop` accept `scene:` to write the step into every shot of a scene (that is how a fork is re-staged). Shot staging files under `productions/<id>/staging/` are lists of these same four verbs. Run `shadowmaster verbs` for the live list.
+
+### Times in staging
+
+`start` and `end` take samples or a narration-relative time such as `s02.l03.start-1.2s` or `s03.l09.end+0.5s`.
+These follow the line's caption cue today and its aligned narration later, so staging never needs re-timing by hand.
+
+### Lamp inventory
+
+`scene-props.json` lists the stage's lamps; `rig_light` ids must come from it:
+K key flame, E cool electric, C coloured rig, W back wash, O1 and O2 overhead projectors, F front laser (milestone 2).
+`rig_light` takes `kind: overhead` with `slide`, `slide_center_cm`, `slide_width_cm`, and any lamp can take
+`top_cut: {y_cm, soft_cm, floor}` (a barn door that dims the beam above a height).

@@ -1,0 +1,37 @@
+# Places named in the narration of scenes 02-03, line by line.
+# map:     what the classroom acetate marks in blue while the line plays
+#          (rivers by id from maps/basin.json, places by id, or "all")
+# terrain: the shadow set piece that drifts across the screen for the line
+# Lines that name no place keep the previous terrain on screen.
+format: shadowmaster.geography
+version: 1
+lines:
+  # Scene 02, Headwaters
+  s02.l01: {places: [Idaho], map: {places: [idaho]}, terrain: idaho_sawtooth}
+  s02.l02: {places: [Rocky Mountains], map: {places: [rockies], rivers: [missouri]}, terrain: glacier_peaks}
+  s02.l03: {places: [New York], map: {places: [new_york]}, terrain: new_york_hills}
+  s02.l04: {places: [Allegheny Mountains], map: {places: [alleghenies], rivers: [allegheny]}, terrain: allegheny_ridges_wide}
+  s02.l05: {places: [Minnesota], map: {places: [minnesota], rivers: [mississippi]}, terrain: minnesota_pines}
+  s02.l06: {places: [Mississippi River, Gulf of Mexico], map: {rivers: [mississippi], places: [gulf]}, terrain: gulf_delta}
+  s02.l07: {places: [two-thirds of the continent], map: {rivers: all}, terrain: streams_wide}
+  s02.l08: {places: [], map: {rivers: all}}
+  s02.l09: {places: [two-thirds of the continent], map: {rivers: all}}
+  s02.l10: {places: [Mississippi River, Gulf of Mexico], map: {rivers: [mississippi], places: [gulf]}, terrain: gulf_delta}
+  # Scene 03, The Tributaries (each named tributary in blue; terrain by region)
+  s03.l01: {places: [Yellowstone, Milk, White, Cheyenne], map: {rivers: [yellowstone, milk, white, cheyenne]}, terrain: badlands_bison}
+  s03.l02: {places: [Cannonball, Musselshell, James, Sioux], map: {rivers: [cannonball, musselshell, james, sioux]}, terrain: high_plains}
+  s03.l03: {places: [Judith, Grand, Osage, Platte], map: {rivers: [judith, grand, osage, platte]}, terrain: badlands_bison}
+  s03.l04: {places: [Skunk, Salt, Black, Minnesota], map: {rivers: [skunk, salt, black, minnesota]}, terrain: prairie_farm}
+  s03.l05: {places: [Rock, Illinois, Kankakee], map: {rivers: [rock, illinois, kankakee]}, terrain: prairie_farm}
+  s03.l06: {places: [Allegheny, Monongahela, Kanawha, Muskingum], map: {rivers: [allegheny, monongahela, kanawha, muskingum]}, terrain: allegheny_ridges_wide}
+  s03.l07: {places: [Miami, Wabash, Licking, Green], map: {rivers: [miami, wabash, licking, green]}, terrain: river_bluffs}
+  s03.l08: {places: [Cumberland, Kentucky, Tennessee], map: {rivers: [cumberland, kentucky, tennessee]}, terrain: river_bluffs}
+  s03.l09: {places: [Ouachita, Wichita, Red, Yazoo], map: {rivers: [ouachita, wichita, red, yazoo]}, terrain: gulf_delta}
+  s03.l10: {places: [Missouri, Rocky Mountains], map: {rivers: [missouri], places: [rockies]}, terrain: glacier_peaks}
+  s03.l11: {places: [Ohio, Allegheny Mountains], map: {rivers: [ohio], places: [alleghenies]}, terrain: allegheny_ridges_wide}
+  s03.l12: {places: [Arkansas, Great Divide], map: {rivers: [arkansas]}, terrain: high_plains}
+  s03.l13: {places: [Red, Texas], map: {rivers: [red]}, terrain: high_plains}
+  s03.l14: {places: [Mississippi valley, Minnesota], map: {rivers: [mississippi], places: [minnesota]}, terrain: minnesota_pines}
+  s03.l15: {places: [], map: {rivers: all}, terrain: streams_wide}
+  s03.l16: {places: [two-thirds of the continent], map: {rivers: all}}
+  s03.l17: {places: [Mississippi River, Gulf of Mexico], map: {rivers: [mississippi], places: [gulf]}, terrain: gulf_delta}

@@ -170,6 +170,83 @@ class CaptionScene(Verb):
         }
 
 
+class InspectEdges(Verb):
+    name = "inspect_edges"
+    summary = "Check that no full-bleed set piece ever shows an end or its bottom on screen."
+
+    def __init__(self, stager: ShotStager, profile: RenderProfile):
+        self.stager, self.profile = stager, profile
+
+    def run(self, session: Session, params: dict) -> dict:
+        production = session.require_production()
+        if params.get("scene_id"):
+            shots = production.shots_in(params["scene_id"])
+        else:
+            shots = [production.shot(params["shot_id"])]
+        step = int(float(params.get("every_s", 0.5)) * SAMPLE_RATE)
+        half_w = self.profile.screen_width_cm / 2
+        half_h = self.profile.screen_height_cm / 2
+        exposed, checked = [], 0
+        for shot in shots:
+            stage = self.stager.stage(production, session.figures, shot)
+            for t in range(0, shot.duration_samples, step):
+                for prop in stage.props.values():
+                    if not prop.figure.fullbleed or prop.opacity.at(t) < 0.05:
+                        continue
+                    for light in stage.lights.values():
+                        geom = stage.shadow(prop.id, light.id, t)
+                        if geom is None:
+                            continue
+                        checked += 1
+                        left, bottom, right, _ = geom.bbox
+                        pen = geom.penumbra_cm
+                        sides = [name for name, bad in (("left", left + pen > -half_w), ("right", right - pen < half_w),
+                                                        ("bottom", bottom + pen > -half_h)) if bad]
+                        if sides:
+                            exposed.append({"shot": shot.id, "t": t, "prop": prop.id, "light": light.id, "sides": sides})
+        return {"exposed_edges": len(exposed), "checks": checked, "examples": exposed[:10]}
+
+
+class InspectMap(Verb):
+    name = "inspect_map"
+    summary = "Check that every place a line names is traced on the map acetate while the line is spoken."
+
+    def __init__(self, stager: ShotStager):
+        self.stager = stager
+
+    def run(self, session: Session, params: dict) -> dict:
+        import yaml
+
+        from ..captions import plan_cues, shot_windows
+
+        production = session.require_production()
+        scene_id = params["scene_id"]
+        geo = yaml.safe_load(open(production.path("geography.yaml")).read())["lines"]
+        cues = {c.line_id: c for c in plan_cues(production, scene_id)}
+        windows = {sid: a for sid, a, _ in shot_windows(production, scene_id)}
+        named, unmarked = 0, []
+        for shot in production.shots_in(scene_id):
+            stage = self.stager.stage(production, session.figures, shot)
+            slides = [l.slide for l in stage.lights.values() if l.slide is not None]
+            for lid in shot.line_ids:
+                want = (geo.get(lid) or {}).get("map") or {}
+                if not want:
+                    continue
+                named += 1
+                t = cues[lid].start - windows[shot.id] + params.get("settle", 36_000)  # after the stroke is drawn
+                marked_r, marked_p = set(), set()
+                for slide in slides:
+                    for m in slide.marks:
+                        if m.start <= t and (m.end is None or t < m.end):
+                            marked_r |= set(m.rivers)
+                            marked_p |= set(m.places)
+                rivers = set(slides[0].rivers(want.get("rivers") or [])) if slides else set()
+                places = set(want.get("places") or [])
+                if not slides or not rivers <= marked_r or not places <= marked_p:
+                    unmarked.append(lid)
+        return {"lines_naming_places": named, "lines_traced": named - len(unmarked), "untraced_lines": unmarked}
+
+
 class RenderShot(Verb):
     name = "render_shot"
     summary = "Render one shot to video with silence or the scene score's matching window."

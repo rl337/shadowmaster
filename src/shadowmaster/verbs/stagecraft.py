@@ -59,7 +59,10 @@ class _StagingVerb(Verb):
         if scene_id:
             return self._restage(session, scene_id, params)
         stage = live_stage(session, self.stager)
-        apply_step(stage, figures(session, self.fs), self.name, params)
+        from ..staging import StagingContext
+
+        ctx = StagingContext(session.production.root if session.production else None, fs=self.fs)
+        apply_step(stage, figures(session, self.fs), self.name, params, ctx)
         return self.describe(stage, params)
 
     def _restage(self, session: Session, scene_id: str, params: dict) -> dict:
@@ -128,6 +131,24 @@ class MoveProp(_StagingVerb):
     def describe(self, stage, params):
         prop = stage.props[params["id"]]
         return {"prop_id": prop.id, "keyframes": len(prop.x.moves)}
+
+
+class FadeProp(_StagingVerb):
+    name = "fade_prop"
+    summary = "Fade a prop's shadow in or out (opacity 0 to 1) between two times."
+
+    def describe(self, stage, params):
+        prop = stage.props[params["id"]]
+        return {"prop_id": prop.id, "keyframes": len(prop.opacity.moves)}
+
+
+class MarkSlide(_StagingVerb):
+    name = "mark_slide"
+    summary = "Trace rivers or ring places on an overhead projector's acetate in coloured marker."
+
+    def describe(self, stage, params):
+        light = stage.lights[params["id"]]
+        return {"light_id": light.id, "marks": len(light.slide.marks)}
 
 
 class MeasureShadow(Verb):

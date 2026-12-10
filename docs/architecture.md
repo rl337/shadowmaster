@@ -36,6 +36,24 @@ through (opacity and dye tint), blurred at the edges by that lamp's penumbra.
 Passes add, so two coloured lamps make two coloured shadows. Flame lamps
 flicker from an explicit seed through the injected `NoiseSource`.
 
+Overhead projectors (O1, O2) throw a focused rectangle through an acetate
+slide (`render/acetate.py`): black ink blocks the light and transparent marker
+passes only its own colour, so a river traced in blue marker glows blue on the
+screen. Puppets in a projector's bands block it like any lamp. Props can fade
+(`fade_prop`), and set pieces marked `fullbleed` are checked by
+`inspect_edges` so their ends and bottoms never show.
+
+## Geography sequence (scenes 02–03)
+
+`productions/the-river/geography.yaml` lists every place each narration line
+names, what the map acetate marks for it, and the terrain set piece shown.
+`tools/stage_geography.py` turns that into shot staging: each place's terrain
+fades in, drifts slowly sideways (alternating direction place to place) and
+cross-fades into the next, while O1 traces the named rivers in blue (in the
+tributary litany, earlier rivers stay traced in a lighter marker, so the basin
+fills in). Times are written relative to narration lines. The basin map in
+`maps/basin.json` is hand traced and approximate, like a classroom sketch map.
+
 Measurements (`measure_shadow`, `measure_parallax`) rasterise the shadow at
 10 px/cm and read its extent, like a ruler on the cloth, and compare against
 the closed-form optics.

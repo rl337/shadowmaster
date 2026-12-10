@@ -1,0 +1,43 @@
+id: wayne_named_river_traced_in_blue
+suite: milestone_headwaters
+persona: wayne_chung
+title: Each named river is traced on the classroom map as it is spoken
+narrative: Wayne uses the litany in a geography lesson. An overhead-projector acetate of the basin sits over
+  the scene, and as each line names a river or place, it is traced or ringed in blue marker on the map,
+  the way a teacher would on a classroom projector.
+implementation: Overhead projector O1 is loaded with the basin-map slide; staging generated from
+  geography.yaml adds mark_slide strokes timed to each line's caption cue. InspectMap checks the slide's
+  marks a moment after each line starts.
+validation: Every line that names a place in scenes 02 and 03 has all its rivers and places traced.
+footnotes:
+- The acetate is hand traced; coordinates are approximate, like a classroom sketch map.
+kind: user_story
+environment:
+  production: the-river
+  backend: static
+  filesystem:
+    type: suite
+graph: null
+steps:
+- do:
+    inspect_map:
+      scene_id: s02
+  expect:
+  - kind: equals
+    key: untraced_lines
+    value: []
+  - kind: equals
+    key: lines_naming_places
+    value: 10
+- do:
+    inspect_map:
+      scene_id: s03
+complete:
+  expect:
+  - kind: equals
+    key: untraced_lines
+    value: []
+  - kind: equals
+    key: lines_naming_places
+    value: 17
+cleanup: []

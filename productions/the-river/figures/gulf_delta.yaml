@@ -1,0 +1,1499 @@
+id: gulf_delta
+material: opaque_hide
+fullbleed: true
+note: 'The Gulf and the delta: marsh reeds, cypress with moss, a pelican on a post.'
+parts:
+- name: land
+  outline:
+  - [-450.0, -260.0]
+  - [-450.0, 8.1]
+  - [-443.0, 6.9]
+  - [-436.0, 6.1]
+  - [-429.0, 6.1]
+  - [-422.0, 6.8]
+  - [-415.0, 7.9]
+  - [-408.0, 9.1]
+  - [-401.0, 9.9]
+  - [-394.0, 9.9]
+  - [-387.0, 9.2]
+  - [-380.0, 8.0]
+  - [-373.0, 6.8]
+  - [-366.0, 6.1]
+  - [-359.0, 6.1]
+  - [-352.0, 6.9]
+  - [-345.0, 8.1]
+  - [-338.0, 9.3]
+  - [-331.0, 9.9]
+  - [-324.0, 9.8]
+  - [-317.0, 9.0]
+  - [-310.0, 7.8]
+  - [-303.0, 6.7]
+  - [-296.0, 6.0]
+  - [-289.0, 6.2]
+  - [-282.0, 7.0]
+  - [-275.0, 8.3]
+  - [-268.0, 9.4]
+  - [-261.0, 10.0]
+  - [-254.0, 9.8]
+  - [-247.0, 8.9]
+  - [-240.0, 7.7]
+  - [-233.0, 6.6]
+  - [-226.0, 6.0]
+  - [-219.0, 6.3]
+  - [-212.0, 7.2]
+  - [-205.0, 8.4]
+  - [-198.0, 9.5]
+  - [-191.0, 10.0]
+  - [-184.0, 9.7]
+  - [-177.0, 8.7]
+  - [-170.0, 7.5]
+  - [-163.0, 6.4]
+  - [-156.0, 6.0]
+  - [-149.0, 6.3]
+  - [-142.0, 7.3]
+  - [-135.0, 8.6]
+  - [-128.0, 9.6]
+  - [-121.0, 10.0]
+  - [-114.0, 9.6]
+  - [-107.0, 8.6]
+  - [-100.0, 7.3]
+  - [-93.0, 6.3]
+  - [-86.0, 6.0]
+  - [-79.0, 6.4]
+  - [-72.0, 7.5]
+  - [-65.0, 8.7]
+  - [-58.0, 9.7]
+  - [-51.0, 10.0]
+  - [-44.0, 9.5]
+  - [-37.0, 8.4]
+  - [-30.0, 7.2]
+  - [-23.0, 6.3]
+  - [-16.0, 6.0]
+  - [-9.0, 6.5]
+  - [-2.0, 7.6]
+  - [5.0, 8.9]
+  - [12.0, 9.8]
+  - [19.0, 10.0]
+  - [26.0, 9.4]
+  - [33.0, 8.3]
+  - [40.0, 7.1]
+  - [47.0, 6.2]
+  - [54.0, 6.0]
+  - [61.0, 6.7]
+  - [68.0, 7.8]
+  - [75.0, 9.0]
+  - [82.0, 9.8]
+  - [89.0, 9.9]
+  - [96.0, 9.3]
+  - [103.0, 8.1]
+  - [110.0, 6.9]
+  - [117.0, 6.1]
+  - [124.0, 6.1]
+  - [131.0, 6.8]
+  - [138.0, 8.0]
+  - [145.0, 9.2]
+  - [152.0, 9.9]
+  - [159.0, 9.9]
+  - [166.0, 9.2]
+  - [173.0, 8.0]
+  - [180.0, 6.8]
+  - [187.0, 6.1]
+  - [194.0, 6.1]
+  - [201.0, 6.9]
+  - [208.0, 8.1]
+  - [215.0, 9.3]
+  - [222.0, 9.9]
+  - [229.0, 9.8]
+  - [236.0, 9.0]
+  - [243.0, 7.8]
+  - [250.0, 6.7]
+  - [257.0, 6.0]
+  - [264.0, 6.2]
+  - [271.0, 7.0]
+  - [278.0, 8.3]
+  - [285.0, 9.4]
+  - [292.0, 10.0]
+  - [299.0, 9.8]
+  - [306.0, 8.9]
+  - [313.0, 7.6]
+  - [320.0, 6.5]
+  - [327.0, 6.0]
+  - [334.0, 6.3]
+  - [341.0, 7.2]
+  - [348.0, 8.4]
+  - [355.0, 9.5]
+  - [362.0, 10.0]
+  - [369.0, 9.7]
+  - [376.0, 8.7]
+  - [383.0, 7.5]
+  - [390.0, 6.4]
+  - [397.0, 6.0]
+  - [404.0, 6.3]
+  - [411.0, 7.3]
+  - [418.0, 8.6]
+  - [425.0, 9.6]
+  - [432.0, 10.0]
+  - [439.0, 9.6]
+  - [446.0, 8.6]
+  - [450.0, -260.0]
+  holes: []
+- name: reed_0
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-446, 6.2]
+  - [-443.7, 20.8]
+  - [-444, 6.2]
+- name: reed_1
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-441, 5.5]
+  - [-442.9, 19.5]
+  - [-439, 5.5]
+- name: reed_2
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-436, 5.1]
+  - [-437.7, 18.0]
+  - [-434, 5.1]
+- name: reed_3
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-431, 5.0]
+  - [-428.5, 20.7]
+  - [-429, 5.0]
+- name: reed_4
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-426, 5.4]
+  - [-422.6, 25.4]
+  - [-424, 5.4]
+- name: reed_5
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-421, 6.1]
+  - [-422.7, 28.9]
+  - [-419, 6.1]
+- name: reed_6
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-416, 6.9]
+  - [-412.3, 18.8]
+  - [-414, 6.9]
+- name: reed_7
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-411, 7.8]
+  - [-407.6, 24.0]
+  - [-409, 7.8]
+- name: reed_8
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-406, 8.5]
+  - [-405.1, 31.2]
+  - [-404, 8.5]
+- name: reed_9
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-401, 8.9]
+  - [-401.5, 26.2]
+  - [-399, 8.9]
+- name: reed_10
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-396, 9.0]
+  - [-392.4, 28.6]
+  - [-394, 9.0]
+- name: reed_11
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-391, 8.6]
+  - [-390.2, 31.3]
+  - [-389, 8.6]
+- name: reed_12
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-386, 7.9]
+  - [-383.1, 26.1]
+  - [-384, 7.9]
+- name: reed_13
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-381, 7.0]
+  - [-382.3, 25.5]
+  - [-379, 7.0]
+- name: reed_14
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-376, 6.1]
+  - [-375.3, 19.5]
+  - [-374, 6.1]
+- name: reed_15
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-371, 5.4]
+  - [-372.7, 22.7]
+  - [-369, 5.4]
+- name: reed_16
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-366, 5.0]
+  - [-367.3, 21.4]
+  - [-364, 5.0]
+- name: reed_17
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-361, 5.1]
+  - [-359.0, 21.5]
+  - [-359, 5.1]
+- name: reed_18
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-356, 5.5]
+  - [-356.4, 23.5]
+  - [-354, 5.5]
+- name: reed_19
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-351, 6.2]
+  - [-350.5, 26.6]
+  - [-349, 6.2]
+- name: reed_20
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-346, 7.1]
+  - [-344.8, 30.1]
+  - [-344, 7.1]
+- name: reed_21
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-341, 8.0]
+  - [-337.3, 27.8]
+  - [-339, 8.0]
+- name: reed_22
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-336, 8.6]
+  - [-336.6, 21.0]
+  - [-334, 8.6]
+- name: reed_23
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-331, 9.0]
+  - [-327.6, 29.4]
+  - [-329, 9.0]
+- name: reed_24
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-326, 8.9]
+  - [-324.3, 24.2]
+  - [-324, 8.9]
+- name: reed_25
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-321, 8.5]
+  - [-321.4, 27.7]
+  - [-319, 8.5]
+- name: reed_26
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-316, 7.7]
+  - [-314.6, 25.8]
+  - [-314, 7.7]
+- name: reed_27
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-311, 6.8]
+  - [-309.2, 26.9]
+  - [-309, 6.8]
+- name: reed_28
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-306, 6.0]
+  - [-306.9, 19.9]
+  - [-304, 6.0]
+- name: reed_29
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-301, 5.3]
+  - [-297.1, 27.3]
+  - [-299, 5.3]
+- name: reed_30
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-296, 5.0]
+  - [-292.7, 16.5]
+  - [-294, 5.0]
+- name: reed_31
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-291, 5.1]
+  - [-292.6, 19.4]
+  - [-289, 5.1]
+- name: reed_32
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-286, 5.6]
+  - [-285.4, 24.1]
+  - [-284, 5.6]
+- name: reed_33
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-281, 6.4]
+  - [-282.4, 23.9]
+  - [-279, 6.4]
+- name: reed_34
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-276, 7.3]
+  - [-277.6, 19.3]
+  - [-274, 7.3]
+- name: reed_35
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-271, 8.1]
+  - [-268.9, 25.7]
+  - [-269, 8.1]
+- name: reed_36
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-266, 8.7]
+  - [-264.2, 24.2]
+  - [-264, 8.7]
+- name: reed_37
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-261, 9.0]
+  - [-260.1, 22.5]
+  - [-259, 9.0]
+- name: reed_38
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-256, 8.9]
+  - [-255.9, 28.8]
+  - [-254, 8.9]
+- name: reed_39
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-251, 8.3]
+  - [-248.0, 20.2]
+  - [-249, 8.3]
+- name: reed_40
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-246, 7.6]
+  - [-247.3, 28.3]
+  - [-244, 7.6]
+- name: reed_41
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-241, 6.7]
+  - [-239.3, 26.9]
+  - [-239, 6.7]
+- name: reed_42
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-236, 5.8]
+  - [-236.7, 21.9]
+  - [-234, 5.8]
+- name: reed_43
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-231, 5.2]
+  - [-231.5, 26.0]
+  - [-229, 5.2]
+- name: reed_44
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-226, 5.0]
+  - [-225.8, 23.8]
+  - [-224, 5.0]
+- name: reed_45
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-221, 5.2]
+  - [-217.1, 20.1]
+  - [-219, 5.2]
+- name: reed_46
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-216, 5.7]
+  - [-214.7, 25.7]
+  - [-214, 5.7]
+- name: reed_47
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-211, 6.5]
+  - [-207.5, 22.7]
+  - [-209, 6.5]
+- name: reed_48
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-206, 7.4]
+  - [-205.8, 19.6]
+  - [-204, 7.4]
+- name: reed_49
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-201, 8.2]
+  - [-197.7, 20.2]
+  - [-199, 8.2]
+- name: reed_50
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-196, 8.8]
+  - [-197.5, 26.6]
+  - [-194, 8.8]
+- name: reed_51
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-191, 9.0]
+  - [-190.1, 28.2]
+  - [-189, 9.0]
+- name: reed_52
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-186, 8.8]
+  - [-186.2, 29.1]
+  - [-184, 8.8]
+- name: reed_53
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-181, 8.2]
+  - [-182.5, 21.8]
+  - [-179, 8.2]
+- name: reed_54
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-176, 7.4]
+  - [-174.0, 19.4]
+  - [-174, 7.4]
+- name: reed_55
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-171, 6.5]
+  - [-171.2, 26.2]
+  - [-169, 6.5]
+- name: reed_56
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-166, 5.7]
+  - [-163.8, 20.1]
+  - [-164, 5.7]
+- name: reed_57
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-161, 5.2]
+  - [-162.1, 20.5]
+  - [-159, 5.2]
+- name: reed_58
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-156, 5.0]
+  - [-153.6, 20.4]
+  - [-154, 5.0]
+- name: reed_59
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-151, 5.2]
+  - [-152.3, 24.8]
+  - [-149, 5.2]
+- name: reed_60
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-146, 5.8]
+  - [-144.6, 27.9]
+  - [-144, 5.8]
+- name: reed_61
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-141, 6.7]
+  - [-137.4, 28.6]
+  - [-139, 6.7]
+- name: reed_62
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-136, 7.6]
+  - [-135.4, 28.2]
+  - [-134, 7.6]
+- name: reed_63
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-131, 8.4]
+  - [-131.2, 23.2]
+  - [-129, 8.4]
+- name: reed_64
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-126, 8.9]
+  - [-125.6, 31.1]
+  - [-124, 8.9]
+- name: reed_65
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-121, 9.0]
+  - [-117.6, 23.0]
+  - [-119, 9.0]
+- name: reed_66
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-116, 8.7]
+  - [-115.8, 24.1]
+  - [-114, 8.7]
+- name: reed_67
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-111, 8.1]
+  - [-110.8, 23.8]
+  - [-109, 8.1]
+- name: reed_68
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-106, 7.2]
+  - [-105.7, 20.6]
+  - [-104, 7.2]
+- name: reed_69
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-101, 6.3]
+  - [-99.6, 26.9]
+  - [-99, 6.3]
+- name: reed_70
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-96, 5.6]
+  - [-94.8, 26.6]
+  - [-94, 5.6]
+- name: reed_71
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-91, 5.1]
+  - [-89.6, 18.2]
+  - [-89, 5.1]
+- name: reed_72
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-86, 5.0]
+  - [-83.4, 26.6]
+  - [-84, 5.0]
+- name: reed_73
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-81, 5.3]
+  - [-81.3, 16.6]
+  - [-79, 5.3]
+- name: reed_74
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-76, 6.0]
+  - [-74.9, 23.5]
+  - [-74, 6.0]
+- name: reed_75
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-71, 6.8]
+  - [-69.6, 29.4]
+  - [-69, 6.8]
+- name: reed_76
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-66, 7.7]
+  - [-64.1, 28.4]
+  - [-64, 7.7]
+- name: reed_77
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-61, 8.5]
+  - [-62.6, 26.0]
+  - [-59, 8.5]
+- name: reed_78
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-56, 8.9]
+  - [-53.3, 20.9]
+  - [-54, 8.9]
+- name: reed_79
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-51, 9.0]
+  - [-52.5, 28.8]
+  - [-49, 9.0]
+- name: reed_80
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-46, 8.6]
+  - [-42.6, 20.6]
+  - [-44, 8.6]
+- name: reed_81
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-41, 7.9]
+  - [-39.2, 20.7]
+  - [-39, 7.9]
+- name: reed_82
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-36, 7.1]
+  - [-33.5, 25.9]
+  - [-34, 7.1]
+- name: reed_83
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-31, 6.2]
+  - [-31.5, 19.8]
+  - [-29, 6.2]
+- name: reed_84
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-26, 5.5]
+  - [-23.4, 22.7]
+  - [-24, 5.5]
+- name: reed_85
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-21, 5.1]
+  - [-18.4, 20.8]
+  - [-19, 5.1]
+- name: reed_86
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-16, 5.0]
+  - [-16.0, 27.7]
+  - [-14, 5.0]
+- name: reed_87
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-11, 5.4]
+  - [-9.0, 22.3]
+  - [-9, 5.4]
+- name: reed_88
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-6, 6.1]
+  - [-4.8, 25.8]
+  - [-4, 6.1]
+- name: reed_89
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-1, 7.0]
+  - [1.2, 29.0]
+  - [1, 7.0]
+- name: reed_90
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [4, 7.9]
+  - [4.5, 28.8]
+  - [6, 7.9]
+- name: reed_91
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [9, 8.6]
+  - [11.0, 29.8]
+  - [11, 8.6]
+- name: reed_92
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [14, 9.0]
+  - [16.8, 30.0]
+  - [16, 9.0]
+- name: reed_93
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [19, 8.9]
+  - [22.3, 31.4]
+  - [21, 8.9]
+- name: reed_94
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [24, 8.5]
+  - [25.8, 25.8]
+  - [26, 8.5]
+- name: reed_95
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [29, 7.8]
+  - [31.3, 28.4]
+  - [31, 7.8]
+- name: reed_96
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [34, 6.9]
+  - [34.5, 23.0]
+  - [36, 6.9]
+- name: reed_97
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [39, 6.1]
+  - [37.9, 25.9]
+  - [41, 6.1]
+- name: reed_98
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [44, 5.4]
+  - [47.9, 20.9]
+  - [46, 5.4]
+- name: reed_99
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [49, 5.0]
+  - [48.0, 18.5]
+  - [51, 5.0]
+- name: reed_100
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [54, 5.1]
+  - [54.5, 19.6]
+  - [56, 5.1]
+- name: reed_101
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [59, 5.5]
+  - [62.8, 17.2]
+  - [61, 5.5]
+- name: reed_102
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [64, 6.3]
+  - [63.9, 18.6]
+  - [66, 6.3]
+- name: reed_103
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [69, 7.2]
+  - [70.9, 27.5]
+  - [71, 7.2]
+- name: reed_104
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [74, 8.0]
+  - [73.1, 19.8]
+  - [76, 8.0]
+- name: reed_105
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [79, 8.7]
+  - [79.8, 26.7]
+  - [81, 8.7]
+- name: reed_106
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [84, 9.0]
+  - [87.5, 20.4]
+  - [86, 9.0]
+- name: reed_107
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [89, 8.9]
+  - [87.7, 22.1]
+  - [91, 8.9]
+- name: reed_108
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [94, 8.4]
+  - [93.3, 22.2]
+  - [96, 8.4]
+- name: reed_109
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [99, 7.7]
+  - [101.3, 25.8]
+  - [101, 7.7]
+- name: reed_110
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [104, 6.8]
+  - [103.3, 20.0]
+  - [106, 6.8]
+- name: reed_111
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [109, 5.9]
+  - [108.7, 19.0]
+  - [111, 5.9]
+- name: reed_112
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [114, 5.3]
+  - [116.5, 20.0]
+  - [116, 5.3]
+- name: reed_113
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [119, 5.0]
+  - [120.3, 25.8]
+  - [121, 5.0]
+- name: reed_114
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [124, 5.1]
+  - [124.9, 19.3]
+  - [126, 5.1]
+- name: reed_115
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [129, 5.6]
+  - [132.3, 27.6]
+  - [131, 5.6]
+- name: reed_116
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [134, 6.4]
+  - [134.1, 24.0]
+  - [136, 6.4]
+- name: reed_117
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [139, 7.3]
+  - [142.7, 24.1]
+  - [141, 7.3]
+- name: reed_118
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [144, 8.2]
+  - [143.3, 19.8]
+  - [146, 8.2]
+- name: reed_119
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [149, 8.8]
+  - [152.7, 29.4]
+  - [151, 8.8]
+- name: reed_120
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [154, 9.0]
+  - [154.3, 26.3]
+  - [156, 9.0]
+- name: reed_121
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [159, 8.8]
+  - [160.1, 23.1]
+  - [161, 8.8]
+- name: reed_122
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [164, 8.3]
+  - [167.9, 27.2]
+  - [166, 8.3]
+- name: reed_123
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [169, 7.5]
+  - [168.4, 18.6]
+  - [171, 7.5]
+- name: reed_124
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [174, 6.6]
+  - [174.8, 22.1]
+  - [176, 6.6]
+- name: reed_125
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [179, 5.8]
+  - [181.8, 25.3]
+  - [181, 5.8]
+- name: reed_126
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [184, 5.2]
+  - [185.6, 18.1]
+  - [186, 5.2]
+- name: reed_127
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [189, 5.0]
+  - [187.9, 19.9]
+  - [191, 5.0]
+- name: reed_128
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [194, 5.2]
+  - [193.6, 26.6]
+  - [196, 5.2]
+- name: reed_129
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [199, 5.8]
+  - [200.1, 24.4]
+  - [201, 5.8]
+- name: reed_130
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [204, 6.6]
+  - [208.0, 20.8]
+  - [206, 6.6]
+- name: reed_131
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [209, 7.5]
+  - [210.2, 20.3]
+  - [211, 7.5]
+- name: reed_132
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [214, 8.3]
+  - [216.6, 19.3]
+  - [216, 8.3]
+- name: reed_133
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [219, 8.8]
+  - [221.9, 30.0]
+  - [221, 8.8]
+- name: reed_134
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [224, 9.0]
+  - [226.9, 21.0]
+  - [226, 9.0]
+- name: reed_135
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [229, 8.8]
+  - [228.6, 28.4]
+  - [231, 8.8]
+- name: reed_136
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [234, 8.2]
+  - [232.6, 24.9]
+  - [236, 8.2]
+- name: reed_137
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [239, 7.3]
+  - [239.8, 29.8]
+  - [241, 7.3]
+- name: reed_138
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [244, 6.4]
+  - [245.5, 27.7]
+  - [246, 6.4]
+- name: reed_139
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [249, 5.7]
+  - [248.8, 26.1]
+  - [251, 5.7]
+- name: reed_140
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [254, 5.1]
+  - [254.5, 27.1]
+  - [256, 5.1]
+- name: reed_141
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [259, 5.0]
+  - [257.5, 25.9]
+  - [261, 5.0]
+- name: reed_142
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [264, 5.3]
+  - [263.3, 22.8]
+  - [266, 5.3]
+- name: reed_143
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [269, 5.9]
+  - [270.2, 18.8]
+  - [271, 5.9]
+- name: reed_144
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [274, 6.7]
+  - [277.0, 21.5]
+  - [276, 6.7]
+- name: reed_145
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [279, 7.6]
+  - [278.9, 19.5]
+  - [281, 7.6]
+- name: reed_146
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [284, 8.4]
+  - [283.8, 25.0]
+  - [286, 8.4]
+- name: reed_147
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [289, 8.9]
+  - [291.3, 24.2]
+  - [291, 8.9]
+- name: reed_148
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [294, 9.0]
+  - [296.1, 21.3]
+  - [296, 9.0]
+- name: reed_149
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [299, 8.7]
+  - [299.4, 25.2]
+  - [301, 8.7]
+- name: reed_150
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [304, 8.0]
+  - [307.8, 29.0]
+  - [306, 8.0]
+- name: reed_151
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [309, 7.2]
+  - [310.9, 18.3]
+  - [311, 7.2]
+- name: reed_152
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [314, 6.3]
+  - [314.3, 25.8]
+  - [316, 6.3]
+- name: reed_153
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [319, 5.5]
+  - [318.4, 23.3]
+  - [321, 5.5]
+- name: reed_154
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [324, 5.1]
+  - [324.7, 16.2]
+  - [326, 5.1]
+- name: reed_155
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [329, 5.0]
+  - [332.9, 25.6]
+  - [331, 5.0]
+- name: reed_156
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [334, 5.4]
+  - [333.2, 23.8]
+  - [336, 5.4]
+- name: reed_157
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [339, 6.0]
+  - [338.7, 21.5]
+  - [341, 6.0]
+- name: reed_158
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [344, 6.9]
+  - [345.2, 21.5]
+  - [346, 6.9]
+- name: reed_159
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [349, 7.8]
+  - [349.0, 23.5]
+  - [351, 7.8]
+- name: reed_160
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [354, 8.5]
+  - [356.0, 22.6]
+  - [356, 8.5]
+- name: reed_161
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [359, 8.9]
+  - [358.2, 28.7]
+  - [361, 8.9]
+- name: reed_162
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [364, 9.0]
+  - [364.0, 31.3]
+  - [366, 9.0]
+- name: reed_163
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [369, 8.6]
+  - [370.4, 28.3]
+  - [371, 8.6]
+- name: reed_164
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [374, 7.9]
+  - [374.0, 28.8]
+  - [376, 7.9]
+- name: reed_165
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [379, 7.0]
+  - [377.6, 19.7]
+  - [381, 7.0]
+- name: reed_166
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [384, 6.1]
+  - [382.6, 25.3]
+  - [386, 6.1]
+- name: reed_167
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [389, 5.4]
+  - [391.2, 18.6]
+  - [391, 5.4]
+- name: reed_168
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [394, 5.0]
+  - [394.4, 26.1]
+  - [396, 5.0]
+- name: reed_169
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [399, 5.1]
+  - [400.6, 17.1]
+  - [401, 5.1]
+- name: reed_170
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [404, 5.5]
+  - [403.4, 18.3]
+  - [406, 5.5]
+- name: reed_171
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [409, 6.2]
+  - [407.7, 22.1]
+  - [411, 6.2]
+- name: reed_172
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [414, 7.1]
+  - [412.4, 29.1]
+  - [416, 7.1]
+- name: reed_173
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [419, 7.9]
+  - [419.6, 25.1]
+  - [421, 7.9]
+- name: reed_174
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [424, 8.6]
+  - [425.9, 28.8]
+  - [426, 8.6]
+- name: reed_175
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [429, 9.0]
+  - [431.9, 24.6]
+  - [431, 9.0]
+- name: reed_176
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [434, 8.9]
+  - [434.0, 24.9]
+  - [436, 8.9]
+- name: reed_177
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [439, 8.5]
+  - [437.1, 24.3]
+  - [441, 8.5]
+- name: reed_178
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [444, 7.8]
+  - [446.2, 30.5]
+  - [446, 7.8]
+- name: cypress_179
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-383, 6.0]
+  - [-386, 43.3]
+  - [-402, 52.3]
+  - [-400, 47.1]
+  - [-388, 58.3]
+  - [-406, 69.5]
+  - [-390, 68.8]
+  - [-380, 80.7]
+  - [-368, 70.3]
+  - [-352, 68.8]
+  - [-370, 59.8]
+  - [-360, 50.8]
+  - [-374, 43.3]
+  - [-377, 6.0]
+- name: cypress_180
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-253, 7.3]
+  - [-256, 43.1]
+  - [-272, 51.7]
+  - [-270, 46.7]
+  - [-258, 57.4]
+  - [-276, 68.1]
+  - [-260, 67.4]
+  - [-250, 78.8]
+  - [-238, 68.8]
+  - [-222, 67.4]
+  - [-240, 58.8]
+  - [-230, 50.2]
+  - [-244, 43.1]
+  - [-247, 7.3]
+- name: cypress_181
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [-93, 4.1]
+  - [-96, 39.2]
+  - [-112, 47.6]
+  - [-110, 42.7]
+  - [-98, 53.3]
+  - [-116, 63.8]
+  - [-100, 63.1]
+  - [-90, 74.3]
+  - [-78, 64.5]
+  - [-62, 63.1]
+  - [-80, 54.7]
+  - [-70, 46.2]
+  - [-84, 39.2]
+  - [-87, 4.1]
+- name: cypress_182
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [157, 7.8]
+  - [154, 35.6]
+  - [138, 42.2]
+  - [140, 38.3]
+  - [152, 46.7]
+  - [134, 55.0]
+  - [150, 54.4]
+  - [160, 63.3]
+  - [172, 55.5]
+  - [188, 54.4]
+  - [170, 47.8]
+  - [180, 41.1]
+  - [166, 35.6]
+  - [163, 7.8]
+- name: cypress_183
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [327, 4.0]
+  - [324, 35.7]
+  - [308, 43.3]
+  - [310, 38.8]
+  - [322, 48.3]
+  - [304, 57.8]
+  - [320, 57.2]
+  - [330, 67.3]
+  - [342, 58.4]
+  - [358, 57.2]
+  - [340, 49.6]
+  - [350, 42.0]
+  - [336, 35.7]
+  - [333, 4.0]
+- name: pelican_184
+  parent: land
+  pivot: [0, 0]
+  outline:
+  - [60, 8]
+  - [61, 8]
+  - [61, 20]
+  - [64, 21]
+  - [68, 25]
+  - [66, 28]
+  - [62, 29]
+  - [59, 27]
+  - [50, 26]
+  - [59, 25]
+  - [57, 21]
+  - [59, 20]
+  - [59, 8]

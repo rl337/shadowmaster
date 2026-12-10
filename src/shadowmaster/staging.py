@@ -3,23 +3,71 @@
 from __future__ import annotations
 
 import copy
+import json
+import re
+from dataclasses import dataclass, field
+from pathlib import PurePosixPath
+from typing import Any
 
 import numpy as np
 from PIL import Image, ImageDraw
+from pyiv.files import Filesystem
 
 from .errors import PlanError
 from .model.figure import FigureLibrary
 from .model.production import Production, Shot
 from .noise import NoiseSource
 from .stage import Stage, ShadowGeom
+from .timeline import SAMPLE_RATE
 
-STAGING_VERBS = ("rig_light", "move_light", "place_prop", "move_prop")
+STAGING_VERBS = ("rig_light", "move_light", "place_prop", "move_prop", "fade_prop", "mark_slide")
+TIME_KEYS = ("start", "end")
+_TIME = re.compile(r"^(?P<line>s\d+\.l\d+)\.(?P<edge>start|end)(?:(?P<sign>[+-])(?P<sec>\d+(?:\.\d+)?)s)?$")
 
 
-def apply_step(stage: Stage, figures: FigureLibrary, verb: str, params: dict) -> None:
+@dataclass
+class StagingContext:
+    """What staging needs from the production: file paths and caption-cue times for this shot."""
+
+    root: str | None = None
+    shot_start: int = 0                     # the shot's first sample in scene time
+    cues: dict[str, tuple[int, int]] = field(default_factory=dict)
+    fs: Any = None
+
+    def time(self, value) -> int:
+        """Samples, or a narration-relative time like ``s02.l03.start+0.5s`` (shot-relative result)."""
+        if isinstance(value, (int, float)):
+            return int(value)
+        m = _TIME.match(str(value).strip())
+        if not m:
+            raise PlanError(f"cannot read time {value!r}; use samples or e.g. s02.l03.start+0.5s")
+        if m["line"] not in self.cues:
+            raise PlanError(f"time {value!r} names line {m['line']}, which has no cue in this scene")
+        start, end = self.cues[m["line"]]
+        t = (start if m["edge"] == "start" else end) - self.shot_start
+        if m["sec"]:
+            offset = int(round(float(m["sec"]) * SAMPLE_RATE))
+            t += offset if m["sign"] == "+" else -offset
+        return t
+
+    def slide(self, path: str) -> dict:
+        full = str(PurePosixPath(self.root) / path) if self.root else path
+        reader = self.fs.read_text if self.fs is not None else (lambda p: open(p).read())
+        return json.loads(reader(full))
+
+
+def apply_step(stage: Stage, figures: FigureLibrary, verb: str, params: dict, ctx: StagingContext | None = None) -> None:
+    ctx = ctx or StagingContext()
     params = dict(params)
     params.pop("scene", None)
+    for key in TIME_KEYS:
+        if key in params and params[key] is not None:
+            params[key] = ctx.time(params[key])
+    if "draw_s" in params:
+        params["draw"] = int(round(float(params.pop("draw_s")) * SAMPLE_RATE))
     if verb == "rig_light":
+        if "slide" in params:
+            params["slide_doc"] = ctx.slide(params.pop("slide"))
         stage.rig_light(**params)
     elif verb == "move_light":
         stage.move_light(**params)
@@ -28,6 +76,10 @@ def apply_step(stage: Stage, figures: FigureLibrary, verb: str, params: dict) ->
         stage.place_prop(figure=fig, **params)
     elif verb == "move_prop":
         stage.move_prop(**params)
+    elif verb == "fade_prop":
+        stage.fade_prop(**params)
+    elif verb == "mark_slide":
+        stage.mark_slide(**params)
     else:
         raise PlanError(f"staging step {verb} is not a staging verb ({', '.join(STAGING_VERBS)})")
 
@@ -50,8 +102,9 @@ def apply_overrides(stage: Stage, overrides: dict | None) -> None:
 
 
 class ShotStager:
-    def __init__(self, noise: NoiseSource):
+    def __init__(self, noise: NoiseSource, fs: Filesystem):
         self.noise = noise
+        self.fs = fs
 
     def new_stage(self, production: Production | None) -> Stage:
         from .verbs.base import DEFAULT_BANDS
@@ -64,11 +117,20 @@ class ShotStager:
         if shot.staging is None:
             raise PlanError(f"shot {shot.id} has no staging yet")
         stage = self.new_stage(production)
+        ctx = self.context(production, shot)
         for step in copy.deepcopy(shot.staging):
             for verb, params in (step.get("do") or {}).items():
-                apply_step(stage, figures, verb, params or {})
+                apply_step(stage, figures, verb, params or {}, ctx)
         apply_overrides(stage, overrides)
         return stage
+
+
+    def context(self, production: Production, shot: Shot) -> StagingContext:
+        from .captions import plan_cues, shot_windows
+
+        shot_start = next(a for sid, a, _ in shot_windows(production, shot.scene) if sid == shot.id)
+        cues = {c.line_id: (c.start, c.end) for c in plan_cues(production, shot.scene)}
+        return StagingContext(production.root, shot_start, cues, self.fs)
 
 
 class Ruler:

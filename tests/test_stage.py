@@ -35,8 +35,8 @@ def test_scene_restage_keeps_distinct_moves(tmp_path):
     reg.call(session, "move_light", {"scene": "s02-x", "id": "K", "move": "pedestal", "to": 20, "start": 0, "end": 1000})
     reg.call(session, "move_light", {"scene": "s02-x", "id": "K", "move": "tilt", "to": 5, "start": 0, "end": 1000})
     shot = session.production.shots["s02-x.sh01"]
-    moves = [s["do"]["move_light"] for s in shot.staging if "move_light" in s["do"]]
-    assert [m["move"] for m in moves] == ["dolly", "pedestal", "tilt"]
+    moves = [s["do"]["move_light"] for s in shot.staging if s["do"].get("move_light", {}).get("id") == "K"]
+    assert [m["move"] for m in moves] == ["pedestal", "tilt"]
     assert session.production.shots["s02-x.sh02"].staging[-1] is not shot.staging[-1]
 
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
+from typing import Any
 
 from . import optics
 from .errors import PlanError
@@ -17,6 +18,8 @@ LIGHT_KINDS = {
     "electric": ("#dbe9ff", 1.0, False),
     "colored": ("#ffffff", 0.9, False),
     "wash": ("#ffe8c8", 0.3, False),
+    # A classroom overhead projector: a focused rectangle filtered by an acetate slide.
+    "overhead": ("#f2f5ff", 1.0, False),
 }
 
 # Which attribute each camera-like move animates.
@@ -76,6 +79,8 @@ class Light:
     bands: list[str]
     flicker_seed: int | None
     tracks: dict[str, Track]
+    slide: Any = None  # render.acetate.Slide for an overhead projector
+    top_cut: dict | None = None  # barn door: {y_cm, soft_cm, floor} dims the light above y_cm
 
     def state(self, t: int, noise: NoiseSource) -> dict:
         s = {k: tr.at(t) for k, tr in self.tracks.items()}
@@ -98,8 +103,11 @@ class PlacedProp:
     y: Track
     angles: dict[str, float] = field(default_factory=dict)
     visible: list[tuple[int, int]] | None = None  # sample windows when on stage
+    opacity: Track = field(default_factory=lambda: Track(1.0))  # 0 = faded out entirely
 
     def on_stage(self, t: int) -> bool:
+        if self.opacity.at(t) <= 0.001:
+            return False
         return self.visible is None or any(a <= t < b for a, b in self.visible)
 
 
@@ -123,12 +131,19 @@ class Stage:
 
     # --- rigging -----------------------------------------------------------
     def rig_light(self, id: str, kind: str, position_cm=None, size_cm: float = 2.0, color: str | None = None,
-                  intensity: float | None = None, flicker_seed: int | None = None, bands=None, **_) -> Light:
+                  intensity: float | None = None, flicker_seed: int | None = None, bands=None,
+                  slide_doc: dict | None = None, slide_center_cm=(0.0, 0.0), slide_width_cm: float = 300.0,
+                  top_cut: dict | None = None, **_) -> Light:
         if kind not in LIGHT_KINDS:
             raise PlanError(f"unknown light kind {kind}")
         default_color, default_intensity, flickers = LIGHT_KINDS[kind]
         x, y, z = position_cm or (0, 0, self.lamp_distance_cm)
-        bands = list(bands or self.bands)
+        if kind == "overhead":
+            if slide_doc is None:
+                raise PlanError(f"overhead projector {id} needs a slide")
+            bands = list(bands or [])  # it projects past the puppets; nothing on stage blocks it
+        else:
+            bands = list(bands or self.bands)
         for b in bands:
             if b not in self.bands:
                 raise PlanError(f"light {id}: unknown band {b}")
@@ -136,8 +151,14 @@ class Stage:
             "x": Track(x), "y": Track(y), "z": Track(z), "aim_x": Track(0.0), "aim_y": Track(0.0),
             "intensity": Track(default_intensity if intensity is None else intensity),
         }
+        slide = None
+        if slide_doc is not None:
+            from .render.acetate import Slide
+
+            slide = Slide(slide_doc, tuple(slide_center_cm), float(slide_width_cm))
         light = Light(id, kind, _hex(color or default_color), float(size_cm), bands,
-                      (flicker_seed if flicker_seed is not None else 1) if flickers else None, tracks)
+                      (flicker_seed if flicker_seed is not None else 1) if flickers else None, tracks, slide,
+                      dict(top_cut) if top_cut else None)
         self.lights[id] = light
         return light
 
@@ -152,11 +173,11 @@ class Stage:
         return light
 
     def place_prop(self, id: str, figure: Figure, band: str, x_cm: float = 0.0, y_cm: float = 0.0,
-                   lights=None, visible=None, **_) -> PlacedProp:
+                   lights=None, visible=None, opacity: float = 1.0, **_) -> PlacedProp:
         if band not in self.bands:
             raise PlanError(f"prop {id}: unknown band {band}")
         prop = PlacedProp(id, figure, band, self.bands[band], list(lights or self.lights), Track(x_cm), Track(y_cm),
-                          visible=[tuple(v) for v in visible] if visible else None)
+                          visible=[tuple(v) for v in visible] if visible else None, opacity=Track(float(opacity)))
         self.props[id] = prop
         return prop
 
@@ -184,6 +205,24 @@ class Stage:
             prop.y.add(t0, t1, y0, y1, leg_ease)
             t0 = t1
         return prop
+
+    def fade_prop(self, id: str, to: float, start: int, end: int, easing: str = "in_out", **params) -> PlacedProp:
+        prop = self._prop(id)
+        frm = params.get("from", prop.opacity.at(start))
+        prop.opacity.add(start, end, frm, to, easing)
+        return prop
+
+    def mark_slide(self, id: str, color: str = "#1f5fff", rivers=None, places=None, start: int = 0,
+                   end: int | None = None, draw: int = 24_000, **_) -> Light:
+        from .render.acetate import Mark
+
+        light = self._light(id)
+        if light.slide is None:
+            raise PlanError(f"light {id} has no slide to mark")
+        mark = Mark(light.slide.rivers(rivers), light.slide.places(places), _hex(color), int(start),
+                    None if end is None else int(end), int(draw))
+        light.slide.marks.append(mark)
+        return light
 
     def _light(self, id: str) -> Light:
         if id not in self.lights:
@@ -222,7 +261,14 @@ class Stage:
         x, y, z = light.position(t)
         ax, ay = light.tracks["aim_x"].at(t), light.tracks["aim_y"].at(t)
         r2 = (sx - x - ax) ** 2 + (sy - y - ay) ** 2
-        return (z * z / (z * z + r2)) ** 1.5
+        fall = (z * z / (z * z + r2)) ** 1.5
+        if light.top_cut:
+            # A barn door above the beam: light fades to ``floor`` over ``soft_cm`` above ``y_cm``.
+            cut = light.top_cut
+            u = (sy - float(cut["y_cm"])) / max(1e-6, float(cut.get("soft_cm", 20)))
+            u = u.clip(0, 1) if hasattr(u, "clip") else min(1.0, max(0.0, u))
+            fall = fall * (1 - (1 - float(cut.get("floor", 0.0))) * u * u * (3 - 2 * u))
+        return fall
 
 
 def band_depths(production) -> dict[str, float]:

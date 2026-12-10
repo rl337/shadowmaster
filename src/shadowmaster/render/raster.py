@@ -52,6 +52,9 @@ class RasterRenderer(FrameRenderer):
     def __init__(self, profile: RenderProfile):
         self.profile = profile
         p = profile
+        from .acetate import AcetateRenderer
+
+        self.acetate = AcetateRenderer(p.width, p.height, p.px_per_cm, p.screen_width_cm, p.screen_height_cm)
         xs = (np.arange(p.width) + 0.5) / p.px_per_cm - p.screen_width_cm / 2
         ys = p.screen_height_cm / 2 - (np.arange(p.height) + 0.5) / p.px_per_cm
         self.sx, self.sy = np.meshgrid(xs, ys)
@@ -82,16 +85,24 @@ class RasterRenderer(FrameRenderer):
             state = light.state(t, stage.noise)
             if state["intensity"] <= 0:
                 continue
-            fall = stage.light_falloff(light, t, self.sx, self.sy).astype(np.float32)
-            transmit = np.ones_like(light_sum)
+            if light.slide is not None:
+                # Focused projector: light lands only where the slide sends it (puppets in its bands still block it).
+                fall = np.ones(self.sx.shape, dtype=np.float32)
+                transmit = self.acetate.transmission(light.slide, t).astype(np.float32).copy()
+            else:
+                fall = stage.light_falloff(light, t, self.sx, self.sy).astype(np.float32)
+                transmit = np.ones_like(light_sum)
             for prop in stage.props.values():
                 geom = stage.shadow(prop.id, light.id, t)
                 if geom is None:
                     continue
                 m = self.mask(geom)[..., None]
                 mat = prop.figure.material
-                transmit *= 1.0 - m * mat.opacity * (1.0 - np.asarray(mat.tint, dtype=np.float32))
+                opacity = mat.opacity * prop.opacity.at(t)
+                transmit *= 1.0 - m * opacity * (1.0 - np.asarray(mat.tint, dtype=np.float32))
             light_sum += (state["intensity"] * fall)[..., None] * np.asarray(light.color, dtype=np.float32) * transmit
         rgb = CLOTH * light_sum
-        rgb = np.clip(rgb, 0.0, 1.0) ** (1 / 2.2)
+        # Soft highlight roll-off (like film or the eye) so stacked lamps don't clip detail away.
+        rgb = 1.0 - np.exp(-1.25 * rgb)
+        rgb = np.clip(rgb / (1.0 - np.exp(-1.25)), 0.0, 1.0) ** (1 / 2.2)
         return (rgb * 255 + 0.5).astype(np.uint8)

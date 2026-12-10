@@ -74,6 +74,7 @@ class Figure:
     parts: dict[str, Part]
     rods: list[Rod] = field(default_factory=list)
     material: Material = MATERIALS["opaque_hide"]
+    fullbleed: bool = False  # a set piece whose ends and bottom must never show on screen
 
     @property
     def joints(self) -> list[tuple[str, str]]:
@@ -157,7 +158,7 @@ def figure_from_spec(spec: dict) -> Figure:
     for r in rods:
         if r.part not in parts:
             raise PlanError(f"figure {fid}: rod on missing part {r.part}")
-    return Figure(fid, parts, rods, material(spec.get("material")))
+    return Figure(fid, parts, rods, material(spec.get("material")), bool(spec.get("fullbleed", False)))
 
 
 BUILTIN_FIGURES: dict[str, dict] = {
