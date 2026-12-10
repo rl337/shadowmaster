@@ -95,23 +95,39 @@ class CaptionOverlay:
 
     def __init__(self, width: int, height: int):
         self.size = max(12, height // 20)
-        self.font = ImageFont.load_default(size=self.size)
+        self.font, self.full_unicode = self._font(self.size)
         self.chars = 42
         self.width, self.height = width, height
+
+    @staticmethod
+    def _font(size: int):
+        """A system sans with full punctuation if there is one, else Pillow's built-in font."""
+        for name in ("DejaVuSans.ttf", "Arial.ttf", "Helvetica.ttc", "LiberationSans-Regular.ttf"):
+            try:
+                return ImageFont.truetype(name, size), True
+            except OSError:
+                continue
+        return ImageFont.load_default(size=size), False
+
+    def _plain(self, text: str) -> str:
+        if self.full_unicode:
+            return text
+        return text.translate(str.maketrans({"\u2014": "--", "\u2013": "-", "\u2018": "'", "\u2019": "'",
+                                             "\u201c": '"', "\u201d": '"'}))
 
     def draw(self, frame: np.ndarray, text: str) -> np.ndarray:
         img = Image.fromarray(frame)
         draw = ImageDraw.Draw(img, "RGBA")
-        lines = textwrap.wrap(text, self.chars)[:3]
+        lines = textwrap.wrap(self._plain(text), self.chars)[:3]
+        ascent, descent = self.font.getmetrics()
         pad = self.size // 3
-        line_h = int(self.size * 1.25)
-        y = self.height - pad * 3 - line_h * len(lines)
+        line_h = ascent + descent + pad
+        y = self.height - pad * 2 - line_h * len(lines)
         for line in lines:
-            box = draw.textbbox((0, 0), line, font=self.font)
-            w = box[2] - box[0]
+            w = int(draw.textlength(line, font=self.font))
             x = (self.width - w) // 2
-            draw.rectangle((x - pad, y - pad // 2, x + w + pad, y + line_h - pad // 2), fill=(0, 0, 0, 190))
-            draw.text((x, y), line, font=self.font, fill=(255, 255, 255, 255))
+            draw.rectangle((x - pad, y, x + w + pad, y + line_h), fill=(0, 0, 0, 190))
+            draw.text((x, y + pad // 2), line, font=self.font, fill=(255, 255, 255, 255))
             y += line_h
         return np.asarray(img)
 
