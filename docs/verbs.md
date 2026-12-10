@@ -7,7 +7,7 @@ The verb layer is the programmatic interface for producing shows. Each verb is a
 | built | `load_production` | production (path) | Load the production directory: narration index (ids only), shot-plan.json, scene-props.json, stage config. | production_id, scene_count, shot_count, prop_count, errors |
 | built | `validate_plan` | scope (all, scene, shot) | Check every shot, prop, depth band, light and line id resolves; refuse ambiguous or dangling references. | valid, errors[], warnings[] |
 | built | `define_figure` | id, parts[], joints[], rods[], material | Create a puppet or prop from silhouettes, joints, rod points and hide material. | figure_id, part_count, joint_count |
-| built | `rig_light` | id, kind (flame, electric, colored, wash), position_cm, size_cm, color, flicker_seed, bands[] | Place a light rig and the depth bands it casts. | light_id, bands |
+| built | `rig_light` | id, kind (flame, electric, colored, wash, overhead), position_cm, radius_cm, back (black, spherical, parabolic), reflector_radius_cm, reflectivity, focal_cm, color, flicker_seed, bands[] | Place a light rig and the depth bands it casts. | light_id, bands |
 | built | `move_light` | id, move (dolly, truck, pedestal, pan, tilt, intensity; orbit planned), from, to, start, end, easing | Animate a light rig like a camera. | light_id, keyframes |
 | built | `place_prop` | id, figure, band, x_cm, y_cm, lights[] | Put a figure on stage at a depth band. | prop_id, depth_cm |
 | built | `move_prop` | id, path, start, end, easing | rod_tip paths | Move a prop, or drive an articulated figure by its rods. | prop_id, keyframes |
@@ -37,7 +37,7 @@ Time values are integer frames on the 24 kHz audio clock unless a key ends in `_
 | built | `attach_source` | line_id, source | Source every unsourced claim on a line. | claims |
 | built | `caption_scene` | scene_id, out | Plan narration captions (estimated timing until alignment) and write WebVTT + SRT. | cue_count, lines_in_order, overlaps, cues[] |
 | built | `fade_prop` | id, to, start, end, easing | Fade a prop's shadow in or out (opacity 0 to 1). | prop_id, keyframes |
-| built | `mark_slide` | id (overhead projector), rivers[] or all, places[], color, start, end, draw_s | Trace rivers or ring places on the acetate in marker, drawn on progressively. | light_id, marks |
+| built | `mark_slide` | id (overhead projector), rivers[] or all, places[], color, start, end | Lay a pre-traced overlay acetate (rivers and place rings in marker) on the projector from start to end. A sheet of plastic cannot animate, so a mark is on or off. | light_id, marks |
 | built | `inspect_edges` | scene_id or shot_id, every_s | Check no full-bleed set piece shows an end or bottom edge at any sampled time. | exposed_edges, checks, examples[] |
 | built | `inspect_map` | scene_id | Check every place a line names is traced on the acetate while it is spoken. | lines_naming_places, untraced_lines[] |
 | planned | `explain_frame`, `load_figure`, `sample_joint`, `archive_scene`, `restore_archive` | | Named by stories in `stories/pending.yaml`. | |
@@ -57,3 +57,20 @@ These follow the line's caption cue today and its aligned narration later, so st
 K key flame, E cool electric, C coloured rig, W back wash, O1 and O2 overhead projectors, F front laser (milestone 2).
 `rig_light` takes `kind: overhead` with `slide`, `slide_center_cm`, `slide_width_cm`, and any lamp can take
 `top_cut: {y_cm, soft_cm, floor}` (a barn door that dims the beam above a height).
+
+### Lamp sources and backs
+
+Every lamp has a source `radius_cm` (the old `size_cm` is still accepted as a diameter). A bigger
+source gives a wider penumbra: `penumbra = 2·radius · d / (L − d)` for a puppet `d` cm from the cloth
+with the lamp `L` cm away. What sits behind the source is `back`:
+
+- `black` (default): a fully absorbing back. Only direct light, the crispest shadows, an even wide field.
+- `spherical`: a mirror centred on the source returns rear light through it; the source and its image read
+  as one source 1.25× larger. A little softer, same wide field.
+- `parabolic`: the source sits at the focus (`focal_cm`) of a dish `reflector_radius_cm` in radius, with
+  `reflectivity` 0..1. The rear light leaves the whole dish mouth as a beam, so the screen gets a hot spot
+  and every shadow gets a hard core (from the source) inside a soft halo (from the dish mouth).
+
+`intensity` is the brightness at the hot spot, so changing the back changes beam shape and softness, not exposure.
+Overhead projectors also take `focus_blur_cm` (projector focus on the ink and marker), `slide_edge_cm`
+(softness of the lit patch's border) and `slide_vignette` (how much darker its corners are).

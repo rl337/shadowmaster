@@ -63,7 +63,8 @@ class RasterRenderer(FrameRenderer):
         p = self.profile
         return [((x + p.screen_width_cm / 2) * p.px_per_cm, (p.screen_height_cm / 2 - y) * p.px_per_cm) for x, y in pts]
 
-    def mask(self, geom: ShadowGeom, parts: list[str] | None = None, blur: bool = True) -> np.ndarray:
+    def mask(self, geom: ShadowGeom, parts: list[str] | None = None, blur: bool = True,
+             penumbra_cm: float | None = None) -> np.ndarray:
         """Coverage in [0, 1] of a shadow (optionally only some parts), with penumbra blur."""
         p = self.profile
         img = Image.new("L", (p.width, p.height), 0)
@@ -74,7 +75,7 @@ class RasterRenderer(FrameRenderer):
             draw.polygon(self.to_px(outline), fill=255)
             for h in holes:
                 draw.polygon(self.to_px(h), fill=0)
-        radius = geom.penumbra_cm * p.px_per_cm / 2
+        radius = (geom.penumbra_cm if penumbra_cm is None else penumbra_cm) * p.px_per_cm / 2
         if blur and radius > 0.25:
             img = img.filter(ImageFilter.GaussianBlur(radius))
         return np.asarray(img, dtype=np.float32) / 255.0
@@ -85,22 +86,26 @@ class RasterRenderer(FrameRenderer):
             state = light.state(t, stage.noise)
             if state["intensity"] <= 0:
                 continue
+            color = np.asarray(light.color, dtype=np.float32)
             if light.slide is not None:
-                # Focused projector: light lands only where the slide sends it (puppets in its bands still block it).
-                fall = np.ones(self.sx.shape, dtype=np.float32)
-                transmit = self.acetate.transmission(light.slide, t).astype(np.float32).copy()
+                # Focused projector: light lands only where the slide sends it.
+                field = self.acetate.transmission(light.slide, t).astype(np.float32).copy()
+                comps = [(None, 1.0, field)]
             else:
-                fall = stage.light_falloff(light, t, self.sx, self.sy).astype(np.float32)
+                comps = [(c, c.weight, stage.light_falloff(light, t, self.sx, self.sy, c).astype(np.float32)[..., None])
+                         for c in light.components(light.position(t)[2])]
+            for index, (comp, weight, field) in enumerate(comps):
                 transmit = np.ones_like(light_sum)
-            for prop in stage.props.values():
-                geom = stage.shadow(prop.id, light.id, t)
-                if geom is None:
-                    continue
-                m = self.mask(geom)[..., None]
-                mat = prop.figure.material
-                opacity = mat.opacity * prop.opacity.at(t)
-                transmit *= 1.0 - m * opacity * (1.0 - np.asarray(mat.tint, dtype=np.float32))
-            light_sum += (state["intensity"] * fall)[..., None] * np.asarray(light.color, dtype=np.float32) * transmit
+                for prop in stage.props.values():
+                    geom = stage.shadow(prop.id, light.id, t)
+                    if geom is None:
+                        continue
+                    penumbra = geom.components[index][1] if comp is not None else geom.penumbra_cm
+                    m = self.mask(geom, penumbra_cm=penumbra)[..., None]
+                    mat = prop.figure.material
+                    opacity = mat.opacity * prop.opacity.at(t)
+                    transmit *= 1.0 - m * opacity * (1.0 - np.asarray(mat.tint, dtype=np.float32))
+                light_sum += state["intensity"] * weight * field * color * transmit
         rgb = CLOTH * light_sum
         # Soft highlight roll-off (like film or the eye) so stacked lamps don't clip detail away.
         rgb = 1.0 - np.exp(-1.25 * rgb)

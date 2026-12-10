@@ -98,11 +98,12 @@ class _StagingVerb(Verb):
 class RigLight(_StagingVerb):
     replaces_by_id = True
     name = "rig_light"
-    summary = "Place a lamp (flame, electric, colored, wash) and the depth bands it casts."
+    summary = "Place a lamp (source radius; black, spherical or parabolic back) and the depth bands it casts."
 
     def describe(self, stage, params):
         light = stage.lights[params["id"]]
-        return {"light_id": light.id, "kind": light.kind, "bands": light.bands}
+        return {"light_id": light.id, "kind": light.kind, "bands": light.bands, "radius_cm": light.radius_cm,
+                "back": light.back}
 
 
 class MoveLight(_StagingVerb):
@@ -144,7 +145,7 @@ class FadeProp(_StagingVerb):
 
 class MarkSlide(_StagingVerb):
     name = "mark_slide"
-    summary = "Trace rivers or ring places on an overhead projector's acetate in coloured marker."
+    summary = "Lay a pre-traced overlay sheet (rivers, place rings in coloured marker) on an overhead projector."
 
     def describe(self, stage, params):
         light = stage.lights[params["id"]]

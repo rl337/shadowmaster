@@ -100,17 +100,17 @@ def main(root: Path) -> None:
             nxt = lines[k + 1] if k + 1 < len(lines) else None
             rivers = m.get("rivers") or []
             choreography.append(step("mark_slide", id="O1", rivers=rivers, places=m.get("places") or [], color=BLUE,
-                                     start=f"{lid}.start", end=f"{nxt}.start" if nxt else None,
-                                     draw_s=2.0 if rivers == "all" else 1.0))
+                                     start=f"{lid}.start", end=f"{nxt}.start" if nxt else None))
             if scene == "s03" and rivers != "all" and rivers and nxt:
-                choreography.append(step("mark_slide", id="O1", rivers=rivers, color=FADED, start=f"{nxt}.start",
-                                         draw_s=0))
+                choreography.append(step("mark_slide", id="O1", rivers=rivers, color=FADED, start=f"{nxt}.start"))
 
         for n, shot in enumerate(shots):
             steps = [
-                step("rig_light", id="K", kind="flame", position_cm=[0, 0, 300], size_cm=2, flicker_seed=7, intensity=0.9,
+                step("rig_light", id="K", kind="flame", position_cm=[0, 0, 300], radius_cm=3,
+                     back="parabolic", reflector_radius_cm=18, focal_cm=4, flicker_seed=7, intensity=0.9,
                      bands=["D0", "D1", "D2", "D3"], top_cut={"y_cm": -50, "soft_cm": 45, "floor": 0.3}),
-                step("rig_light", id="O1", kind="overhead", position_cm=[0, 20, 320], size_cm=6, bands=["D1"],
+                step("rig_light", id="O1", kind="overhead", position_cm=[0, 20, 320], radius_cm=4, back="spherical", bands=["D1"],
+                     focus_blur_cm=1.2,
                      slide="maps/basin.json", slide_center_cm=[0, 36], slide_width_cm=270,
                      intensity=0.0 if n == 0 else 0.8),
             ]

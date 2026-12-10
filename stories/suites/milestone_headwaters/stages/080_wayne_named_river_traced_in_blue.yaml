@@ -3,10 +3,10 @@ suite: milestone_headwaters
 persona: wayne_chung
 title: Each named river is traced on the classroom map as it is spoken
 narrative: Wayne uses the litany in a geography lesson. An overhead-projector acetate of the basin sits over
-  the scene, and as each line names a river or place, it is traced or ringed in blue marker on the map,
-  the way a teacher would on a classroom projector.
+  the scene, and as each line names a river or place, a pre-traced overlay sheet with that river or place
+  in blue marker is laid on the projector, the way a teacher swaps overlays on a classroom projector.
 implementation: Overhead projector O1 is loaded with the basin-map slide; staging generated from
-  geography.yaml adds mark_slide strokes timed to each line's caption cue. InspectMap checks the slide's
+  geography.yaml adds mark_slide overlays timed to each line's caption cue. InspectMap checks the slide's
   marks a moment after each line starts.
 validation: Every line that names a place in scenes 02 and 03 has all its rivers and places traced.
 footnotes:

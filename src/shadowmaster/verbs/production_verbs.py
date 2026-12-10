@@ -233,7 +233,7 @@ class InspectMap(Verb):
                 if not want:
                     continue
                 named += 1
-                t = cues[lid].start - windows[shot.id] + params.get("settle", 36_000)  # after the stroke is drawn
+                t = cues[lid].start - windows[shot.id] + params.get("settle", 36_000)  # a moment after the overlay goes down
                 marked_r, marked_p = set(), set()
                 for slide in slides:
                     for m in slide.marks:

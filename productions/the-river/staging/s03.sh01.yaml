@@ -8,7 +8,10 @@ steps:
       id: K
       kind: flame
       position_cm: [0, 0, 300]
-      size_cm: 2
+      radius_cm: 3
+      back: parabolic
+      reflector_radius_cm: 18
+      focal_cm: 4
       flicker_seed: 7
       intensity: 0.9
       bands: [D0, D1, D2, D3]
@@ -18,8 +21,10 @@ steps:
       id: O1
       kind: overhead
       position_cm: [0, 20, 320]
-      size_cm: 6
+      radius_cm: 4
+      back: spherical
       bands: [D1]
+      focus_blur_cm: 1.2
       slide: maps/basin.json
       slide_center_cm: [0, 36]
       slide_width_cm: 270
@@ -366,14 +371,12 @@ steps:
       color: '#1f5fff'
       start: s03.l01.start
       end: s03.l02.start
-      draw_s: 1.0
 - do:
     mark_slide:
       id: O1
       rivers: [yellowstone, milk, white, cheyenne]
       color: '#7b98c8'
       start: s03.l02.start
-      draw_s: 0
 - do:
     mark_slide:
       id: O1
@@ -382,14 +385,12 @@ steps:
       color: '#1f5fff'
       start: s03.l02.start
       end: s03.l03.start
-      draw_s: 1.0
 - do:
     mark_slide:
       id: O1
       rivers: [cannonball, musselshell, james, sioux]
       color: '#7b98c8'
       start: s03.l03.start
-      draw_s: 0
 - do:
     mark_slide:
       id: O1
@@ -398,14 +399,12 @@ steps:
       color: '#1f5fff'
       start: s03.l03.start
       end: s03.l04.start
-      draw_s: 1.0
 - do:
     mark_slide:
       id: O1
       rivers: [judith, grand, osage, platte]
       color: '#7b98c8'
       start: s03.l04.start
-      draw_s: 0
 - do:
     mark_slide:
       id: O1
@@ -414,14 +413,12 @@ steps:
       color: '#1f5fff'
       start: s03.l04.start
       end: s03.l05.start
-      draw_s: 1.0
 - do:
     mark_slide:
       id: O1
       rivers: [skunk, salt, black, minnesota]
       color: '#7b98c8'
       start: s03.l05.start
-      draw_s: 0
 - do:
     mark_slide:
       id: O1
@@ -430,14 +427,12 @@ steps:
       color: '#1f5fff'
       start: s03.l05.start
       end: s03.l06.start
-      draw_s: 1.0
 - do:
     mark_slide:
       id: O1
       rivers: [rock, illinois, kankakee]
       color: '#7b98c8'
       start: s03.l06.start
-      draw_s: 0
 - do:
     mark_slide:
       id: O1
@@ -446,14 +441,12 @@ steps:
       color: '#1f5fff'
       start: s03.l06.start
       end: s03.l07.start
-      draw_s: 1.0
 - do:
     mark_slide:
       id: O1
       rivers: [allegheny, monongahela, kanawha, muskingum]
       color: '#7b98c8'
       start: s03.l07.start
-      draw_s: 0
 - do:
     mark_slide:
       id: O1
@@ -462,14 +455,12 @@ steps:
       color: '#1f5fff'
       start: s03.l07.start
       end: s03.l08.start
-      draw_s: 1.0
 - do:
     mark_slide:
       id: O1
       rivers: [miami, wabash, licking, green]
       color: '#7b98c8'
       start: s03.l08.start
-      draw_s: 0
 - do:
     mark_slide:
       id: O1
@@ -478,14 +469,12 @@ steps:
       color: '#1f5fff'
       start: s03.l08.start
       end: s03.l09.start
-      draw_s: 1.0
 - do:
     mark_slide:
       id: O1
       rivers: [cumberland, kentucky, tennessee]
       color: '#7b98c8'
       start: s03.l09.start
-      draw_s: 0
 - do:
     mark_slide:
       id: O1
@@ -494,14 +483,12 @@ steps:
       color: '#1f5fff'
       start: s03.l09.start
       end: s03.l10.start
-      draw_s: 1.0
 - do:
     mark_slide:
       id: O1
       rivers: [ouachita, wichita, red, yazoo]
       color: '#7b98c8'
       start: s03.l10.start
-      draw_s: 0
 - do:
     mark_slide:
       id: O1
@@ -510,14 +497,12 @@ steps:
       color: '#1f5fff'
       start: s03.l10.start
       end: s03.l11.start
-      draw_s: 1.0
 - do:
     mark_slide:
       id: O1
       rivers: [missouri]
       color: '#7b98c8'
       start: s03.l11.start
-      draw_s: 0
 - do:
     mark_slide:
       id: O1
@@ -526,14 +511,12 @@ steps:
       color: '#1f5fff'
       start: s03.l11.start
       end: s03.l12.start
-      draw_s: 1.0
 - do:
     mark_slide:
       id: O1
       rivers: [ohio]
       color: '#7b98c8'
       start: s03.l12.start
-      draw_s: 0
 - do:
     mark_slide:
       id: O1
@@ -542,14 +525,12 @@ steps:
       color: '#1f5fff'
       start: s03.l12.start
       end: s03.l13.start
-      draw_s: 1.0
 - do:
     mark_slide:
       id: O1
       rivers: [arkansas]
       color: '#7b98c8'
       start: s03.l13.start
-      draw_s: 0
 - do:
     mark_slide:
       id: O1
@@ -558,14 +539,12 @@ steps:
       color: '#1f5fff'
       start: s03.l13.start
       end: s03.l14.start
-      draw_s: 1.0
 - do:
     mark_slide:
       id: O1
       rivers: [red]
       color: '#7b98c8'
       start: s03.l14.start
-      draw_s: 0
 - do:
     mark_slide:
       id: O1
@@ -574,14 +553,12 @@ steps:
       color: '#1f5fff'
       start: s03.l14.start
       end: s03.l15.start
-      draw_s: 1.0
 - do:
     mark_slide:
       id: O1
       rivers: [mississippi]
       color: '#7b98c8'
       start: s03.l15.start
-      draw_s: 0
 - do:
     mark_slide:
       id: O1
@@ -590,7 +567,6 @@ steps:
       color: '#1f5fff'
       start: s03.l15.start
       end: s03.l16.start
-      draw_s: 2.0
 - do:
     mark_slide:
       id: O1
@@ -599,7 +575,6 @@ steps:
       color: '#1f5fff'
       start: s03.l16.start
       end: s03.l17.start
-      draw_s: 2.0
 - do:
     mark_slide:
       id: O1
@@ -608,4 +583,3 @@ steps:
       color: '#1f5fff'
       start: s03.l17.start
       end: null
-      draw_s: 1.0

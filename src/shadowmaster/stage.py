@@ -6,6 +6,8 @@ import math
 from dataclasses import dataclass, field
 from typing import Any
 
+import numpy as np
+
 from . import optics
 from .errors import PlanError
 from .model.figure import Figure, _hex
@@ -70,17 +72,65 @@ class Track:
         return self.base
 
 
+BACKS = ("black", "spherical", "parabolic")
+
+
+@dataclass(frozen=True)
+class Component:
+    """One way light leaves a lamp: straight from the source, or off its reflector."""
+
+    name: str
+    weight: float          # share of the hot-spot brightness
+    radius_cm: float       # apparent source radius seen from a puppet (sets penumbra)
+    beam_radius_cm: float | None = None  # None: wide cos^3 spread; else a reflector beam this wide on the screen
+
+
 @dataclass
 class Light:
+    """A lamp. ``radius_cm`` is the emitting source; ``back`` is what sits behind it.
+
+    - black: a fully absorbing back. Only direct light: the crispest shadows, a wide even field.
+    - spherical: a mirror centred on the source sends rear light back through it. The source and its
+      image read as one slightly larger source: a little softer, much more efficient, same wide field.
+    - parabolic: the source sits at the focus. Rear light leaves the whole mouth of the reflector
+      as a near-parallel beam: a spotlight hot spot, and a soft halo around every shadow from the
+      wide reflector mouth on top of the hard core from the source itself.
+
+    ``intensity`` is always the brightness at the hot spot, so changing the back changes beam shape
+    and shadow softness, not exposure.
+    """
+
     id: str
     kind: str
     color: tuple[float, float, float]
-    size_cm: float
+    radius_cm: float
     bands: list[str]
     flicker_seed: int | None
     tracks: dict[str, Track]
     slide: Any = None  # render.acetate.Slide for an overhead projector
     top_cut: dict | None = None  # barn door: {y_cm, soft_cm, floor} dims the light above y_cm
+    back: str = "black"
+    reflector_radius_cm: float = 12.0
+    reflectivity: float = 0.85
+    focal_cm: float = 4.0
+
+    @property
+    def size_cm(self) -> float:
+        return 2 * self.radius_cm
+
+    def components(self, lamp_z: float) -> list[Component]:
+        r = self.radius_cm
+        if self.back == "spherical":
+            return [Component("direct+mirror", 1.0, r * 1.25)]
+        if self.back == "parabolic":
+            spread = self.reflector_radius_cm + lamp_z * r / max(self.focal_cm, 0.1)
+            sigma = spread / 1.5
+            # Hot-spot share: direct light gives 1 at the centre; the beam's peak is its flux over its area.
+            beam_peak = self.reflectivity * lamp_z * lamp_z / (sigma * sigma)
+            total = 1.0 + beam_peak
+            return [Component("direct", 1.0 / total, r),
+                    Component("reflector", beam_peak / total, self.reflector_radius_cm, spread)]
+        return [Component("direct", 1.0, r)]
 
     def state(self, t: int, noise: NoiseSource) -> dict:
         s = {k: tr.at(t) for k, tr in self.tracks.items()}
@@ -117,8 +167,13 @@ class ShadowGeom:
     light_id: str
     parts: dict[str, tuple[list[tuple[float, float]], list[list[tuple[float, float]]]]]
     scale: float
-    penumbra_cm: float
+    penumbra_cm: float          # hard edge from the source itself
     bbox: tuple[float, float, float, float]
+    components: list[tuple[Any, float]] = field(default_factory=list)  # (Component, penumbra_cm)
+
+    @property
+    def halo_cm(self) -> float:
+        return max((p for _, p in self.components), default=self.penumbra_cm)
 
 
 class Stage:
@@ -130,12 +185,22 @@ class Stage:
         self.props: dict[str, PlacedProp] = {}
 
     # --- rigging -----------------------------------------------------------
-    def rig_light(self, id: str, kind: str, position_cm=None, size_cm: float = 2.0, color: str | None = None,
+    def rig_light(self, id: str, kind: str, position_cm=None, size_cm: float | None = None,
+                  radius_cm: float | None = None, back: str = "black", reflector_radius_cm: float = 12.0,
+                  reflectivity: float = 0.85, focal_cm: float = 4.0, focus_blur_cm: float = 0.8,
+                  slide_edge_cm: float = 6.0, slide_vignette: float = 0.25,
+                  color: str | None = None,
                   intensity: float | None = None, flicker_seed: int | None = None, bands=None,
                   slide_doc: dict | None = None, slide_center_cm=(0.0, 0.0), slide_width_cm: float = 300.0,
                   top_cut: dict | None = None, **_) -> Light:
         if kind not in LIGHT_KINDS:
             raise PlanError(f"unknown light kind {kind}")
+        if back not in BACKS:
+            raise PlanError(f"light {id}: back must be one of {', '.join(BACKS)}")
+        if radius_cm is None:
+            radius_cm = (size_cm / 2) if size_cm is not None else 1.0
+        if radius_cm <= 0 or reflector_radius_cm <= 0 or not 0 <= reflectivity <= 1:
+            raise PlanError(f"light {id}: radii must be positive and reflectivity within 0..1")
         default_color, default_intensity, flickers = LIGHT_KINDS[kind]
         x, y, z = position_cm or (0, 0, self.lamp_distance_cm)
         if kind == "overhead":
@@ -155,10 +220,12 @@ class Stage:
         if slide_doc is not None:
             from .render.acetate import Slide
 
-            slide = Slide(slide_doc, tuple(slide_center_cm), float(slide_width_cm))
-        light = Light(id, kind, _hex(color or default_color), float(size_cm), bands,
+            slide = Slide(slide_doc, tuple(slide_center_cm), float(slide_width_cm), float(focus_blur_cm),
+                          float(slide_edge_cm), float(slide_vignette))
+        light = Light(id, kind, _hex(color or default_color), float(radius_cm), bands,
                       (flicker_seed if flicker_seed is not None else 1) if flickers else None, tracks, slide,
-                      dict(top_cut) if top_cut else None)
+                      dict(top_cut) if top_cut else None, back, float(reflector_radius_cm), float(reflectivity),
+                      float(focal_cm))
         self.lights[id] = light
         return light
 
@@ -213,14 +280,15 @@ class Stage:
         return prop
 
     def mark_slide(self, id: str, color: str = "#1f5fff", rivers=None, places=None, start: int = 0,
-                   end: int | None = None, draw: int = 24_000, **_) -> Light:
+                   end: int | None = None, **_) -> Light:
+        """Lay an overlay acetate with these rivers/places already traced in marker (on at start, off at end)."""
         from .render.acetate import Mark
 
         light = self._light(id)
         if light.slide is None:
             raise PlanError(f"light {id} has no slide to mark")
         mark = Mark(light.slide.rivers(rivers), light.slide.places(places), _hex(color), int(start),
-                    None if end is None else int(end), int(draw))
+                    None if end is None else int(end))
         light.slide.marks.append(mark)
         return light
 
@@ -253,15 +321,21 @@ class Stage:
             parts[name] = (o, [proj(h) for h in holes])
             xs += [p[0] for p in o]
             ys += [p[1] for p in o]
+        comps = [(c, optics.penumbra(2 * c.radius_cm, lamp[2], d)) for c in light.components(lamp[2])]
         return ShadowGeom(prop_id, light_id, parts, optics.scale(lamp[2], d),
-                          optics.penumbra(light.size_cm, lamp[2], d), (min(xs), min(ys), max(xs), max(ys)))
+                          optics.penumbra(light.size_cm, lamp[2], d), (min(xs), min(ys), max(xs), max(ys)), comps)
 
-    def light_falloff(self, light: Light, t: int, sx, sy):
-        """Relative irradiance on the screen from a lamp: inverse square times cosine (cos^3)."""
+    def light_falloff(self, light: Light, t: int, sx, sy, component: Component | None = None):
+        """Relative irradiance on the screen: inverse square times cosine (cos^3) for direct light,
+        a soft-edged disc for a parabolic reflector's beam; then any barn door."""
         x, y, z = light.position(t)
         ax, ay = light.tracks["aim_x"].at(t), light.tracks["aim_y"].at(t)
         r2 = (sx - x - ax) ** 2 + (sy - y - ay) ** 2
-        fall = (z * z / (z * z + r2)) ** 1.5
+        if component is not None and component.beam_radius_cm:
+            sigma = component.beam_radius_cm / 1.5
+            fall = np.exp(-r2 / (2 * sigma * sigma))
+        else:
+            fall = (z * z / (z * z + r2)) ** 1.5
         if light.top_cut:
             # A barn door above the beam: light fades to ``floor`` over ``soft_cm`` above ``y_cm``.
             cut = light.top_cut

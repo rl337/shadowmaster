@@ -63,8 +63,6 @@ def apply_step(stage: Stage, figures: FigureLibrary, verb: str, params: dict, ct
     for key in TIME_KEYS:
         if key in params and params[key] is not None:
             params[key] = ctx.time(params[key])
-    if "draw_s" in params:
-        params["draw"] = int(round(float(params.pop("draw_s")) * SAMPLE_RATE))
     if verb == "rig_light":
         if "slide" in params:
             params["slide_doc"] = ctx.slide(params.pop("slide"))
