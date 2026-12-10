@@ -406,22 +406,22 @@ scenes:
     opening:
       - {id: s22.l01, text: "We got the blacks to plant the cotton and they gouged the top off the valley."}
     lines:
-      - Read it again. We got.
-      - As if they were fetched, like mules.
-      - They were bought at Natchez and New Orleans.
-      - They were sold down the river.
+      - Read it again, slowly. We got.
+      - The film's "we" never included the people it got.
+      - They were bought at Natchez and New Orleans and sold down the river.
       - Freed, they were leased out of prison to the mines and the levees.
-      - Flooded, they were held in camps behind guards and passes.
+      - Flooded, they were held under guard on the Greenville levee and made to work for their food.
       - They did not gouge the valley. They were made to work it, and kept from owning it.
-      - So here is the litany the film left out.
-      - Ozaawindib, who led the way to the source.
-      - The men of Milliken's Bend.
-      - The people of Galveston who kept Juneteenth.
-      - The Ojibwe of Sandy Lake, and of Mille Lacs.
-      - The Elaine Twelve.
-      - The five hundred who rebuilt the Greenville levee for nothing.
-      - Roy Wilkins and George Schuyler in the levee camps.
-      - The tenants at Tyronza. The families at Gee's Bend.
-      - Control the river?
-      - You cannot control a river while you are still controlling the people on its banks.
-    sources: [slave-trade, convict-lease, nmaahc-1927, itasca, milliken, order3, sandylake, millelacs, elaine, greenville-mdah, levee-camps, stfu, geesbend]
+      - The old film ended by asking for control. Of the water, of the land, of the river.
+      - Control is the one thing this valley has always had too much of.
+      - Our film ends on a different word. Repair.
+      - Treaty rights kept, the way the Ojibwe of Mille Lacs kept theirs.
+      - Land back in the hands of the families who bought it an acre at a time and lost it to debt and the lending office.
+      - Names back for the people the film called men and mules.
+      - Ozaawindib. The soldiers at Milliken's Bend. The Elaine Twelve.
+      - The five hundred at Greenville. The tenants at Tyronza. The families at Gee's Bend.
+      - They made this valley,
+      - and they kept trying to make it free.
+      - So say it the way it should have been said in 1938.
+      - We built it. All of us. And we are still here.
+    sources: [slave-trade, convict-lease, pbs-levee, greenville-mdah, millelacs, blackland, itasca, milliken, elaine, stfu, geesbend]
