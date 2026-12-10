@@ -34,7 +34,8 @@ def test_ffmpeg_is_reached_only_through_the_injected_runner(tmp_path):
 
 
 def test_original_narration_text_is_not_committed():
-    """Line text stays out of the repo (see docs/sources.md); only ids are kept."""
+    """Line text stays out of the index (see docs/sources.md); the only exception is the
+    rewrite's quoted openings, checked in tests/test_rewrite.py."""
     index = json.loads((REPO / "productions/the-river/narration-index.json").read_text())
     assert index["source"]["text"].startswith("https://archive.org/")
     for scene in index["scenes"]:

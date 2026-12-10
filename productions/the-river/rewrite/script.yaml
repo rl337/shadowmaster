@@ -1,0 +1,427 @@
+# The River (1938), retold.
+# Each scene opens with the original narration's first line or two (verbatim, in `opening`),
+# then turns into a new narration (`lines`) that centers the people the original's "we" leaves out.
+# Scenes map 1:1 to narration-index.json. New lines get ids rNN.lMM by position (r04.l01 is the first new line of s04).
+format: shadowmaster.rewrite/1
+title: The River, retold
+status: draft
+based_on: narration-index.json
+scenes:
+  - id: s01
+    title: Whose Body
+    opening:
+      - {id: s01.l01, text: "But the basin of the Mississippi is the Body of The Nation."}
+    lines:
+      - Which nation?
+      - Before the French wrote it down, the Anishinaabe called it Misi-ziibi, the Great River.
+      - A thousand years ago, on the floodplain across from where St. Louis stands, a city raised a mound of earth a hundred feet high.
+      - We call that city Cahokia. As many as twenty thousand people lived there.
+      - Ojibwe and Dakota at the headwaters,
+      - Sauk and Meskwaki, Illinois and Osage along the middle river,
+      - Chickasaw, Choctaw, Quapaw and Natchez down toward the Gulf.
+      - The man who wrote that sentence measured the valley in square miles, against Europe, against the Amazon.
+      - He called it the best home on earth for civilized man,
+      - as if no one were home.
+    sources: [ojibwe-name, cahokia]
+
+  - id: s02
+    title: Headwaters
+    opening:
+      - {id: s02.l01, text: "From as far West as Idaho,"}
+      - {id: s02.l02, text: "Down from the glacier peaks of the Rockies—"}
+    lines:
+      - Down from Shoshone and Nez Perce country,
+      - From the Seneca hills where the Allegheny bends through New York,
+      - Down from a lake the Ojibwe call Omushkos, Elk Lake.
+      - In 1832 an Ojibwe leader named Ozaawindib led Henry Schoolcraft to it.
+      - Schoolcraft cut two Latin words together, veritas caput, true head,
+      - and named the lake Itasca.
+      - The truth was already there. It had a name.
+      - The river runs to the Gulf,
+      - carrying every name it was ever called.
+    sources: [itasca, ojibwe-name]
+
+  - id: s03
+    title: The Tributaries
+    opening:
+      - {id: s03.l01, text: "Down the Yellowstone, the Milk, the White and Cheyenne;"}
+    lines:
+      - The Cheyenne, a people before they were a river,
+      - Pushed onto reservations in Montana and Oklahoma.
+      - Down the Sioux, for the Dakota, Lakota and Nakota—
+      - Thirty-eight Dakota men hanged at Mankato on the day after Christmas, 1862.
+      - Down the Osage, for a people who signed away Missouri and Arkansas;
+      - Down the Illinois, for a confederation of nations scattered west;
+      - Down the Miami, for the Myaamia, removed from Indiana in 1846;
+      - Down the Tennessee, named for Tanasi, a Cherokee town,
+      - And the Cherokee marched west from it, thousands dying on the way.
+      - Down the Ouachita, the Wichita, the Yazoo—
+      - Down the Missouri, for the Missouria, who live in Oklahoma now;
+      - Down the Arkansas, named for the Quapaw;
+      - We kept the names.
+      - We moved the people.
+      - Carrying every nation the maps kept as a word,
+      - The river runs to the Gulf.
+    sources: [dakota38, osage, cherokee, tanasi, myaamia, missouria, ojibwe-name]
+
+  - id: s04
+    title: The Levee
+    opening:
+      - {id: s04.l01, text: "New Orleans to Baton Rouge,"}
+      - {id: s04.l02, text: "Baton Rouge to Natchez,"}
+    lines:
+      - Natchez, where the slave market at the Forks of the Road sold people by the thousand,
+      - Natchez to Vicksburg, Vicksburg to Memphis, Memphis to Cairo—
+      - A thousand miles of earth, and every basket of it carried.
+      - Before the war a planter could pay his levee tax in labor,
+      - And the labor he paid was people.
+      - Enslaved gangs hauled the clay, cut the roots, cleared the sluices,
+      - Under the lash, in sight of the steamboat decks.
+      - When freedom came, freedpeople refused the mud work without fair pay.
+      - So the levee boards leased convicts.
+      - After 1879 the Mississippi River Commission's camps filled with Black sharecroppers,
+      - Twelve to sixteen hours a day, in any weather,
+      - A dollar or two a day, and the rest owed back to the camp commissary.
+      - Tents for the Black workers, boarding houses for the white.
+      - In December 1932, Roy Wilkins and George Schuyler went into the camps dressed as laborers,
+      - And the NAACP told the country what it found there.
+      - The film called it "men and mules."
+      - Name the men.
+    sources: [levee-slavery, levee-camps, forks-of-the-road]
+
+  - id: s05
+    title: Cotton King
+    opening:
+      - {id: s05.l01, text: "And we made cotton king!"}
+    lines:
+      - Cotton is picked by hand. In 1860 the hands were owned.
+      - Four hundred thirty-six thousand people enslaved in Mississippi, more than half the state.
+      - About a million people were taken from the Upper South to the cotton states between 1810 and 1860, by road and by steamboat.
+      - More than half of them were torn from a parent or a child.
+      - Sold them into Alabama,
+      - Sold them into Mississippi, sold them into Louisiana,
+      - Sold them down the river.
+    sources: [census1860, slave-trade]
+
+  - id: s06
+    title: The War
+    opening:
+      - {id: s06.l01, text: "We fought a war."}
+    lines:
+      - And who kept the river free? The people who walked off the plantations to the Union lines along its banks.
+      - A hundred and eighty thousand Black men fought for the Union; thirty-seven thousand of them died.
+      - At Milliken's Bend, June 7, 1863, regiments raised from the river plantations held the bank against a Texas brigade.
+      - The land was worn out by cotton they had been forced to grow.
+      - When the war ended they owned none of it.
+      - 'And this was the double tragedy: freedom, and no ground to stand it on.'
+    sources: [lincolns-soldiers, milliken]
+
+  - id: s07
+    title: Another Order
+    opening:
+      - {id: s07.l01, text: "Headquarters, Army of Northern Virginia, April 10, 1865."}
+    lines:
+      - Two summers earlier that army had marched into Pennsylvania.
+      - At Chambersburg and Mercersburg its cavalry hunted Black men, women and children through the wheat fields and drove them off, "like we would drive cattle," a witness wrote.
+      - Here is another order. Headquarters, District of Texas, Galveston, June 19, 1865. General Order Number 3.
+      - All slaves are free.
+      - It promised "absolute equality of personal rights and rights of property,"
+      - and in the same breath told the freed people to stay where they were and work for wages.
+      - The people of Galveston did not wait to be thanked. They have kept the day ever since. Juneteenth.
+    sources: [gettysburg, order3]
+
+  - id: s08
+    title: Pine
+    opening:
+      - {id: s08.l01, text: "Black spruce and Norway pine,"}
+      - {id: s08.l02, text: "Douglas fir and Red cedar,"}
+    lines:
+      - White pine on the St. Croix, white pine on the Chippewa—
+      - There was pine in the North, and there were Ojibwe living in it.
+      - July 29, 1837, at St. Peters, the bands signed away the pine of northern Wisconsin.
+      - They kept the right to hunt, to fish, to gather the wild rice,
+      - '"During the pleasure of the President."'
+      - Timber!
+      - In 1850 the President's pleasure ran out. Zachary Taylor ordered the Ojibwe removed.
+      - Governor Ramsey moved their treaty payments to Sandy Lake, to hold them there through the freeze.
+      - The money came late. The rations spoiled.
+      - About four hundred died of hunger, measles, and the frozen walk home.
+      - Timber!
+      - The logs went down to St. Paul. The Ojibwe stayed.
+      - In 1999 the Supreme Court held that the rights of 1837 still stand.
+      - The pine is gone,
+      - And the rice is still in the lakes.
+    sources: [whitepine, sandylake, millelacs]
+
+  - id: s09
+    title: Iron, Coal and Cities
+    opening:
+      - {id: s09.l01, text: "There was lumber in the North and coal in the hills."}
+    lines:
+      - Coal in the hills of Alabama, dug by men leased out of prison,
+      - Most of them Black, arrested for being poor, rented by the state to the mines.
+      - Under Birmingham, the Tennessee Coal, Iron and Railroad Company worked them.
+      - U.S. Steel bought the company in 1907, and kept the convicts.
+      - Bale after bale down to the Gulf,
+      - Picked by sharecroppers who owed the store before the seed was in.
+      - The cities went up,
+      - And most of them on somebody else's town.
+      - St. Louis, across the water from the mounds of Cahokia;
+      - Keokuk, named for a Sauk leader, after the Sauk were pushed across the river;
+      - Omaha, named for the Omaha; Kansas City, for the Kansa;
+      - Cincinnati, on the free bank, where the slave catchers crossed the Ohio.
+      - 'East St. Louis, July 1917: white mobs burned the Black side of town.'
+      - The count was thirty-nine, or a hundred, or two hundred. Nobody counted the river.
+      - 'Omaha, September 1919: a mob took Will Brown from the courthouse and lynched him.'
+      - A new continent,
+      - Built on top of an old one.
+    sources: [convict-lease, us-steel, cahokia, eststlouis, omaha]
+
+  - id: s10
+    title: At What a Cost
+    opening:
+      - {id: s10.l01, text: "Black spruce and Norway pine,"}
+      - {id: s10.l02, text: "Douglas fir and Red cedar,"}
+    lines:
+      - Cut, and the slash left lying where it fell.
+      - At Peshtigo, October 8, 1871, the clearing fires joined into one firestorm.
+      - Twelve hundred dead, or twenty-five hundred. The records burned too.
+      - At Hinckley, September 1, 1894, more than four hundred dead in four hours,
+      - Not counting the Ojibwe trappers and hunters who died in the woods.
+      - The Menominee logged their own forest by cutting only what grew back.
+      - They have cut it for a hundred and seventy years, and it is still standing, thicker than when they started.
+      - We left the mountains slashed and burned,
+      - And went west. They stayed.
+    sources: [peshtigo, hinckley, menominee]
+
+  - id: s11
+    title: The Water Comes Down
+    opening:
+      - {id: s11.l01, text: "The water comes downhill, spring and fall;"}
+    lines:
+      - Down from the cut-over mountains of the Cherokee,
+      - Down from the plowed-off slopes of the Choctaw and the Chickasaw,
+      - Down every creek that lost its people before it lost its trees,
+      - '1913: the Ohio rises.'
+      - '1927: the Delta drowns.'
+      - '1937: Louisville goes under.'
+      - Every flood is counted in feet.
+      - Count it in people.
+      - Down from the Seneca hills and the Shawnee hills,
+      - Down from the Cherokee mountains of the Carolinas—
+      - Down from every treaty line,
+      - Down the Kaw, for the Kansa, removed in 1873 from the state that kept their name;
+      - Down the Kaskaskia, for a nation of the Illinois;
+      - Down the Osage and the Missouri, for the nations of the same name;
+      - Down the Yazoo, for a people who left a name and little else;
+      - Down the Wabash and the Miami, for the Myaamia;
+      - Down the Muskingum, a Shawnee word for swampy ground;
+      - Down the Tennessee, for Tanasi;
+      - Down the Red, through Caddo country;
+      - Down the Cumberland and Kentucky—
+      - Every name a nation,
+      - Down into the Great River.
+    sources: [kaw, choctaw, cherokee, tanasi, myaamia, muskingum]
+
+  - id: s12
+    title: The Long Vigil
+    opening:
+      - {id: s12.l01, text: "New Orleans to Baton Rouge—"}
+      - {id: s12.l02, text: "Baton Rouge to Natchez—"}
+    lines:
+      - Natchez to Vicksburg, Vicksburg to Greenville—
+      - April 1927. The long vigil starts on the levee above Greenville,
+      - And the men on the levee are Black men, rounded up by the police and driven out in trucks.
+      - '"Shotguns," a man remembered. "They just herded them up and drove them to the levee."'
+      - 'April 21: the levee breaks at Mounds Landing.'
+      - Ten thousand people crowd the levee top, a line five miles long.
+      - Boats come to carry the Black refugees to safety. The planters object; they need the hands for the cotton.
+      - The steamboats leave empty.
+      - A thousand miles of levee, and a workforce held behind it.
+    sources: [pbs-levee, greenville-mdah]
+
+  - id: s13
+    title: The Flood Fight
+    opening:
+      - {id: s13.l01, text: "Coastguard patrol needed at Paducah!"}
+      - {id: s13.l02, text: "Coastguard patrol needed at Paducah!"}
+    lines:
+      - Guardsmen posted at the Greenville camp!
+      - Posted to keep the people in.
+      - Laborers wanted to unload the relief barges!
+      - Work unpaid, or get no Red Cross food.
+      - Passes required to leave the levee!
+      - Passes for Black refugees only. White people come and go.
+      - Relief supplies arriving at Greenville!
+      - White families served first.
+      - Six hundred forty thousand people driven from their homes,
+      - More than half a million of them Black.
+      - More than two hundred thousand steered into Red Cross camps,
+      - And promised back to the plantations when the water fell.
+      - Herbert Hoover appoints a Colored Advisory Commission!
+      - Robert Russa Moton reports deplorable conditions,
+      - And the report is kept quiet.
+      - Ten years later, Louisville, 1937.
+      - Food and water needed in the West End!
+      - Black families wait in a relief line on Broadway with baskets and pails.
+      - 'Above them a billboard: a white family in a car, smiling.'
+      - World's Highest Standard of Living.
+      - There's no way like the American Way.
+      - Margaret Bourke-White takes the picture.
+    sources: [nmaahc-1927, greenville-mdah, pbs-levee, moton, bourke-white]
+
+  - id: s14
+    title: Who Claimed the Valley
+    opening:
+      - {id: s14.l01, text: "Last time we held the levees,"}
+      - {id: s14.l02, text: "But the old river claimed her valley."}
+    lines:
+      - And the bankers claimed their city.
+      - 'April 29, 1927: thirty-nine tons of dynamite in the levee at Caernarvon, below New Orleans.'
+      - Ten thousand trappers and fishing families in St. Bernard and Plaquemines flooded out, to spare a city that, as it turned out, never needed sparing.
+      - Promised full compensation. Thousands got nothing.
+      - When the water went down, the planters claimed their workers back.
+      - Thousands walked north instead, to Chicago, to Detroit, to St. Louis.
+      - The river claimed her valley.
+      - The people claimed themselves.
+      - 'Count that among the floods: the Great Migration.'
+    sources: [caernarvon, nmaahc-1927]
+
+  - id: s15
+    title: Topsoil to the Gulf
+    opening:
+      - {id: s15.l01, text: "Spring and fall the water comes down, and for years the old river has taken a toll from the Valley more terrible than ever she does in flood times."}
+    lines:
+      - The planters wore out the old cotton land and moved west,
+      - Onto eleven million acres signed away by the Choctaw at Dancing Rabbit Creek in 1830.
+      - Fifteen thousand Choctaw went west; about twenty-five hundred died on the way.
+      - The people who worked the soil could not follow it.
+      - After freedom they bought land anyway, an acre at a time, until by 1910 Black farmers owned more than fourteen million acres.
+      - Then debt, heirs' property and the lending offices took it back, field by field.
+      - Topsoil washes to the Gulf.
+      - So does a deed.
+    sources: [choctaw, blackland]
+
+  - id: s16
+    title: Poor Land, Poor People
+    opening:
+      - {id: s16.l01, text: "And poor land makes poor people."}
+      - {id: s16.l02, text: "Poor people make poor land."}
+    lines:
+      - Poverty does not grow out of the dirt. It is built,
+      - A furnish in spring, a store account all summer,
+      - A settle in the fall, with the books in the landlord's hand.
+      - Elaine, Arkansas, 1919.
+      - Black sharecroppers formed the Progressive Farmers and Household Union
+      - To ask for an honest accounting of their cotton.
+      - White posses answered. Between a hundred and two hundred thirty-seven Black people were killed.
+      - Twelve union men were sentenced to die.
+      - In 1923 the Supreme Court threw out trials held under a mob, Moore against Dempsey.
+      - '1933: the government paid the landowners to plow the cotton under.'
+      - Few landlords shared it. The tenants were put off the land.
+      - '1934, Tyronza, Arkansas: Black and white tenants sat down in one room'
+      - And formed the Southern Tenant Farmers' Union.
+      - Its leaders were beaten, jailed, and some were killed.
+      - It grew to thirty-five thousand.
+      - A generation whose people knew Elaine,
+      - A generation whose people knew Custer from the other side of the Little Bighorn,
+      - A generation facing the riding boss and the store,
+      - Organizing anyway,
+      - In the richest river valley on earth.
+    sources: [elaine, stfu]
+
+  - id: s17
+    title: Out of Joint
+    opening:
+      - {id: s17.l01, text: "There is no such thing as an ideal river in Nature, but the Mississippi is out of joint."}
+    lines:
+      - Nobody found this valley. It was lived in.
+      - Its people farmed maize and beans and squash on the bottomlands,
+      - Burned the prairies to keep them open,
+      - Built cities of earth at Cahokia that stood for centuries.
+      - The forests were counted at forty percent when the surveyors came.
+      - The people who had kept them were not counted at all.
+      - Today the statistics say two of every five farmers in the valley are tenants.
+      - In the Delta, most of those tenants are Black,
+      - And the land they work was Choctaw and Chickasaw land a century ago.
+      - The valley was taken apart one deed at a time, one treaty at a time.
+      - The power to take it apart was never shared.
+      - The power to put it back together
+      - Will have to be.
+    sources: [cahokia, choctaw]
+
+  - id: s18
+    title: The Dams
+    opening:
+      - {id: s18.l01, text: "In 1933 we started, down on the Tennessee River, when our Congress created the Tennessee Valley Authority, commissioned to develop navigation, flood control, agriculture, and industry in the valley:"}
+    lines:
+      - A Cherokee river before it was anyone else's, then a valley of small farms in the Clinch and Powell bottoms.
+      - First came the dams, and first among them Norris, on the Clinch. TVA bought a hundred fifty-two thousand acres, moved nearly three thousand families, and dug up more than five thousand graves; the town of Loyston went under the lake.
+      - The Family Removal Section was all white, and it gave Black families less help than white ones.
+      - Beside the dam TVA built a model town called Norris, and kept Black families out of it. The NAACP protested in 1934, in 1935, and again in 1938.
+      - In the twelve counties around Norris, Black people were seven percent of the population and less than two percent of those qualified for TVA jobs, and TVA did not plan to use Black labor on the dam at all.
+    sources: [norris-dam, luc-displacement, norris-town, tva-race-1934]
+
+  - id: s19
+    title: Roots to Hold the Water
+    opening:
+      - {id: s19.l01, text: "But you cannot plan for water unless you plan for land: for the cut-over mountains—the eroded hills—the gullied fields that pour their waters unchecked down to the river."}
+    lines:
+      - And you cannot plan for land unless you ask who holds it.
+      - The CCC planted the hillsides with young men from the relief rolls,
+      - Two hundred thousand of them Black, in separate camps,
+      - And eighty thousand Native men, working on reservation lands with the Bureau of Indian Affairs.
+      - The soil men worked out crop systems with the farmers who owned land.
+      - A sharecropper had no land to conserve.
+      - Roots to hold the water; no roots for the people who worked it.
+    sources: [ccc]
+
+  - id: s20
+    title: Homesteads
+    opening:
+      - {id: s20.l01, text: "But you cannot plan for water and land unless you plan for people."}
+    lines:
+      - At Arthurdale, the first model homestead, more than two hundred Black applicants were turned away; the project manager said it was open to "native white stock." Every New Deal model community was segregated.
+      - By 1940, 1,393 Black families lived on resettlement projects, about a quarter of the whole, though Black families were thirty-seven percent of the poor farmers the program set out to help.
+      - At Gee's Bend, Alabama, a merchant's family took the food, the animals, the tools and the seed for debts. In 1937 the Farm Security Administration bought the land and sold it to the families who had worked it.
+      - They built their houses and paid for them. Their grandchildren still hold that land, and still sew the quilts that now hang in museums.
+    sources: [holley-resettlement, geesbend]
+
+  - id: s21
+    title: Power
+    opening:
+      - {id: s21.l01, text: "But where there is water there is power."}
+    lines:
+      - Where there is a levee there is a camp, and where there is a camp there is a union.
+      - Power in the sharecroppers' meeting at Tyronza.
+      - Power in the families who walked north out of the Greenville camp.
+      - Power in the Ojibwe who kept their rice and took it to the Supreme Court.
+      - Power in the families at Gee's Bend who own the land they worked.
+      - Power to give the valley back to the people who built it.
+      - Power enough to make the river answer.
+    sources: [stfu, nmaahc-1927, millelacs, geesbend]
+
+  - id: s22
+    title: Epilogue
+    opening:
+      - {id: s22.l01, text: "We got the blacks to plant the cotton and they gouged the top off the valley."}
+    lines:
+      - Read it again. We got.
+      - As if they were fetched, like mules.
+      - They were bought at Natchez and New Orleans.
+      - They were sold down the river.
+      - Freed, they were leased out of prison to the mines and the levees.
+      - Flooded, they were held in camps behind guards and passes.
+      - They did not gouge the valley. They were made to work it, and kept from owning it.
+      - So here is the litany the film left out.
+      - Ozaawindib, who led the way to the source.
+      - The men of Milliken's Bend.
+      - The people of Galveston who kept Juneteenth.
+      - The Ojibwe of Sandy Lake, and of Mille Lacs.
+      - The Elaine Twelve.
+      - The five hundred who rebuilt the Greenville levee for nothing.
+      - Roy Wilkins and George Schuyler in the levee camps.
+      - The tenants at Tyronza. The families at Gee's Bend.
+      - Control the river?
+      - You cannot control a river while you are still controlling the people on its banks.
+    sources: [slave-trade, convict-lease, nmaahc-1927, itasca, milliken, order3, sandylake, millelacs, elaine, greenville-mdah, levee-camps, stfu, geesbend]
