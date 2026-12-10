@@ -42,7 +42,7 @@ FAR_DRIFT_CM = 36     # and drifts about half as far as the near terrain: parall
 # tight spotlights side by side far back (equal magnification, so no offset second shadows); cut-outs are
 # made smaller in proportion so they print at their design size. Three layers:
 #   foreground (D5): ground line and rod puppets, block K, W and the fill E -> black and sharp, drift fastest
-#   near background (D6): each place's terrain, blocks K -> only the cool fill E reaches it: mid grey
+#   near background (D6): each place's terrain, blocks K and W -> only the cool fill E reaches it: mid grey
 #   far background (D7): the distant range, blocks W (soft) -> K and E fill it: pale and blurred, slowest
 K_Z = W_Z = 750
 FG_BAND, FG_D = "D5", 330
@@ -137,7 +137,7 @@ def main(root: Path) -> None:
             window = dict(start=f"{first}.start-{FADE_S}s", end=f"{last}.end+{FADE_S}s")
             nxt = segments[i + 1][2] if i + 1 < len(segments) else None
             # The place's terrain (near background) and its foreground pieces, which drift further: parallax.
-            pieces = [(pid, terrain, MID_BAND, MID_D, MID_SCALE, ["K"], 0.0, DRIFT_CM, LAND_Y)]
+            pieces = [(pid, terrain, MID_BAND, MID_D, MID_SCALE, ["K", "W"], 0.0, DRIFT_CM, LAND_Y)]
             for k, (fig, off) in enumerate(FOREGROUND.get(terrain, [])):
                 fit = FG_FIT.get(fig, 1.0)
                 pieces.append((f"{pid}_{fig}{k}", fig, FG_BAND, FG_D, FG_SCALE * fit, FG_LIGHTS, off, FG_DRIFT_CM,
@@ -156,15 +156,13 @@ def main(root: Path) -> None:
                                              end=f"{nxt}.start"))
                 prop_ids.append(prop)
                 new_props[prop] = (fig, band, lights)
-            # The ground line runs under every place and travels with the foreground.
-            g0, g1 = at(-direction * FG_DRIFT_CM, FG_D), at(direction * FG_DRIFT_CM, FG_D)
+            # The ground line is a fixed ledge, like the banana-trunk stage of wayang: puppets are carried
+            # along it, so it never has to follow two places drifting opposite ways during a cross-fade.
             if i == 0:
-                choreography.append(step("place_prop", id="ground", figure="ground_strip", band=FG_BAND, x_cm=g0,
+                choreography.append(step("place_prop", id="ground", figure="ground_strip", band=FG_BAND, x_cm=0,
                                          y_cm=at(GROUND_Y, FG_D), scale=round(FG_SCALE, 4), lights=FG_LIGHTS))
                 prop_ids.append("ground")
                 new_props["ground"] = ("ground_strip", FG_BAND, FG_LIGHTS)
-            choreography.append(step("move_prop", id="ground", path=[[g0, at(GROUND_Y, FG_D)], [g1, at(GROUND_Y, FG_D)]],
-                                     **window))
         if scene == "s02":
             lid = next(l for l in lines if (geo.get(l) or {}).get("places") == ["Allegheny Mountains"])
             choreography += [
@@ -252,7 +250,7 @@ def main(root: Path) -> None:
                      beam_deg=36, beam_soft_deg=3, intensity=0.35, bands=[FG_BAND],
                      top_cut={"y_cm": 0, "soft_cm": 40, "floor": 0.0}),
                 step("rig_light", id="W", kind="wash", position_cm=[0, 0, W_Z], radius_cm=4, back="black",
-                     intensity=0.55, bands=[FG_BAND, FAR_BAND], top_cut={"y_cm": 0, "soft_cm": 40, "floor": 0.0}),
+                     intensity=0.55, bands=[FG_BAND, MID_BAND, FAR_BAND], top_cut={"y_cm": 0, "soft_cm": 40, "floor": 0.0}),
             ]
             shot_props = list(prop_ids)
             steps += choreography
@@ -276,7 +274,7 @@ def main(root: Path) -> None:
         for pid, (fig, band, lights) in new_props.items():
             if pid == "ground":
                 keep.append({"id": pid, "prop": "Ground line with grass tufts (foreground floor)", "band": band,
-                             "lights": lights, "motion": "travels with the foreground drift under every place"})
+                             "lights": lights, "motion": "a fixed ledge; the foreground puppets are carried along it"})
                 continue
             first = pid.split("_")[1]
             kind = "Terrain" if band == MID_BAND else "Foreground"

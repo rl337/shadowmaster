@@ -97,7 +97,8 @@
      "prop": "Terrain: idaho sawtooth",
      "band": "D6",
      "lights": [
-      "K"
+      "K",
+      "W"
      ],
      "motion": "fades in on s02.l01, drifts sideways, fades out for the next place"
     },
@@ -154,14 +155,15 @@
       "W",
       "E"
      ],
-     "motion": "travels with the foreground drift under every place"
+     "motion": "a fixed ledge; the foreground puppets are carried along it"
     },
     {
      "id": "land_l02",
      "prop": "Terrain: glacier peaks",
      "band": "D6",
      "lights": [
-      "K"
+      "K",
+      "W"
      ],
      "motion": "fades in on s02.l02, drifts sideways, fades out for the next place"
     },
@@ -214,7 +216,8 @@
      "prop": "Terrain: new york hills",
      "band": "D6",
      "lights": [
-      "K"
+      "K",
+      "W"
      ],
      "motion": "fades in on s02.l03, drifts sideways, fades out for the next place"
     },
@@ -267,7 +270,8 @@
      "prop": "Terrain: allegheny ridges wide",
      "band": "D6",
      "lights": [
-      "K"
+      "K",
+      "W"
      ],
      "motion": "fades in on s02.l04, drifts sideways, fades out for the next place"
     },
@@ -320,7 +324,8 @@
      "prop": "Terrain: minnesota pines",
      "band": "D6",
      "lights": [
-      "K"
+      "K",
+      "W"
      ],
      "motion": "fades in on s02.l05, drifts sideways, fades out for the next place"
     },
@@ -384,7 +389,8 @@
      "prop": "Terrain: gulf delta",
      "band": "D6",
      "lights": [
-      "K"
+      "K",
+      "W"
      ],
      "motion": "fades in on s02.l06, drifts sideways, fades out for the next place"
     },
@@ -448,7 +454,8 @@
      "prop": "Terrain: streams wide",
      "band": "D6",
      "lights": [
-      "K"
+      "K",
+      "W"
      ],
      "motion": "fades in on s02.l07, drifts sideways, fades out for the next place"
     },
@@ -501,7 +508,8 @@
      "prop": "Terrain: gulf delta",
      "band": "D6",
      "lights": [
-      "K"
+      "K",
+      "W"
      ],
      "motion": "fades in on s02.l10, drifts sideways, fades out for the next place"
     },
@@ -582,7 +590,8 @@
      "prop": "Terrain: badlands bison",
      "band": "D6",
      "lights": [
-      "K"
+      "K",
+      "W"
      ],
      "motion": "fades in on s03.l01, drifts sideways, fades out for the next place"
     },
@@ -639,14 +648,15 @@
       "W",
       "E"
      ],
-     "motion": "travels with the foreground drift under every place"
+     "motion": "a fixed ledge; the foreground puppets are carried along it"
     },
     {
      "id": "land_l02",
      "prop": "Terrain: high plains",
      "band": "D6",
      "lights": [
-      "K"
+      "K",
+      "W"
      ],
      "motion": "fades in on s03.l02, drifts sideways, fades out for the next place"
     },
@@ -699,7 +709,8 @@
      "prop": "Terrain: badlands bison",
      "band": "D6",
      "lights": [
-      "K"
+      "K",
+      "W"
      ],
      "motion": "fades in on s03.l03, drifts sideways, fades out for the next place"
     },
@@ -752,7 +763,8 @@
      "prop": "Terrain: prairie farm",
      "band": "D6",
      "lights": [
-      "K"
+      "K",
+      "W"
      ],
      "motion": "fades in on s03.l04, drifts sideways, fades out for the next place"
     },
@@ -805,7 +817,8 @@
      "prop": "Terrain: prairie farm",
      "band": "D6",
      "lights": [
-      "K"
+      "K",
+      "W"
      ],
      "motion": "fades in on s03.l05, drifts sideways, fades out for the next place"
     },
@@ -858,7 +871,8 @@
      "prop": "Terrain: allegheny ridges wide",
      "band": "D6",
      "lights": [
-      "K"
+      "K",
+      "W"
      ],
      "motion": "fades in on s03.l06, drifts sideways, fades out for the next place"
     },
@@ -911,7 +925,8 @@
      "prop": "Terrain: river bluffs",
      "band": "D6",
      "lights": [
-      "K"
+      "K",
+      "W"
      ],
      "motion": "fades in on s03.l07, drifts sideways, fades out for the next place"
     },
@@ -964,7 +979,8 @@
      "prop": "Terrain: river bluffs",
      "band": "D6",
      "lights": [
-      "K"
+      "K",
+      "W"
      ],
      "motion": "fades in on s03.l08, drifts sideways, fades out for the next place"
     },
@@ -1017,7 +1033,8 @@
      "prop": "Terrain: gulf delta",
      "band": "D6",
      "lights": [
-      "K"
+      "K",
+      "W"
      ],
      "motion": "fades in on s03.l09, drifts sideways, fades out for the next place"
     },
@@ -1081,7 +1098,8 @@
      "prop": "Terrain: glacier peaks",
      "band": "D6",
      "lights": [
-      "K"
+      "K",
+      "W"
      ],
      "motion": "fades in on s03.l10, drifts sideways, fades out for the next place"
     },
@@ -1134,7 +1152,8 @@
      "prop": "Terrain: allegheny ridges wide",
      "band": "D6",
      "lights": [
-      "K"
+      "K",
+      "W"
      ],
      "motion": "fades in on s03.l11, drifts sideways, fades out for the next place"
     },
@@ -1187,7 +1206,8 @@
      "prop": "Terrain: high plains",
      "band": "D6",
      "lights": [
-      "K"
+      "K",
+      "W"
      ],
      "motion": "fades in on s03.l12, drifts sideways, fades out for the next place"
     },
@@ -1240,7 +1260,8 @@
      "prop": "Terrain: high plains",
      "band": "D6",
      "lights": [
-      "K"
+      "K",
+      "W"
      ],
      "motion": "fades in on s03.l13, drifts sideways, fades out for the next place"
     },
@@ -1293,7 +1314,8 @@
      "prop": "Terrain: minnesota pines",
      "band": "D6",
      "lights": [
-      "K"
+      "K",
+      "W"
      ],
      "motion": "fades in on s03.l14, drifts sideways, fades out for the next place"
     },
@@ -1357,7 +1379,8 @@
      "prop": "Terrain: streams wide",
      "band": "D6",
      "lights": [
-      "K"
+      "K",
+      "W"
      ],
      "motion": "fades in on s03.l15, drifts sideways, fades out for the next place"
     },
@@ -1410,7 +1433,8 @@
      "prop": "Terrain: gulf delta",
      "band": "D6",
      "lights": [
-      "K"
+      "K",
+      "W"
      ],
      "motion": "fades in on s03.l17, drifts sideways, fades out for the next place"
     },

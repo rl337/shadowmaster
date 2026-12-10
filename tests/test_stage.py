@@ -103,3 +103,25 @@ def test_every_lamp_on_a_puppet_prints_it_the_same_size(tmp_path):
     for prop in stage.props.values():
         scales = {round(g.scale, 4) for l in stage.lights for g in [stage.shadow(prop.id, l, 0)] if g is not None}
         assert len(scales) <= 1, (prop.id, scales)
+
+
+def test_ground_ledge_never_jumps(tmp_path):
+    reg = registry(PreviewConfig)
+    session = Session(tmp_path, [REPO])
+    reg.call(session, "load_production", {"path": "productions/the-river"})
+    for shot in ("s02.sh01", "s03.sh02"):
+        steps = session.production.shots[shot].staging
+        assert not [s for s in steps if s["do"].get("move_prop", {}).get("id") == "ground"]
+
+
+def test_terrain_shadow_is_lit_only_by_the_fill(tmp_path):
+    reg = registry(PreviewConfig)
+    session = Session(tmp_path, [REPO])
+    reg.call(session, "load_production", {"path": "productions/the-river"})
+    reg.call(session, "render_frame", {"shot_id": "s02.sh01", "frame": 0})
+    stage = session.stage
+    terrain = [p for p in stage.props.values() if p.band == "D6"]
+    assert terrain
+    for p in terrain:
+        lit_by = {l for l in stage.lights if stage.casts(p, stage.lights[l])}
+        assert lit_by == {"K", "W"}
