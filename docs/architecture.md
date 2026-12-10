@@ -1,0 +1,63 @@
+# Architecture
+
+```
+productions/<id>/          plan data: narration index, shot plan, scene props,
+                           figures/*.yaml, staging/<shot>.yaml, score/, studios/
+stories/suites/            MechaHarness-format acceptance stories (the spec)
+src/shadowmaster/
+  verbs/                   the verb layer = the programmatic interface
+  stories/runner.py        runs stories against the verb layer
+  model/                   production plan, validation, figures
+  stage.py, optics.py      lamps, props, tracks; similar-triangle optics
+  staging.py               shot staging -> live Stage; the ruler for measuring
+  render/raster.py         per-lamp shadow passes summed on the cloth
+  render/video.py          FFmpeg muxing through an injected ProcessRunner
+  sound/soundtrack.py      submediant score rendering behind an interface
+  config.py                pyiv wiring
+```
+
+## One clock
+
+Everything runs on submediant's 24 kHz sample clock. At 24 fps a video frame
+is exactly 1000 samples, so a laser stroke, a drum note and a narration word
+can be compared exactly. Story params like `frame: 48000` are samples.
+
+## Optics
+
+The screen is z = 0; each lamp sits `z` cm behind it; each prop sits at its
+depth band's distance `d`. Shadows are similar triangles: scale `L/(L-d)`,
+sideways shift `-dx·d/(L-d)` for a lamp move `dx`, penumbra `size·d/(L-d)`.
+Depth bands D0–D4 come from `scene-props.json` (0, 10, 45, 110, 200 cm).
+
+Each lamp lights only the bands it is assigned, and only props that list it
+(barn doors and flags on a real stage). The renderer does one pass per lamp:
+lamp colour × inverse-square-and-cosine hot spot × what every cast prop lets
+through (opacity and dye tint), blurred at the edges by that lamp's penumbra.
+Passes add, so two coloured lamps make two coloured shadows. Flame lamps
+flicker from an explicit seed through the injected `NoiseSource`.
+
+Measurements (`measure_shadow`, `measure_parallax`) rasterise the shadow at
+10 px/cm and read its extent, like a ruler on the cloth, and compare against
+the closed-form optics.
+
+## Dependency injection
+
+`ShadowmasterConfig` binds the filesystem (pyiv `RealFilesystem`), FFmpeg
+(pyiv `RealProcessRunner`), randomness (`SeededNoise`), the render profile,
+the frame renderer, the shot stager, and the soundtrack renderer
+(`SubmediantSoundtrack`). Verbs are registered in a pyiv map multibinder keyed
+by verb name, and `VerbRegistry` receives `Dict[str, Verb]`. Adding a verb means
+adding a class and one line in `config.VERBS`; tests swap any binding by
+subclassing the config (`PreviewConfig` uses 320×180 frames).
+
+## Sound
+
+`compile_score` renders a submediant song (`submediant.performance` JSON),
+binding and equipment studio. The headwaters score uses a xylophone and a drum
+kit. Long scenes go through submediant's spooled export. The scene master
+muxes the authored window of that render as ALAC; `render_scene` decodes it
+back from the MP4 to prove it is sample-identical. `export_playback` makes the
+AAC browser copy with the picture stream copied.
+
+Known gap: submediant's marimba is pinned to macOS float64 kernels and refuses
+to render on Linux, so the studio uses the xylophone for now.

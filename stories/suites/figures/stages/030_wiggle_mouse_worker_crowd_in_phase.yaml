@@ -1,0 +1,33 @@
+id: wiggle_mouse_worker_crowd_in_phase
+suite: figures
+persona: wiggle_mouse
+title: A crowd of workers steps on the beat
+narrative: Wiggle Mouse sets the levee scene's tempo and asks for twelve workers with phase-offset haul
+  loops. Every footfall compiles to a percussion note, and inspect_sync shows each footfall note on the
+  same frame as its visible step.
+implementation: CueSoundVerb compiles footfalls from the loop's contact frames into a submediant part.
+validation: Max offset between visible contact and note is 0 frames.
+footnotes: []
+kind: user_story
+environment:
+  production: the-river
+  backend: static
+  filesystem:
+    type: temp
+graph: null
+steps:
+- do:
+    load_production:
+      path: productions/the-river
+- do:
+    inspect_sync:
+      shot_id: s04.sh02
+complete:
+  expect:
+  - kind: equals
+    key: max_offset_frames
+    value: 0
+  - kind: gte
+    key: cue_count
+    value: 12
+cleanup: []

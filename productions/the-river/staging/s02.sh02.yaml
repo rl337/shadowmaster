@@ -1,0 +1,14 @@
+# s02.sh02 "Ridges east": the key lamp trucks 60 cm left to right (the scene's
+# camera move); the Allegheny ridges slide in on a track, turkeys walk the
+# crest, and the Minnesota lake card lets light through its cut-outs.
+shot: s02.sh02
+steps:
+- do: {rig_light: {id: K, kind: flame, position_cm: [-30, 0, 300], size_cm: 2, flicker_seed: 7, bands: [D0, D1, D2, D3]}}
+- do: {rig_light: {id: W, kind: wash, position_cm: [0, 0, 350], size_cm: 120, intensity: 0.15, bands: [D1, D2, D3]}}
+- do: {place_prop: {id: range_distant, figure: rocky_peaks, band: D0, x_cm: -60, y_cm: -40, lights: [K]}}
+- do: {place_prop: {id: allegheny, figure: allegheny_ridges, band: D2, x_cm: 260, y_cm: -60, lights: [K]}}
+- do: {place_prop: {id: turkeys, figure: turkey, band: D1, x_cm: 20, y_cm: -27, lights: [K]}}
+- do: {place_prop: {id: lakes, figure: minnesota_lakes, band: D2, x_cm: -110, y_cm: -85, lights: [K, W]}}
+- do: {move_light: {id: K, move: truck, to: 30, start: 0, end: 384000, easing: in_out}}
+- do: {move_prop: {id: allegheny, path: [[260, -60], [70, -60]], start: 24000, end: 192000, easing: out}}
+- do: {move_prop: {id: turkeys, path: [[20, -27], [110, -27]], start: 120000, end: 360000}}

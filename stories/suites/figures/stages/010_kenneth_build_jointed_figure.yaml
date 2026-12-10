@@ -1,0 +1,77 @@
+id: kenneth_build_jointed_figure
+suite: figures
+persona: kenneth
+title: Build a jointed figure and see its shadow
+narrative: Kenneth defines a levee worker from four parts (torso, head, upper arm, forearm) with three
+  joints and one hand rod. He places it at D1 under the key lamp and renders a frame. The figure reports
+  three joints, and its shadow shows all four parts attached.
+implementation: DefineFigureVerb builds the part tree; the renderer projects each part.
+validation: Part and joint counts plus a nonempty shadow mask for each part.
+footnotes: []
+kind: user_story
+environment:
+  production: the-river
+  backend: static
+  filesystem:
+    type: temp
+graph: null
+steps:
+- do:
+    define_figure:
+      id: levee_worker
+      parts:
+      - torso
+      - head
+      - upper_arm
+      - forearm
+      joints:
+      - - torso
+        - head
+      - - torso
+        - upper_arm
+      - - upper_arm
+        - forearm
+      rods:
+      - part: torso
+        kind: main
+      - part: forearm
+        kind: hand
+      material: opaque_hide
+  expect:
+  - kind: equals
+    key: joint_count
+    value: 3
+- do:
+    rig_light:
+      id: K
+      kind: flame
+      position_cm:
+      - 0
+      - 0
+      - 300
+      size_cm: 2
+      flicker_seed: 7
+      bands:
+      - D1
+- do:
+    place_prop:
+      id: w1
+      figure: levee_worker
+      band: D1
+      x_cm: 0
+      y_cm: -20
+      lights:
+      - K
+- do:
+    measure_shadow:
+      prop_id: w1
+      frame: 0
+      light_id: K
+      per_part: true
+complete:
+  expect:
+  - kind: nonempty
+    key: parts.torso
+  - kind: nonempty
+    key: parts.forearm
+cleanup: []

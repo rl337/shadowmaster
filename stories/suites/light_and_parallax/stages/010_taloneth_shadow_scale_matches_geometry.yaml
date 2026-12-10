@@ -1,0 +1,109 @@
+id: taloneth_shadow_scale_matches_geometry
+suite: light_and_parallax
+persona: taloneth
+title: Shadow scale matches lamp and prop distance
+narrative: Taloneth rigs one flame lamp 300 cm behind the screen and places a 20 cm test card at each
+  depth band. He renders one frame and measures every shadow. Each scale matches L / (L - d) within 1
+  percent, and penumbra grows with depth.
+implementation: RigLightVerb and PlacePropVerb build the stage; MeasureShadowVerb reads the rendered frame
+  through the injected renderer.
+validation: Measured scale (rasterised shadow, 10 px/cm ruler) within 1 percent of L / (L - d) at every
+  band, and the D4 penumbra is at least 1 cm.
+footnotes: []
+kind: user_story
+environment:
+  production: the-river
+  backend: static
+  filesystem:
+    type: temp
+graph: null
+steps:
+- do:
+    rig_light:
+      id: K
+      kind: flame
+      position_cm:
+      - 0
+      - 0
+      - 300
+      size_cm: 2
+      flicker_seed: 7
+      bands:
+      - D0
+      - D2
+      - D4
+- do:
+    place_prop:
+      id: card_d0
+      figure: test_card_20cm
+      band: D0
+      x_cm: -60
+      y_cm: 0
+      lights:
+      - K
+- do:
+    place_prop:
+      id: card_d2
+      figure: test_card_20cm
+      band: D2
+      x_cm: 0
+      y_cm: 0
+      lights:
+      - K
+- do:
+    place_prop:
+      id: card_d4
+      figure: test_card_20cm
+      band: D4
+      x_cm: 20
+      y_cm: 0
+      lights:
+      - K
+- do:
+    measure_shadow:
+      prop_id: card_d0
+      frame: 0
+      light_id: K
+  expect:
+  - kind: equals
+    key: scale
+    value: 1.0
+    tolerance: 0.01
+  - kind: lte
+    key: scale_error
+    value: 0.01
+- do:
+    measure_shadow:
+      prop_id: card_d2
+      frame: 0
+      light_id: K
+  expect:
+  - kind: equals
+    key: scale
+    value: 1.18
+    tolerance: 0.01
+  - kind: lte
+    key: scale_error
+    value: 0.01
+- do:
+    measure_shadow:
+      prop_id: card_d4
+      frame: 0
+      light_id: K
+  expect:
+  - kind: equals
+    key: scale
+    value: 3.0
+    tolerance: 0.03
+  - kind: gte
+    key: penumbra_cm
+    value: 1.0
+  - kind: lte
+    key: scale_error
+    value: 0.01
+complete:
+  expect:
+  - kind: lte
+    key: scale_error
+    value: 0.01
+cleanup: []

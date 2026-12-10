@@ -1,0 +1,50 @@
+id: taloneth_flicker_reproducible
+suite: light_and_parallax
+persona: taloneth
+title: Flame flicker is reproducible from its seed
+narrative: Taloneth renders frame 1200 of shot s02.sh01 twice with flicker seed 7 and once with seed 8.
+  The two seed-7 frames are identical and the seed-8 frame differs.
+implementation: Flicker draws from the injected pyiv Entropy (SyntheticEntropy in tests), seeded per light.
+validation: Image hash equality and inequality.
+footnotes: []
+kind: user_story
+environment:
+  production: the-river
+  backend: static
+  filesystem:
+    type: temp
+graph: null
+steps:
+- do:
+    load_production:
+      path: productions/the-river
+- do:
+    render_frame:
+      shot_id: s02.sh01
+      frame: 1200
+      overrides:
+        K.flicker_seed: 7
+  save: a
+- do:
+    render_frame:
+      shot_id: s02.sh01
+      frame: 1200
+      overrides:
+        K.flicker_seed: 7
+  save: b
+- do:
+    render_frame:
+      shot_id: s02.sh01
+      frame: 1200
+      overrides:
+        K.flicker_seed: 8
+  save: c
+complete:
+  expect:
+  - kind: equals
+    key: a.image_sha256
+    value_from: b.image_sha256
+  - kind: not_equals
+    key: a.image_sha256
+    value_from: c.image_sha256
+cleanup: []

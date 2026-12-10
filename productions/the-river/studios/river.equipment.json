@@ -1,0 +1,64 @@
+{
+  "format": "submediant.equipment-studio",
+  "version": 1,
+  "id": "river-pit",
+  "devices": [
+    {
+      "id": "xylophone",
+      "label": "Xylophone (rosewood)",
+      "kind": "xylophone",
+      "level": 0.6
+    },
+    {
+      "id": "drums",
+      "label": "Kit",
+      "kind": "rock-drum-kit",
+      "level": 0.4
+    },
+    {
+      "id": "mix",
+      "label": "Master",
+      "kind": "mixer",
+      "gain": 2
+    }
+  ],
+  "connections": [
+    {
+      "source": [
+        "xylophone",
+        "out"
+      ],
+      "target": [
+        "mix",
+        "in"
+      ],
+      "gain": 4
+    },
+    {
+      "source": [
+        "drums",
+        "kick"
+      ],
+      "target": [
+        "mix",
+        "in"
+      ],
+      "gain": 4
+    },
+    {
+      "source": [
+        "drums",
+        "floor-tom"
+      ],
+      "target": [
+        "mix",
+        "in"
+      ],
+      "gain": 4
+    }
+  ],
+  "master": [
+    "mix",
+    "out"
+  ]
+}

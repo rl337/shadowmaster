@@ -1,0 +1,19 @@
+id: trunk_river
+material: opaque_hide
+note: Lower bank with the trunk river cut through it, widening downstream.
+parts:
+- name: bank
+  outline:
+  - [-160, 0]
+  - [160, 0]
+  - [160, 10]
+  - [-160, 10]
+  holes:
+  - - [-160, 4]
+    - [-40, 5]
+    - [60, 3.5]
+    - [160, 3]
+    - [160, 6]
+    - [60, 7]
+    - [-40, 7]
+    - [-160, 5]

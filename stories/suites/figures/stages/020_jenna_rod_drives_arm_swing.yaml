@@ -1,0 +1,50 @@
+id: jenna_rod_drives_arm_swing
+suite: figures
+persona: jenna
+title: Moving the main rod makes the arm swing on its own
+narrative: Jenna moves the levee worker's main rod 40 cm to the right in half a second and then stops,
+  without touching the hand rod. The forearm keeps swinging after the body stops and settles within two
+  seconds, like a real rod puppet.
+implementation: MovePropVerb drives the main rod tip; the joint physics step integrates damped hinges
+  with gravity.
+validation: Forearm angle overshoots after the stop and decays below 2 degrees by frame 48000 + 24000.
+footnotes: []
+kind: user_story
+environment:
+  production: the-river
+  backend: static
+  filesystem:
+    type: temp
+graph: null
+steps:
+- do:
+    load_figure:
+      id: levee_worker
+- do:
+    move_prop:
+      id: w1
+      rod: main
+      path:
+      - - 0
+        - -20
+      - - 40
+        - -20
+      start: 0
+      end: 12000
+- do:
+    sample_joint:
+      prop_id: w1
+      joint: upper_arm-forearm
+      frames:
+      - 12000
+      - 24000
+      - 60000
+complete:
+  expect:
+  - kind: gte
+    key: overshoot_deg
+    value: 5
+  - kind: lte
+    key: angle_deg_at.60000
+    value: 2
+cleanup: []

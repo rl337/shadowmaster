@@ -1,0 +1,92 @@
+id: frank_lamp_truck_parallax
+suite: light_and_parallax
+persona: frank
+title: Trucking a lamp produces depth parallax
+narrative: Frank rigs the key lamp and places the headwaters ridges from scene 02 at D0, D2 and D3. He
+  trucks the lamp 60 cm to the right over two seconds and measures each ridge's shadow at start and end.
+  The D0 ridge does not move, the D2 ridge moves 11 cm left and the D3 ridge moves 35 cm left.
+implementation: MoveLightVerb keyframes the rig; MeasureShadowVerb compares shadow x at two frames.
+validation: Shadow shift per band equals -x d / (L - d) within 0.5 cm.
+footnotes: []
+kind: user_story
+environment:
+  production: the-river
+  backend: static
+  filesystem:
+    type: temp
+graph: null
+steps:
+- do:
+    rig_light:
+      id: K
+      kind: flame
+      position_cm:
+      - -30
+      - 0
+      - 300
+      size_cm: 2
+      flicker_seed: 7
+      bands:
+      - D0
+      - D2
+      - D3
+- do:
+    place_prop:
+      id: range_distant
+      figure: rocky_peaks
+      band: D0
+      x_cm: 0
+      y_cm: -40
+      lights:
+      - K
+- do:
+    place_prop:
+      id: range_mid
+      figure: rocky_peaks
+      band: D2
+      x_cm: 0
+      y_cm: -50
+      lights:
+      - K
+- do:
+    place_prop:
+      id: foothill
+      figure: foothill_ridge
+      band: D3
+      x_cm: 0
+      y_cm: -70
+      lights:
+      - K
+- do:
+    move_light:
+      id: K
+      move: truck
+      from: -30
+      to: 30
+      start: 0
+      end: 48000
+      easing: in_out
+- do:
+    measure_parallax:
+      props:
+      - range_distant
+      - range_mid
+      - foothill
+      light_id: K
+      from_frame: 0
+      to_frame: 48000
+complete:
+  expect:
+  - kind: equals
+    key: shift_cm.range_distant
+    value: 0.0
+    tolerance: 0.5
+  - kind: equals
+    key: shift_cm.range_mid
+    value: -10.6
+    tolerance: 0.5
+  - kind: equals
+    key: shift_cm.foothill
+    value: -34.7
+    tolerance: 0.5
+cleanup: []

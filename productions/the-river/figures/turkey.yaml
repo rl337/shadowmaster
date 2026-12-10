@@ -1,0 +1,38 @@
+id: turkey
+material: opaque_hide
+note: Wild turkey for the ridge crest; tail and neck are jointed.
+parts:
+- name: body
+  outline:
+  - [-6, 4]
+  - [-2, 0]
+  - [5, 1]
+  - [8, 5]
+  - [6, 9]
+  - [0, 10]
+  - [-6, 9]
+- name: tail
+  outline:
+  - [0, 0]
+  - [-6, 4]
+  - [-8, 10]
+  - [-4, 12]
+  parent: body
+  pivot: [-6, 6]
+- name: neck
+  outline:
+  - [0, 0]
+  - [2, 0]
+  - [4, 7]
+  - [2, 9]
+  - [0, 7]
+  parent: body
+  pivot: [6, 7]
+- name: legs
+  outline:
+  - [-1, 0]
+  - [1, 0]
+  - [1.5, -5]
+  - [-1.5, -5]
+  parent: body
+  pivot: [1, 1]

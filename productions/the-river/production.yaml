@@ -1,0 +1,18 @@
+format: shadowmaster.production
+version: 1
+id: the-river
+title: The River
+sources:
+  film: "The River (1938), Pare Lorentz for the Farm Security Administration. US government work, public domain. National Archives NAID 13593: https://catalog.archives.gov/id/13593"
+  narration_text: "https://archive.org/download/riverparelorentz00lorerich/riverparelorentz00lorerich_djvu.txt"
+  note: "Line ids only are kept here. The original text is not committed; see docs/sources.md."
+narration: narration-index.json
+shotPlan: shot-plan.json
+sceneProps: scene-props.json
+figures: figures
+staging: staging
+scores:
+  s02:
+    song: score/headwaters.song.json
+    binding: score/binding.json
+    studio: studios/river.equipment.json

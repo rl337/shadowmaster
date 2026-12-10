@@ -1,0 +1,24 @@
+id: stream_paths
+material: opaque_hide
+note: Slopes with cut stream channels that light shows through.
+parts:
+- name: slope
+  outline:
+  - [-80, 0]
+  - [-40, 30]
+  - [0, 8]
+  - [40, 34]
+  - [80, 0]
+  holes:
+  - - [-62, 6]
+    - [-44, 26]
+    - [-41, 24]
+    - [-58, 5]
+  - - [58, 5]
+    - [41, 28]
+    - [38, 26]
+    - [54, 4]
+  - - [-20, 4]
+    - [-4, 9]
+    - [-6, 11]
+    - [-22, 6]

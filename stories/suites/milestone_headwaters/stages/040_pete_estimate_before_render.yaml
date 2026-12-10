@@ -1,0 +1,51 @@
+id: pete_estimate_before_render
+suite: milestone_headwaters
+persona: pete
+title: See an honest estimate before a long render
+narrative: Pete asks for a render estimate of scenes 02 and 03 on his laptop profile, renders them, and
+  then asks again. The second estimate reports both shots as cached and near-zero time, and the actual
+  render time was within 25 percent of the first estimate.
+implementation: EstimateRenderVerb uses per-capability cost samples; RenderShotVerb caches by plan digest.
+validation: Estimate accuracy and cache reuse.
+footnotes: []
+kind: user_story
+environment:
+  production: the-river
+  backend: static
+  filesystem:
+    type: suite
+graph: null
+steps:
+- do:
+    estimate_render:
+      scope:
+      - s02
+      - s03
+      profile: laptop
+  save: est1
+- do:
+    render_scene:
+      scene_id: s02
+      out: build/s02.mp4
+  save: r2
+- do:
+    render_scene:
+      scene_id: s03
+      out: build/s03.mp4
+  save: r3
+- do:
+    estimate_render:
+      scope:
+      - s02
+      - s03
+      profile: laptop
+  save: est2
+complete:
+  expect:
+  - kind: equals
+    key: est2.cached_shots
+    value: 6
+  - kind: lte
+    key: estimate_error_ratio
+    value: 0.25
+cleanup: []

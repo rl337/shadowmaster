@@ -1,0 +1,10 @@
+id: figures
+title: Figures move like rod puppets
+persona: jenna
+execution:
+  mode: parallel
+vars: {}
+setup:
+- ensure_workspace
+cleanup: []
+workspace: temp

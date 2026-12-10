@@ -1,0 +1,1161 @@
+{
+ "format": "shadowmaster.scene-props",
+ "version": 1,
+ "title": "The River",
+ "stage": {
+  "lampDistanceCm": 300,
+  "bands": {
+   "D0": {
+    "depthCm": 0,
+    "label": "pressed to screen"
+   },
+   "D1": {
+    "depthCm": 10,
+    "label": "just off the screen"
+   },
+   "D2": {
+    "depthCm": 45,
+    "label": "mid"
+   },
+   "D3": {
+    "depthCm": 110,
+    "label": "toward the lamp"
+   },
+   "D4": {
+    "depthCm": 200,
+    "label": "at the lamp"
+   }
+  },
+  "lights": {
+   "K": "Key flame: oil-lamp point source, 300 cm behind screen center, warm, seeded flicker",
+   "E": "Cool electric: small source, 300 cm, steady white-blue",
+   "C": "Colored rig: gelled spot on a track, 250 cm, color and position animated",
+   "W": "Back wash: large soft source, 350 cm, dim fill that keeps far layers as soft haze",
+   "F": "Front laser: audience side, draws on the screen, casts no shadows"
+  }
+ },
+ "scenes": [
+  {
+   "scene": "s01",
+   "title": "The Body of the Nation",
+   "lightPlan": "K fades up from black; F letters the epigraph.",
+   "parallax": "None; static title.",
+   "props": [
+    {
+     "id": "faint_river_line",
+     "prop": "Faint river line",
+     "band": "F",
+     "lights": [
+      "F"
+     ],
+     "motion": "drawn left to right under the text"
+    }
+   ]
+  },
+  {
+   "scene": "s02",
+   "title": "Headwaters",
+   "lightPlan": "K center; W fill; K trucks 60 cm left to right over the scene.",
+   "parallax": "Lamp truck: the distant range at the screen barely moves and stays sharp, the mid range drifts, and the foreground foothill near the lamp sweeps past big and soft, like a camera move.",
+   "props": [
+    {
+     "id": "range_distant",
+     "prop": "Rocky peaks, distant range",
+     "band": "D0",
+     "lights": [
+      "K"
+     ],
+     "motion": "static, sharp focal plane"
+    },
+    {
+     "id": "range_mid",
+     "prop": "Rocky peaks, mid range",
+     "band": "D2",
+     "lights": [
+      "K"
+     ],
+     "motion": "static"
+    },
+    {
+     "id": "foothill",
+     "prop": "Foothill ridge, foreground",
+     "band": "D3",
+     "lights": [
+      "K",
+      "W"
+     ],
+     "motion": "static; sweeps past in the lamp truck"
+    },
+    {
+     "id": "allegheny",
+     "prop": "Allegheny ridges",
+     "band": "D2",
+     "lights": [
+      "K"
+     ],
+     "motion": "slides in from right on a track"
+    },
+    {
+     "id": "turkeys",
+     "prop": "Turkeys",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "walk along ridge crest"
+    },
+    {
+     "id": "lakes",
+     "prop": "Minnesota lake cut-outs",
+     "band": "D2",
+     "lights": [
+      "K",
+      "W"
+     ],
+     "motion": "static; light shows through cut holes"
+    },
+    {
+     "id": "streams",
+     "prop": "Stream paths",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "water flows down slopes"
+    },
+    {
+     "id": "trunk_river",
+     "prop": "Trunk river",
+     "band": "D0",
+     "lights": [
+      "K"
+     ],
+     "motion": "widens as streams join"
+    }
+   ]
+  },
+  {
+   "scene": "s03",
+   "title": "The Tributaries",
+   "lightPlan": "W low; K dims to 40%; F carries the map; C flashes a landscape behind each name.",
+   "parallax": "C jumps position per name, so each flashed landscape lands at a different scale and offset behind the map.",
+   "props": [
+    {
+     "id": "basin_map",
+     "prop": "Basin map",
+     "band": "F",
+     "lights": [
+      "F"
+     ],
+     "motion": "grows one tributary per beat"
+    },
+    {
+     "id": "plains_grass",
+     "prop": "Plains grass strip",
+     "band": "D2",
+     "lights": [
+      "C"
+     ],
+     "motion": "flashes on Western names"
+    },
+    {
+     "id": "bison",
+     "prop": "Bison herd",
+     "band": "D2",
+     "lights": [
+      "C"
+     ],
+     "motion": "walks during Yellowstone/Cheyenne/Sioux"
+    },
+    {
+     "id": "bluffs",
+     "prop": "River bluffs",
+     "band": "D1",
+     "lights": [
+      "C"
+     ],
+     "motion": "flashes on Ohio-valley names"
+    },
+    {
+     "id": "delta",
+     "prop": "Delta outline",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "revealed at 'runs to the Gulf'"
+    }
+   ]
+  },
+  {
+   "scene": "s04",
+   "title": "The Levee",
+   "lightPlan": "K warm key; E added for the wide delta shot; K pans to follow the haulers.",
+   "parallax": "Haulers at D1 track the pan while the far town at D3 slides against them.",
+   "props": [
+    {
+     "id": "levee",
+     "prop": "Levee",
+     "band": "D1",
+     "lights": [
+      "K",
+      "E"
+     ],
+     "motion": "grows in length across screen"
+    },
+    {
+     "id": "city_markers",
+     "prop": "City markers",
+     "band": "F",
+     "lights": [
+      "F"
+     ],
+     "motion": "stamped along the levee"
+    },
+    {
+     "id": "worker_with_basket_articulated",
+     "prop": "Worker with basket (articulated)",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "work loop, many phase-offset copies"
+    },
+    {
+     "id": "mule_and_cart_articulated",
+     "prop": "Mule and cart (articulated)",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "haul loop"
+    },
+    {
+     "id": "colonial_workers_short_dyke",
+     "prop": "Colonial workers, short dyke",
+     "band": "D0",
+     "lights": [
+      "K"
+     ],
+     "motion": "pressed, sepia translucent hide"
+    },
+    {
+     "id": "new_orleans_skyline",
+     "prop": "New Orleans skyline",
+     "band": "D1",
+     "lights": [
+      "W"
+     ],
+     "motion": "static, faint distant haze"
+    },
+    {
+     "id": "delta_plain",
+     "prop": "Delta plain",
+     "band": "D2",
+     "lights": [
+      "E"
+     ],
+     "motion": "flood shadow spills across, then walled back"
+    }
+   ]
+  },
+  {
+   "scene": "s05",
+   "title": "Cotton King",
+   "lightPlan": "K warm; C amber spot follows the bales.",
+   "parallax": "Bales pressed at D0 stay put in size while the steamboat at D2 drifts behind and the far shore at D3 slides slower.",
+   "props": [
+    {
+     "id": "cotton_bales",
+     "prop": "Cotton bales",
+     "band": "D0",
+     "lights": [
+      "K",
+      "C"
+     ],
+     "motion": "roll down ramp, translucent warm"
+    },
+    {
+     "id": "ramp",
+     "prop": "Ramp",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "static"
+    },
+    {
+     "id": "steamboat",
+     "prop": "Steamboat",
+     "band": "D2",
+     "lights": [
+      "K"
+     ],
+     "motion": "crosses left to right, sinks lower per bale"
+    },
+    {
+     "id": "far_shore_and_gin_house",
+     "prop": "Far shore and gin house",
+     "band": "D1",
+     "lights": [
+      "W"
+     ],
+     "motion": "static, faint distant haze"
+    }
+   ]
+  },
+  {
+   "scene": "s06",
+   "title": "The War",
+   "lightPlan": "K alone, guttering; W off.",
+   "parallax": "Soldiers exit by walking toward the lamp: D1 to D4, growing and blurring.",
+   "props": [
+    {
+     "id": "marching_soldiers",
+     "prop": "Marching soldiers",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "march across, thin out"
+    },
+    {
+     "id": "flag",
+     "prop": "Flag",
+     "band": "D2",
+     "lights": [
+      "K"
+     ],
+     "motion": "carried, sags"
+    },
+    {
+     "id": "soldier_exits",
+     "prop": "Soldier exits",
+     "band": "D4",
+     "lights": [
+      "K"
+     ],
+     "motion": "dissolve toward lamp"
+    },
+    {
+     "id": "eroded_field",
+     "prop": "Eroded field",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "replaces soldiers"
+    }
+   ]
+  },
+  {
+   "scene": "s07",
+   "title": "Lee's Farewell",
+   "lightPlan": "K low; F letters text if not narrated.",
+   "parallax": "None; held image.",
+   "props": [
+    {
+     "id": "horse_and_rider",
+     "prop": "Horse and rider",
+     "band": "D2",
+     "lights": [
+      "K"
+     ],
+     "motion": "still"
+    }
+   ]
+  },
+  {
+   "scene": "s08",
+   "title": "Lumber",
+   "lightPlan": "K for forest; E for train; C cold green on trees.",
+   "parallax": "Trees planted at D0/D1 stay sharp; river and logs at D2 drift past behind; K trucks during log drive.",
+   "props": [
+    {
+     "id": "tree_puppets_8_species",
+     "prop": "Tree puppets (8 species)",
+     "band": "D0",
+     "lights": [
+      "K",
+      "C"
+     ],
+     "motion": "planted one per name, lacework"
+    },
+    {
+     "id": "train",
+     "prop": "Train",
+     "band": "D2",
+     "lights": [
+      "E"
+     ],
+     "motion": "crosses, steamboat fades"
+    },
+    {
+     "id": "steamboat",
+     "prop": "Steamboat",
+     "band": "D2",
+     "lights": [
+      "K"
+     ],
+     "motion": "fades out"
+    },
+    {
+     "id": "lumberjacks_articulated",
+     "prop": "Lumberjacks (articulated)",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "felling loop"
+    },
+    {
+     "id": "logs",
+     "prop": "Logs",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "fall, then drift"
+    },
+    {
+     "id": "log_raft",
+     "prop": "Log raft",
+     "band": "D2",
+     "lights": [
+      "K"
+     ],
+     "motion": "drifts downriver"
+    },
+    {
+     "id": "town_stamps",
+     "prop": "Town stamps",
+     "band": "F",
+     "lights": [
+      "F"
+     ],
+     "motion": "St. Paul, St. Louis, St. Joe"
+    }
+   ]
+  },
+  {
+   "scene": "s09",
+   "title": "Iron, Coal and Cities",
+   "lightPlan": "E primary (cold); K returns for cotton; C red-orange behind mills.",
+   "parallax": "Skylines start near the lamp at D3 (huge, soft) and settle to D1 (sharp), as if arriving from foreground into place; E trucks across the city pairs.",
+   "props": [
+    {
+     "id": "distant_hills",
+     "prop": "Distant hills",
+     "band": "D1",
+     "lights": [
+      "W"
+     ],
+     "motion": "static, faint"
+    },
+    {
+     "id": "coal_barges",
+     "prop": "Coal barges",
+     "band": "D2",
+     "lights": [
+      "E"
+     ],
+     "motion": "move downriver"
+    },
+    {
+     "id": "smokestacks_and_mills",
+     "prop": "Smokestacks and mills",
+     "band": "D2",
+     "lights": [
+      "E",
+      "C"
+     ],
+     "motion": "grow up from below"
+    },
+    {
+     "id": "smoke",
+     "prop": "Smoke",
+     "band": "D3",
+     "lights": [
+      "C"
+     ],
+     "motion": "rising particles"
+    },
+    {
+     "id": "rail_lines",
+     "prop": "Rail lines",
+     "band": "F",
+     "lights": [
+      "F"
+     ],
+     "motion": "drawn west and south"
+    },
+    {
+     "id": "bale_stacks",
+     "prop": "Bale stacks",
+     "band": "D0",
+     "lights": [
+      "K"
+     ],
+     "motion": "stack faster"
+    },
+    {
+     "id": "city_skylines_10",
+     "prop": "City skylines (10)",
+     "band": "D3",
+     "lights": [
+      "E"
+     ],
+     "motion": "each pair moves D3 to D1 on its beat"
+    }
+   ]
+  },
+  {
+   "scene": "s10",
+   "title": "At What a Cost",
+   "lightPlan": "K then cold E only; C orange glow behind hills.",
+   "parallax": "Hill layers at D1/D2/D3 are cut top-down in order, foreground (D3) to distant (D1), so the landscape flattens.",
+   "props": [
+    {
+     "id": "tree_puppets",
+     "prop": "Tree puppets",
+     "band": "D0",
+     "lights": [
+      "K"
+     ],
+     "motion": "fall as named"
+    },
+    {
+     "id": "hills_distant_layer",
+     "prop": "Hills, distant layer",
+     "band": "D1",
+     "lights": [
+      "E",
+      "C"
+     ],
+     "motion": "tops sliced away"
+    },
+    {
+     "id": "hills_mid",
+     "prop": "Hills, mid",
+     "band": "D2",
+     "lights": [
+      "E",
+      "C"
+     ],
+     "motion": "tops sliced"
+    },
+    {
+     "id": "hills_foreground_layer",
+     "prop": "Hills, foreground layer",
+     "band": "D3",
+     "lights": [
+      "E",
+      "C"
+     ],
+     "motion": "tops sliced"
+    },
+    {
+     "id": "burn_glow",
+     "prop": "Burn glow",
+     "band": "D4",
+     "lights": [
+      "C"
+     ],
+     "motion": "orange wash through cut tops"
+    }
+   ]
+  },
+  {
+   "scene": "s11",
+   "title": "The Water Comes Down",
+   "lightPlan": "E cool; W for rain haze; F for years and map.",
+   "parallax": "Distant rain at D1 is faint and slow; foreground rain at D3 is big, soft and fast, giving depth.",
+   "props": [
+    {
+     "id": "bare_hills",
+     "prop": "Bare hills",
+     "band": "D2",
+     "lights": [
+      "E"
+     ],
+     "motion": "static"
+    },
+    {
+     "id": "rain_distant",
+     "prop": "Rain, distant",
+     "band": "D1",
+     "lights": [
+      "W"
+     ],
+     "motion": "falls slow and faint"
+    },
+    {
+     "id": "rain_foreground",
+     "prop": "Rain, foreground",
+     "band": "D3",
+     "lights": [
+      "E"
+     ],
+     "motion": "big soft streaks falling fast"
+    },
+    {
+     "id": "runoff_streams",
+     "prop": "Runoff streams",
+     "band": "D1",
+     "lights": [
+      "E"
+     ],
+     "motion": "pour downhill"
+    },
+    {
+     "id": "water_level",
+     "prop": "Water level",
+     "band": "D0",
+     "lights": [
+      "E"
+     ],
+     "motion": "rises a notch per year"
+    },
+    {
+     "id": "basin_map_red",
+     "prop": "Basin map (red)",
+     "band": "F",
+     "lights": [
+      "F"
+     ],
+     "motion": "redrawn with the second litany"
+    }
+   ]
+  },
+  {
+   "scene": "s12",
+   "title": "The Long Vigil",
+   "lightPlan": "K at levee watch posts; E behind the water.",
+   "parallax": "K trucks slowly the length of the levee: watchmen at D1 hold while a foreground post at D3 sweeps past.",
+   "props": [
+    {
+     "id": "levee",
+     "prop": "Levee",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "static"
+    },
+    {
+     "id": "watchmen",
+     "prop": "Watchmen",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "stand at intervals"
+    },
+    {
+     "id": "river_gauge",
+     "prop": "River gauge",
+     "band": "D0",
+     "lights": [
+      "K"
+     ],
+     "motion": "marked post, water climbs"
+    },
+    {
+     "id": "water_body",
+     "prop": "Water body",
+     "band": "D2",
+     "lights": [
+      "E"
+     ],
+     "motion": "rises per call"
+    },
+    {
+     "id": "far_bank",
+     "prop": "Far bank",
+     "band": "D1",
+     "lights": [
+      "W"
+     ],
+     "motion": "static, faint"
+    }
+   ]
+  },
+  {
+   "scene": "s13",
+   "title": "The Flood Fight",
+   "lightPlan": "Two lamps K and C at different angles so every call has an echo shadow; E for crowd.",
+   "parallax": "C swings 40 cm between paired calls, so the echo shadow of each figure shifts by depth.",
+   "props": [
+    {
+     "id": "telegraph_and_messenger",
+     "prop": "Telegraph and messenger",
+     "band": "D1",
+     "lights": [
+      "K",
+      "C"
+     ],
+     "motion": "double shadow per call"
+    },
+    {
+     "id": "rescue_boats",
+     "prop": "Rescue boats",
+     "band": "D2",
+     "lights": [
+      "E"
+     ],
+     "motion": "pour in from left"
+    },
+    {
+     "id": "sandbag_line",
+     "prop": "Sandbag line",
+     "band": "D1",
+     "lights": [
+      "E"
+     ],
+     "motion": "built by work loop"
+    },
+    {
+     "id": "rescuers_articulated",
+     "prop": "Rescuers (articulated)",
+     "band": "D1",
+     "lights": [
+      "E"
+     ],
+     "motion": "haul loop"
+    },
+    {
+     "id": "banners",
+     "prop": "Banners",
+     "band": "D2",
+     "lights": [
+      "E"
+     ],
+     "motion": "march across"
+    },
+    {
+     "id": "refugee_line",
+     "prop": "Refugee line",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "walk, bundles"
+    },
+    {
+     "id": "tents",
+     "prop": "Tents",
+     "band": "D1",
+     "lights": [
+      "W"
+     ],
+     "motion": "appear in rows, faint"
+    },
+    {
+     "id": "numbers_and_city_names",
+     "prop": "Numbers and city names",
+     "band": "F",
+     "lights": [
+      "F"
+     ],
+     "motion": "lettered"
+    }
+   ]
+  },
+  {
+   "scene": "s14",
+   "title": "The River Claims Her Valley",
+   "lightPlan": "K guttering; E behind water.",
+   "parallax": "Floating houses at D1 and cattle at D2 drift at different rates under a lamp sway as the water rises.",
+   "props": [
+    {
+     "id": "levee_breach",
+     "prop": "Levee breach",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "breaks open"
+    },
+    {
+     "id": "flood_water",
+     "prop": "Flood water",
+     "band": "D0",
+     "lights": [
+      "E"
+     ],
+     "motion": "fills screen from bottom"
+    },
+    {
+     "id": "houses",
+     "prop": "Houses",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "float loose"
+    },
+    {
+     "id": "cattle",
+     "prop": "Cattle",
+     "band": "D2",
+     "lights": [
+      "K"
+     ],
+     "motion": "float"
+    },
+    {
+     "id": "skylines",
+     "prop": "Skylines",
+     "band": "D1",
+     "lights": [
+      "W"
+     ],
+     "motion": "sink, faint"
+    }
+   ]
+  },
+  {
+   "scene": "s15",
+   "title": "Topsoil to the Gulf",
+   "lightPlan": "E low and steady; W haze.",
+   "parallax": "Plowman moves right across D1 while abandoned fields stay behind at D2.",
+   "props": [
+    {
+     "id": "hillsides",
+     "prop": "Hillsides",
+     "band": "D2",
+     "lights": [
+      "E"
+     ],
+     "motion": "soil particles stream off"
+    },
+    {
+     "id": "plowman_mule_and_plow_articulate",
+     "prop": "Plowman, mule and plow (articulated)",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "plow loop, then move on"
+    },
+    {
+     "id": "gullied_fields",
+     "prop": "Gullied fields",
+     "band": "D2",
+     "lights": [
+      "E"
+     ],
+     "motion": "left behind"
+    },
+    {
+     "id": "delta",
+     "prop": "Delta",
+     "band": "D1",
+     "lights": [
+      "E"
+     ],
+     "motion": "soil pours in"
+    },
+    {
+     "id": "tonnage",
+     "prop": "Tonnage",
+     "band": "F",
+     "lights": [
+      "F"
+     ],
+     "motion": "lettered"
+    }
+   ]
+  },
+  {
+   "scene": "s16",
+   "title": "Poor Land, Poor People",
+   "lightPlan": "K warm but dim; family pressed for close-up.",
+   "parallax": "Close-up: family at D0 sharp, shack at D2 slightly larger and softer; K dollies toward the screen so the shack shrinks and settles while the family holds.",
+   "props": [
+    {
+     "id": "tenant_shack",
+     "prop": "Tenant shack",
+     "band": "D2",
+     "lights": [
+      "K"
+     ],
+     "motion": "static"
+    },
+    {
+     "id": "cracked_field",
+     "prop": "Cracked field",
+     "band": "D1",
+     "lights": [
+      "W"
+     ],
+     "motion": "static, faint behind the family"
+    },
+    {
+     "id": "sharecropper_family_articulated",
+     "prop": "Sharecropper family (articulated)",
+     "band": "D0",
+     "lights": [
+      "K"
+     ],
+     "motion": "pressed, sharp"
+    },
+    {
+     "id": "store_counter_and_ledger",
+     "prop": "Store counter and ledger",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "set change"
+    },
+    {
+     "id": "children",
+     "prop": "Children",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "grow across a time cut"
+    },
+    {
+     "id": "quote",
+     "prop": "Quote",
+     "band": "F",
+     "lights": [
+      "F"
+     ],
+     "motion": "lettered"
+    }
+   ]
+  },
+  {
+   "scene": "s17",
+   "title": "Out of Joint",
+   "lightPlan": "F map; C amber dust from left; E blue flood from right.",
+   "parallax": "C and E converge from opposite sides; dust at D3 and floods at D2 move at different rates.",
+   "props": [
+    {
+     "id": "state_map",
+     "prop": "State map",
+     "band": "F",
+     "lights": [
+      "F"
+     ],
+     "motion": "drawn"
+    },
+    {
+     "id": "dust",
+     "prop": "Dust",
+     "band": "D3",
+     "lights": [
+      "C"
+     ],
+     "motion": "blows in from left"
+    },
+    {
+     "id": "flood",
+     "prop": "Flood",
+     "band": "D2",
+     "lights": [
+      "E"
+     ],
+     "motion": "rises from right"
+    },
+    {
+     "id": "forest_icons",
+     "prop": "Forest icons",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "nine of ten removed"
+    }
+   ]
+  },
+  {
+   "scene": "s18",
+   "title": "The Dams",
+   "lightPlan": "E steady replaces K; W rain haze.",
+   "parallax": "Dam rises from D3 toward D1 and sharpens; lock chain recedes D1 to D3 down the river.",
+   "props": [
+    {
+     "id": "valley",
+     "prop": "Valley",
+     "band": "D1",
+     "lights": [
+      "W"
+     ],
+     "motion": "static, faint"
+    },
+    {
+     "id": "norris_dam",
+     "prop": "Norris Dam",
+     "band": "D2",
+     "lights": [
+      "E"
+     ],
+     "motion": "rises"
+    },
+    {
+     "id": "reservoir_water",
+     "prop": "Reservoir water",
+     "band": "D1",
+     "lights": [
+      "E"
+     ],
+     "motion": "pools behind dam"
+    },
+    {
+     "id": "dam_and_lock_chain",
+     "prop": "Dam and lock chain",
+     "band": "D2",
+     "lights": [
+      "E"
+     ],
+     "motion": "steps down to D3"
+    }
+   ]
+  },
+  {
+   "scene": "s19",
+   "title": "Roots to Hold the Water",
+   "lightPlan": "K warm returns with E.",
+   "parallax": "Seedlings at D0 grow while a faint forest fills in under the wash.",
+   "props": [
+    {
+     "id": "seedlings_to_trees",
+     "prop": "Seedlings to trees",
+     "band": "D0",
+     "lights": [
+      "K"
+     ],
+     "motion": "planted, grow"
+    },
+    {
+     "id": "ccc_planters_articulated",
+     "prop": "CCC planters (articulated)",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "plant loop"
+    },
+    {
+     "id": "distant_new_forest",
+     "prop": "Distant new forest",
+     "band": "D1",
+     "lights": [
+      "W"
+     ],
+     "motion": "fills in, faint"
+    },
+    {
+     "id": "roots",
+     "prop": "Roots",
+     "band": "F",
+     "lights": [
+      "F"
+     ],
+     "motion": "drawn holding water"
+    },
+    {
+     "id": "contour_fields",
+     "prop": "Contour fields",
+     "band": "D2",
+     "lights": [
+      "E"
+     ],
+     "motion": "redrawn as strips"
+    }
+   ]
+  },
+  {
+   "scene": "s20",
+   "title": "Homesteads",
+   "lightPlan": "K warm; C warm interior glow.",
+   "parallax": "Builders at D1 work on a frame at D2; C inside the frame turns on.",
+   "props": [
+    {
+     "id": "house_frame",
+     "prop": "House frame",
+     "band": "D2",
+     "lights": [
+      "K",
+      "C"
+     ],
+     "motion": "raised"
+    },
+    {
+     "id": "homesteaders_articulated",
+     "prop": "Homesteaders (articulated)",
+     "band": "D1",
+     "lights": [
+      "K"
+     ],
+     "motion": "hammer loop"
+    },
+    {
+     "id": "hands_and_coins",
+     "prop": "Hands and coins",
+     "band": "D0",
+     "lights": [
+      "K"
+     ],
+     "motion": "pressed hand shadows"
+    }
+   ]
+  },
+  {
+   "scene": "s21",
+   "title": "Power",
+   "lightPlan": "E for turbines; C for windows; all lights up at the end.",
+   "parallax": "Poles step from D3 down to D0, so they shrink and sharpen into the distance; all rigs truck together on the last line.",
+   "props": [
+    {
+     "id": "turbine_cutaway",
+     "prop": "Turbine cutaway",
+     "band": "D1",
+     "lights": [
+      "E"
+     ],
+     "motion": "spins"
+    },
+    {
+     "id": "power_poles",
+     "prop": "Power poles",
+     "band": "D3",
+     "lights": [
+      "E"
+     ],
+     "motion": "nearest pole at D3, each next one a band closer to the screen, so the line recedes"
+    },
+    {
+     "id": "houses_with_windows",
+     "prop": "Houses with windows",
+     "band": "D1",
+     "lights": [
+      "C"
+     ],
+     "motion": "light up in sequence"
+    },
+    {
+     "id": "power_lines",
+     "prop": "Power lines",
+     "band": "F",
+     "lights": [
+      "F"
+     ],
+     "motion": "drawn on the beat"
+    }
+   ]
+  },
+  {
+   "scene": "s22",
+   "title": "Epilogue",
+   "lightPlan": "Pending rewrite.",
+   "parallax": "Pending.",
+   "props": []
+  }
+ ]
+}

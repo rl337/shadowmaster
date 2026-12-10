@@ -1,0 +1,7 @@
+__pycache__/
+*.egg-info/
+.venv/
+build/
+.pytest_cache/
+# The original narration text is not kept in the repository; see docs/sources.md.
+productions/*/local/

@@ -1,0 +1,10 @@
+# s02.sh01 "Glacier peaks": three depths of range under the key flame; the lamp
+# dollies slowly toward the screen so the near layers swell more than the far.
+shot: s02.sh01
+steps:
+- do: {rig_light: {id: K, kind: flame, position_cm: [-30, 0, 300], size_cm: 2, flicker_seed: 7, bands: [D0, D1, D2, D3]}}
+- do: {rig_light: {id: W, kind: wash, position_cm: [0, 0, 350], size_cm: 120, intensity: 0.15, bands: [D1, D2, D3]}}
+- do: {place_prop: {id: range_distant, figure: rocky_peaks, band: D0, x_cm: 0, y_cm: -60, lights: [K]}}
+- do: {place_prop: {id: range_mid, figure: rocky_peaks, band: D2, x_cm: 70, y_cm: -85, lights: [K]}}
+- do: {place_prop: {id: foothill, figure: foothill_ridge, band: D3, x_cm: 0, y_cm: -70, lights: [K, W]}}
+- do: {move_light: {id: K, move: dolly, to: 285, start: 0, end: 264000, easing: in_out}}

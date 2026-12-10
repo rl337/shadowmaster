@@ -1,0 +1,9 @@
+# Stories that are written but whose verbs are not built yet. The test suite
+# runs them as expected failures (strict), so one starts failing the build the
+# moment it passes, as a reminder to remove it from this list.
+jenna_rod_drives_arm_swing: Rod-driven passive joint physics (load_figure, sample_joint) is next after milestone 1.
+wiggle_mouse_worker_crowd_in_phase: Needs scene 04 staging plus cue_sound and inspect_sync.
+wiggle_mouse_litany_beats_locked: Needs the narration audio (align_narration), laser strokes (draw_laser) and inspect_sync.
+preek_reads_litany_map: Needs the laser basin map and explain_frame (milestone 2 laser layer).
+pete_estimate_before_render: Needs estimate_render and a render cache keyed by plan digest.
+eridani_rebuild_from_archive: Needs archive_scene and restore_archive.

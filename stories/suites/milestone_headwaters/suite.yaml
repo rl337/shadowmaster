@@ -1,0 +1,10 @@
+id: milestone_headwaters
+title: 'Milestone 1: headwaters and the tributary litany'
+persona: liz
+execution:
+  mode: sequential
+vars: {}
+setup:
+- ensure_workspace
+cleanup: []
+workspace: temp

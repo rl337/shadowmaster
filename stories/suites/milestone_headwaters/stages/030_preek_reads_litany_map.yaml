@@ -1,0 +1,31 @@
+id: preek_reads_litany_map
+suite: milestone_headwaters
+persona: preek
+title: A literal viewer can read the basin map
+narrative: Preek watches the final frame of shot s03.sh03 and asks what each line means. Every drawn tributary
+  has its name lettered in readable size and the map has a legend, so nothing needs unstated context.
+implementation: Laser map layer emits labels per stroke; explain_frame lists every visible mark with its
+  label.
+validation: No unlabeled marks; minimum lettering height at 1080p is 24 px.
+footnotes: []
+kind: user_story
+environment:
+  production: the-river
+  backend: static
+  filesystem:
+    type: suite
+graph: null
+steps:
+- do:
+    explain_frame:
+      shot_id: s03.sh03
+      frame: last
+complete:
+  expect:
+  - kind: equals
+    key: unlabeled_marks
+    value: 0
+  - kind: gte
+    key: min_text_px
+    value: 24
+cleanup: []

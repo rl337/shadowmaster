@@ -1,0 +1,230 @@
+"""Verbs that render pictures, compile sound and make deliverables."""
+
+from __future__ import annotations
+
+import hashlib
+import shutil
+
+import numpy as np
+
+from .. import optics
+from ..errors import VerbError
+from ..render.raster import FrameRenderer, RenderProfile
+from ..render.video import VideoEncoder
+from ..sound.soundtrack import Soundtrack, SoundtrackRenderer
+from ..staging import ShotStager
+from ..timeline import FPS, SAMPLE_RATE, SAMPLES_PER_FRAME
+from .base import Session, Verb
+from .stagecraft import live_stage
+
+
+class RenderFrame(Verb):
+    name = "render_frame"
+    summary = "Render one frame of a shot (for checks and stills)."
+
+    def __init__(self, stager: ShotStager, renderer: FrameRenderer, encoder: VideoEncoder, profile: RenderProfile):
+        self.stager, self.renderer, self.encoder, self.profile = stager, renderer, encoder, profile
+
+    def run(self, session: Session, params: dict) -> dict:
+        production = session.require_production()
+        shot = production.shot(params["shot_id"])
+        stage = self.stager.stage(production, session.figures, shot, params.get("overrides"))
+        session.stage, session.stage_shot = stage, shot.id
+        t = int(params.get("frame", 0))
+        image = self.renderer.render(stage, t)
+        out = session.output(params.get("out", f"build/frames/{shot.id}_{t}.png"))
+        self.encoder.write_frame(out, image)
+        return {"image_sha256": hashlib.sha256(image.tobytes()).hexdigest(), "width": image.shape[1],
+                "height": image.shape[0], "path": str(out)}
+
+
+class CompileScore(Verb):
+    name = "compile_score"
+    summary = "Render a scene's music and cue parts through submediant."
+
+    def __init__(self, sound: SoundtrackRenderer):
+        self.sound = sound
+
+    def run(self, session: Session, params: dict) -> dict:
+        production = session.require_production()
+        song = params.get("score")
+        scene_id = params.get("scene")
+        if scene_id and not song:
+            ref = production.scores[scene_id]
+            song, params = ref.song, {**params, "binding": ref.binding, "studio": ref.studio}
+        if scene_id is None:
+            scene_id = next((k for k, v in production.scores.items() if v.song == song), None)
+        track = self.sound.render(production.path(song), production.path(params["binding"]),
+                                  production.path(params["studio"]))
+        if scene_id:
+            session.soundtracks[scene_id] = track
+        return {"scene": scene_id, "pcm_frames": track.duration_frames, "sample_rate": SAMPLE_RATE,
+                "sha256": track.sha256}
+
+
+class RenderScene(Verb):
+    name = "render_scene"
+    summary = "Render every shot of a scene in order, with its score, to a master video."
+
+    def __init__(self, stager: ShotStager, renderer: FrameRenderer, encoder: VideoEncoder,
+                 sound: SoundtrackRenderer, profile: RenderProfile):
+        self.stager, self.renderer, self.encoder = stager, renderer, encoder
+        self.sound, self.profile = sound, profile
+
+    def _soundtrack(self, session: Session, scene_id: str, base_scene: str | None, total: int) -> Soundtrack:
+        production = session.require_production()
+        track = session.soundtracks.get(scene_id)
+        if track is None and scene_id in production.scores:
+            ref = production.scores[scene_id]
+            track = self.sound.render(production.path(ref.song), production.path(ref.binding),
+                                      production.path(ref.studio))
+            session.soundtracks[scene_id] = track
+        pcm = np.zeros(total, dtype=np.int16)
+        if track is not None:
+            n = min(total, len(track.pcm))
+            pcm[:n] = track.pcm[:n]
+        return Soundtrack(pcm, total)
+
+    def render_shots(self, session: Session, shots, frames_dir, overrides=None) -> tuple[int, str]:
+        production = session.require_production()
+        digest = hashlib.sha256()
+        index = 0
+        for shot in shots:
+            stage = self.stager.stage(production, session.figures, shot, overrides)
+            for f in range(shot.duration_samples // SAMPLES_PER_FRAME):
+                image = self.renderer.render(stage, f * SAMPLES_PER_FRAME)
+                digest.update(image.tobytes())
+                self.encoder.write_frame(frames_dir / f"{index:06d}.png", image)
+                index += 1
+        return index, digest.hexdigest()
+
+    def run(self, session: Session, params: dict) -> dict:
+        production = session.require_production()
+        scene_id = params["scene_id"]
+        shots = production.shots_in(scene_id)
+        if not shots:
+            raise VerbError(f"scene {scene_id} has no shots")
+        out = session.output(params.get("out", f"build/{scene_id}.mp4"))
+        frames_dir = out.with_suffix(".frames")
+        shutil.rmtree(frames_dir, ignore_errors=True)
+        frames_dir.mkdir(parents=True)
+        count, frames_sha = self.render_shots(session, shots, frames_dir, params.get("overrides"))
+        total = count * SAMPLES_PER_FRAME
+        track = self._soundtrack(session, scene_id, None, total)
+        wav = out.with_suffix(".wav")
+        self.encoder.write_wav(wav, track.pcm)
+        self.encoder.mux_master(frames_dir, wav, out)
+        if not params.get("keep_frames", False):
+            shutil.rmtree(frames_dir)
+        audio_sha = self.encoder.decoded_audio_sha256(out)
+        return {"path": str(out), "shots": [s.id for s in shots], "video_frames": count, "fps": FPS,
+                "duration_s": count / FPS, "frames_sha256": frames_sha, "audio_sha256": audio_sha,
+                "profile": self.profile.name}
+
+
+class RenderShot(Verb):
+    name = "render_shot"
+    summary = "Render one shot to video with silence or the scene score's matching window."
+
+    def __init__(self, scene: RenderScene):
+        self.scene = scene
+
+    def run(self, session: Session, params: dict) -> dict:
+        production = session.require_production()
+        shot = production.shot(params["shot_id"])
+        out = session.output(params.get("out", f"build/{shot.id}.mp4"))
+        frames_dir = out.with_suffix(".frames")
+        shutil.rmtree(frames_dir, ignore_errors=True)
+        frames_dir.mkdir(parents=True)
+        count, frames_sha = self.scene.render_shots(session, [shot], frames_dir, params.get("overrides"))
+        offset = 0
+        for s in production.shots_in(shot.scene):
+            if s.id == shot.id:
+                break
+            offset += (s.duration_samples // SAMPLES_PER_FRAME) * SAMPLES_PER_FRAME
+        total = count * SAMPLES_PER_FRAME
+        full = self.scene._soundtrack(session, shot.scene, None, offset + total)
+        wav = out.with_suffix(".wav")
+        self.scene.encoder.write_wav(wav, full.pcm[offset:])
+        self.scene.encoder.mux_master(frames_dir, wav, out)
+        shutil.rmtree(frames_dir)
+        return {"path": str(out), "frames": count, "video_frames": count, "frames_sha256": frames_sha,
+                "audio_sha256": self.scene.encoder.decoded_audio_sha256(out)}
+
+
+class ExportPlayback(Verb):
+    name = "export_playback"
+    summary = "Make a browser playback copy (AAC sound, picture copied) from a master."
+
+    def __init__(self, encoder: VideoEncoder):
+        self.encoder = encoder
+
+    def run(self, session: Session, params: dict) -> dict:
+        source = session.resolve(params["source"])
+        out = session.output(params.get("out", str(source.relative_to(session.workspace)).replace(".mp4", ".web.mp4")
+                                        if source.is_relative_to(session.workspace) else "build/playback.mp4"))
+        self.encoder.playback_copy(source, out, params.get("codec", "aac"))
+        return {"path": str(out), "codec": self.encoder.audio_codec(out),
+                "video_stream_matches_master":
+                    self.encoder.video_stream_sha256(out) == self.encoder.video_stream_sha256(source)}
+
+
+class ExplainGeometry(Verb):
+    name = "explain_geometry"
+    summary = "Side-view teaching diagram of lamp, prop and screen with the computed values."
+
+    def __init__(self, stager: ShotStager):
+        self.stager = stager
+
+    def run(self, session: Session, params: dict) -> dict:
+        stage = live_stage(session, self.stager, params.get("shot_id"))
+        prop = stage._prop(params["prop_id"])
+        t = int(params.get("frame", 0))
+        light_id = params.get("light_id") or next(l for l in prop.lights if l in stage.lights)
+        lx, ly, lz = stage.lights[light_id].position(t)
+        size = stage.lights[light_id].size_cm
+        d = prop.depth_cm
+        _, fy0, _, fy1 = prop.figure.bounds()
+        y_bottom, y_top = prop.y.at(t) + fy0, prop.y.at(t) + fy1
+        k = optics.scale(lz, d)
+        values = {
+            "lamp_cm": lz, "depth_cm": d, "scale": round(k, 4),
+            "prop_height_cm": round(fy1 - fy0, 2), "shadow_height_cm": round((fy1 - fy0) * k, 2),
+            "penumbra_cm": round(optics.penumbra(size, lz, d), 3),
+            "shift_per_10cm_lamp_move": round(abs(optics.shift_for_lamp_move(10, lz, d)), 3),
+        }
+        out = session.output(params.get("out", f"build/diagrams/{params.get('shot_id', 'stage')}_{prop.id}.svg"))
+        out.write_text(_side_view_svg(lz, ly, d, y_bottom, y_top, k, prop.id, light_id, values))
+        return {"svg_path": str(out), "values": values, "light_id": light_id}
+
+
+def _side_view_svg(lz, ly, d, yb, yt, k, prop_id, light_id, values) -> str:
+    """Screen on the left, lamp on the right; z runs right, y runs up. 1 cm = 2 px."""
+    s = 2.0
+    pad = 40
+    zmax = lz + 30
+    ys = [ly, yb, yt, ly + (yb - ly) * k, ly + (yt - ly) * k]
+    ymin, ymax = min(ys) - 20, max(ys) + 20
+    w, h = zmax * s + 2 * pad, (ymax - ymin) * s + 2 * pad + 60
+    X = lambda z: pad + z * s  # noqa: E731
+    Y = lambda y: pad + (ymax - y) * s  # noqa: E731
+    sb, st = ly + (yb - ly) * k, ly + (yt - ly) * k
+    lines = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:.0f}" height="{h:.0f}" font-family="sans-serif" font-size="12">',
+        f'<rect width="100%" height="100%" fill="#fbf8f1"/>',
+        f'<line x1="{X(0)}" y1="{Y(ymax)}" x2="{X(0)}" y2="{Y(ymin)}" stroke="#555" stroke-width="3"/>',
+        f'<text x="{X(0) + 4}" y="{Y(ymax) + 12}">screen</text>',
+        f'<line x1="{X(lz)}" y1="{Y(ly)}" x2="{X(0)}" y2="{Y(st)}" stroke="#e0a030"/>',
+        f'<line x1="{X(lz)}" y1="{Y(ly)}" x2="{X(0)}" y2="{Y(sb)}" stroke="#e0a030"/>',
+        f'<line x1="{X(d)}" y1="{Y(yb)}" x2="{X(d)}" y2="{Y(yt)}" stroke="#222" stroke-width="5"/>',
+        f'<text x="{X(d) + 6}" y="{Y(yt) - 4}">{prop_id} (d = {d:g} cm)</text>',
+        f'<line x1="{X(0)}" y1="{Y(sb)}" x2="{X(0)}" y2="{Y(st)}" stroke="#000" stroke-width="7" opacity="0.6"/>',
+        f'<circle cx="{X(lz)}" cy="{Y(ly)}" r="7" fill="#f5b041"/>',
+        f'<text x="{X(lz) - 30}" y="{Y(ly) - 12}">lamp {light_id} (L = {lz:g} cm)</text>',
+        f'<text x="{pad}" y="{h - 34}">scale L/(L-d) = {k:.3f}; shadow {values["shadow_height_cm"]} cm from a '
+        f'{values["prop_height_cm"]} cm prop; penumbra {values["penumbra_cm"]} cm</text>',
+        f'<text x="{pad}" y="{h - 16}">10 cm of sideways lamp travel moves this shadow '
+        f'{values["shift_per_10cm_lamp_move"]} cm the other way</text>',
+        "</svg>",
+    ]
+    return "\n".join(lines)

@@ -1,0 +1,37 @@
+id: wiggle_mouse_litany_beats_locked
+suite: milestone_headwaters
+persona: wiggle_mouse
+title: Each river name, laser stroke and drum hit land together
+narrative: Wiggle Mouse aligns the tributary litany narration, then renders shot s03.sh01. inspect_sync
+  shows that for every river name the laser stroke starts, the drum note sounds and the narration word
+  begins within one video frame.
+implementation: 'AlignNarrationVerb places lines; DrawLaserVerb with sync: line_word; CueSoundVerb on
+  the same beat.'
+validation: Every name's offsets are within 1000 samples (one frame at 24 fps).
+footnotes: []
+kind: user_story
+environment:
+  production: the-river
+  backend: static
+  filesystem:
+    type: suite
+graph: null
+steps:
+- do:
+    align_narration:
+      audio: narration/s03.wav
+      lines:
+      - s03.l01
+      - s03.l09
+- do:
+    inspect_sync:
+      shot_id: s03.sh01
+complete:
+  expect:
+  - kind: lte
+    key: max_offset_frames
+    value: 1000
+  - kind: equals
+    key: unaligned
+    value: []
+cleanup: []
