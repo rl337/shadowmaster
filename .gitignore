@@ -5,3 +5,26 @@ build/
 .pytest_cache/
 # The original narration text is not kept in the repository; see docs/sources.md.
 productions/*/local/
+# Source only: never commit built media (renders, previews, stills, audio, caption files).
+# Renders go to a session workspace outside the repo, e.g. /mnt/project-files/renders/.
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.gif
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.vtt
+*.srt
+*.npy
+*.npz
+renders/
+workspace/
