@@ -27,5 +27,22 @@ text when it is there. Without it, captions show line ids (`[s02.l03]`) so timin
 can still be reviewed. A test (`tests/test_wiring.py`) fails if line text is
 ever added to the committed index.
 
-Rewritten scenes will carry their own text plus a `claims` list with sources on
-each line; `lock_scene` refuses to lock a scene while any claim is unsourced.
+### The retold narration and its one exception
+
+The production's own narration is in `productions/the-river/rewrite/`
+(`script.yaml`, with every source in `sources.yaml`). Each of its 22 scenes opens
+by quoting the original's first line or two, then turns into a new retelling.
+Those quoted openings are the **only** original text allowed in the repository
+(decided 2026-12-10), and `tests/test_rewrite.py` enforces it:
+
+- each opening must be the first one or two lines of its scene, and must match
+  the original exactly;
+- no new line may equal an original line, or contain one that is six words or
+  longer (shorter echoes such as "We fought a war" are deliberate and allowed).
+
+CI checks this without the text, using SHA-256 digests of each normalized
+original line in `rewrite/original-line-hashes.json`. Regenerate them from a
+local copy with `python tools/rewrite_guard.py hash productions/the-river/local/narration.json`.
+
+Sources are cited per scene for now. Per-line `claims`, so that `lock_scene`
+can refuse a scene with an unsourced claim, are the next step.
