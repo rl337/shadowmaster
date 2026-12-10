@@ -56,13 +56,14 @@ class Track:
 
     def at(self, t: int) -> float:
         """The latest-starting move that is running wins; otherwise hold the most recently finished move."""
-        running = [m for m in self.moves if m[0] <= t < m[1]]
+        # moves is stably sorted by start, so list position breaks ties: the move added later wins.
+        running = [(m[0], i, m) for i, m in enumerate(self.moves) if m[0] <= t < m[1]]
         if running:
-            start, end, a, b, easing = max(running, key=lambda m: m[0])
+            start, end, a, b, easing = max(running)[2]
             return a + (b - a) * ease(easing, (t - start) / (end - start))
-        finished = [m for m in self.moves if m[1] <= t]
+        finished = [(m[1], m[0], i, m) for i, m in enumerate(self.moves) if m[1] <= t]
         if finished:
-            return max(finished, key=lambda m: (m[1], m[0]))[3]
+            return max(finished)[3][3]
         return self.base
 
 

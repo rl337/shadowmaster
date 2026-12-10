@@ -38,3 +38,11 @@ def test_scene_restage_keeps_distinct_moves(tmp_path):
     moves = [s["do"]["move_light"] for s in shot.staging if "move_light" in s["do"]]
     assert [m["move"] for m in moves] == ["dolly", "pedestal", "tilt"]
     assert session.production.shots["s02-x.sh02"].staging[-1] is not shot.staging[-1]
+
+
+def test_a_later_move_with_the_same_start_wins():
+    track = Track(0.0)
+    track.add(0, 100, 0, 10)
+    track.add(0, 100, 0, 40)  # a correction appended by restaging
+    assert track.at(50) == 20
+    assert track.at(100) == 40
