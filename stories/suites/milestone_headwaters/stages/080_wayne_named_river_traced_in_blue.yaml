@@ -8,7 +8,8 @@ narrative: Wayne uses the litany in a geography lesson. An overhead-projector ac
 implementation: Overhead projector O1 is loaded with the basin-map slide; staging generated from
   geography.yaml adds mark_slide overlays timed to each line's caption cue. InspectMap checks the slide's
   marks a moment after each line starts.
-validation: Every line that names a place in scenes 02 and 03 has all its rivers and places traced.
+validation: Every line that names a place in scenes 02 and 03 has all its rivers and places traced on a lit
+  projector's sheet, and at least part of what is traced lands on the screen (sheets are cropped hard).
 footnotes:
 - The acetate is hand traced; coordinates are approximate, like a classroom sketch map.
 kind: user_story
@@ -29,6 +30,9 @@ steps:
   - kind: equals
     key: lines_naming_places
     value: 10
+  - kind: equals
+    key: off_screen_lines
+    value: []
 - do:
     inspect_map:
       scene_id: s03
@@ -40,4 +44,10 @@ complete:
   - kind: equals
     key: lines_naming_places
     value: 17
+  - kind: equals
+    key: min_projector_coverage
+    value: 1.0
+  - kind: equals
+    key: off_screen_lines
+    value: []
 cleanup: []

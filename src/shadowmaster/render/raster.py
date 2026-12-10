@@ -90,7 +90,7 @@ class RasterRenderer(FrameRenderer):
             if light.slide is not None:
                 # Focused projector: light lands only where the slide sends it.
                 # Its back still shapes the source the puppets see (penumbra), not where the light lands.
-                field = self.acetate.transmission(light.slide, t).astype(np.float32).copy()
+                field = self.acetate.transmission(light, light.slide, t).astype(np.float32).copy()
                 comps = [(c, c.weight, field) for c in light.components(light.position(t)[2])]
             else:
                 comps = [(c, c.weight, stage.light_falloff(light, t, self.sx, self.sy, c).astype(np.float32)[..., None])

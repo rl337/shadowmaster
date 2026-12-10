@@ -20,14 +20,61 @@ steps:
     rig_light:
       id: O1
       kind: overhead
-      position_cm: [0, 20, 320]
+      position_cm: [-110, 10, 300]
+      aim_cm: [0, 15]
       radius_cm: 4
       back: spherical
       bands: [D1]
       focus_blur_cm: 1.2
       slide: maps/basin.json
-      slide_center_cm: [0, 36]
-      slide_width_cm: 270
+      slides:
+        west:
+          center: [-106.0, 44.0]
+          span_deg: 26
+        north:
+          center: [-91.0, 42.5]
+          span_deg: 16
+        east:
+          center: [-79.0, 40.5]
+          span_deg: 18
+        south:
+          center: [-91.5, 31.5]
+          span_deg: 20
+        basin:
+          center: [-94.0, 39.0]
+          span_deg: 36
+      show: west
+      throw_width_cm: 520
+      intensity: 0.0
+- do:
+    rig_light:
+      id: O2
+      kind: overhead
+      position_cm: [110, 10, 300]
+      aim_cm: [0, 15]
+      radius_cm: 4
+      back: spherical
+      bands: [D1]
+      focus_blur_cm: 1.2
+      slide: maps/basin.json
+      slides:
+        west:
+          center: [-106.0, 44.0]
+          span_deg: 26
+        north:
+          center: [-91.0, 42.5]
+          span_deg: 16
+        east:
+          center: [-79.0, 40.5]
+          span_deg: 18
+        south:
+          center: [-91.5, 31.5]
+          span_deg: 20
+        basin:
+          center: [-94.0, 39.0]
+          span_deg: 36
+      show: north
+      throw_width_cm: 520
       intensity: 0.0
 - do:
     rig_light:
@@ -39,8 +86,6 @@ steps:
       intensity: 0.8
       bands: [D1, D3]
       top_cut: {y_cm: -20, soft_cm: 35, floor: 0.0}
-- do:
-    move_light: {id: O1, move: intensity, to: 0.8, start: 0, end: 36000, easing: in_out}
 - do:
     place_prop:
       id: foothill
@@ -64,7 +109,7 @@ steps:
       band: D1
       x_cm: 70
       y_cm: -95
-      lights: [K, O1, W]
+      lights: [K, O1, O2, W]
       opacity: 1.0
 - do:
     move_prop:
@@ -83,7 +128,7 @@ steps:
       band: D1
       x_cm: -70
       y_cm: -95
-      lights: [K, O1, W]
+      lights: [K, O1, O2, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l02, to: 1.0, start: s03.l02.start-1.2s, end: s03.l02.start}
@@ -104,7 +149,7 @@ steps:
       band: D1
       x_cm: 70
       y_cm: -95
-      lights: [K, O1, W]
+      lights: [K, O1, O2, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l03, to: 1.0, start: s03.l03.start-1.2s, end: s03.l03.start}
@@ -125,7 +170,7 @@ steps:
       band: D1
       x_cm: -70
       y_cm: -95
-      lights: [K, O1, W]
+      lights: [K, O1, O2, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l04, to: 1.0, start: s03.l04.start-1.2s, end: s03.l04.start}
@@ -146,7 +191,7 @@ steps:
       band: D1
       x_cm: 70
       y_cm: -95
-      lights: [K, O1, W]
+      lights: [K, O1, O2, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l05, to: 1.0, start: s03.l05.start-1.2s, end: s03.l05.start}
@@ -167,7 +212,7 @@ steps:
       band: D1
       x_cm: -70
       y_cm: -95
-      lights: [K, O1, W]
+      lights: [K, O1, O2, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l06, to: 1.0, start: s03.l06.start-1.2s, end: s03.l06.start}
@@ -188,7 +233,7 @@ steps:
       band: D1
       x_cm: 70
       y_cm: -95
-      lights: [K, O1, W]
+      lights: [K, O1, O2, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l07, to: 1.0, start: s03.l07.start-1.2s, end: s03.l07.start}
@@ -209,7 +254,7 @@ steps:
       band: D1
       x_cm: -70
       y_cm: -95
-      lights: [K, O1, W]
+      lights: [K, O1, O2, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l08, to: 1.0, start: s03.l08.start-1.2s, end: s03.l08.start}
@@ -230,7 +275,7 @@ steps:
       band: D1
       x_cm: 70
       y_cm: -95
-      lights: [K, O1, W]
+      lights: [K, O1, O2, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l09, to: 1.0, start: s03.l09.start-1.2s, end: s03.l09.start}
@@ -251,7 +296,7 @@ steps:
       band: D1
       x_cm: -70
       y_cm: -95
-      lights: [K, O1, W]
+      lights: [K, O1, O2, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l10, to: 1.0, start: s03.l10.start-1.2s, end: s03.l10.start}
@@ -272,7 +317,7 @@ steps:
       band: D1
       x_cm: 70
       y_cm: -95
-      lights: [K, O1, W]
+      lights: [K, O1, O2, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l11, to: 1.0, start: s03.l11.start-1.2s, end: s03.l11.start}
@@ -293,7 +338,7 @@ steps:
       band: D1
       x_cm: -70
       y_cm: -95
-      lights: [K, O1, W]
+      lights: [K, O1, O2, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l12, to: 1.0, start: s03.l12.start-1.2s, end: s03.l12.start}
@@ -314,7 +359,7 @@ steps:
       band: D1
       x_cm: 70
       y_cm: -95
-      lights: [K, O1, W]
+      lights: [K, O1, O2, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l13, to: 1.0, start: s03.l13.start-1.2s, end: s03.l13.start}
@@ -335,7 +380,7 @@ steps:
       band: D1
       x_cm: -70
       y_cm: -95
-      lights: [K, O1, W]
+      lights: [K, O1, O2, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l14, to: 1.0, start: s03.l14.start-1.2s, end: s03.l14.start}
@@ -356,7 +401,7 @@ steps:
       band: D1
       x_cm: 70
       y_cm: -95
-      lights: [K, O1, W]
+      lights: [K, O1, O2, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l15, to: 1.0, start: s03.l15.start-1.2s, end: s03.l15.start}
@@ -377,7 +422,7 @@ steps:
       band: D1
       x_cm: -70
       y_cm: -95
-      lights: [K, O1, W]
+      lights: [K, O1, O2, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l17, to: 1.0, start: s03.l17.start-1.2s, end: s03.l17.start}
@@ -390,8 +435,63 @@ steps:
       start: s03.l17.start-1.2s
       end: s03.l17.end+1.2s
 - do:
+    move_light: {id: O1, move: intensity, to: 0.5, start: s03.l01.start-2.0s, end: s03.l01.start, easing: in_out}
+- do:
+    move_light: {id: O1, move: intensity, to: 0.0, start: s03.l04.start-1.2s, end: s03.l04.start, easing: in_out}
+- do:
+    move_light: {id: O2, move: intensity, to: 0.5, start: s03.l04.start-1.2s, end: s03.l04.start, easing: in_out}
+- do:
+    change_slide: {id: O1, show: east, start: s03.l06.start-1.5s}
+- do:
+    move_light: {id: O2, move: intensity, to: 0.0, start: s03.l06.start-1.2s, end: s03.l06.start, easing: in_out}
+- do:
+    move_light: {id: O1, move: intensity, to: 0.5, start: s03.l06.start-1.2s, end: s03.l06.start, easing: in_out}
+- do:
+    change_slide: {id: O2, show: south, start: s03.l09.start-1.5s}
+- do:
+    move_light: {id: O1, move: intensity, to: 0.0, start: s03.l09.start-1.2s, end: s03.l09.start, easing: in_out}
+- do:
+    move_light: {id: O2, move: intensity, to: 0.5, start: s03.l09.start-1.2s, end: s03.l09.start, easing: in_out}
+- do:
+    change_slide: {id: O1, show: west, start: s03.l10.start-1.5s}
+- do:
+    move_light: {id: O2, move: intensity, to: 0.0, start: s03.l10.start-1.2s, end: s03.l10.start, easing: in_out}
+- do:
+    move_light: {id: O1, move: intensity, to: 0.5, start: s03.l10.start-1.2s, end: s03.l10.start, easing: in_out}
+- do:
+    change_slide: {id: O2, show: east, start: s03.l11.start-1.5s}
+- do:
+    move_light: {id: O1, move: intensity, to: 0.0, start: s03.l11.start-1.2s, end: s03.l11.start, easing: in_out}
+- do:
+    move_light: {id: O2, move: intensity, to: 0.5, start: s03.l11.start-1.2s, end: s03.l11.start, easing: in_out}
+- do:
+    change_slide: {id: O1, show: south, start: s03.l12.start-1.5s}
+- do:
+    move_light: {id: O2, move: intensity, to: 0.0, start: s03.l12.start-1.2s, end: s03.l12.start, easing: in_out}
+- do:
+    move_light: {id: O1, move: intensity, to: 0.5, start: s03.l12.start-1.2s, end: s03.l12.start, easing: in_out}
+- do:
+    change_slide: {id: O2, show: north, start: s03.l14.start-1.5s}
+- do:
+    move_light: {id: O1, move: intensity, to: 0.0, start: s03.l14.start-1.2s, end: s03.l14.start, easing: in_out}
+- do:
+    move_light: {id: O2, move: intensity, to: 0.5, start: s03.l14.start-1.2s, end: s03.l14.start, easing: in_out}
+- do:
+    change_slide: {id: O1, show: basin, start: s03.l15.start-1.5s}
+- do:
+    move_light: {id: O2, move: intensity, to: 0.0, start: s03.l15.start-1.2s, end: s03.l15.start, easing: in_out}
+- do:
+    move_light: {id: O1, move: intensity, to: 0.5, start: s03.l15.start-1.2s, end: s03.l15.start, easing: in_out}
+- do:
+    change_slide: {id: O2, show: south, start: s03.l17.start-1.5s}
+- do:
+    move_light: {id: O1, move: intensity, to: 0.0, start: s03.l17.start-1.2s, end: s03.l17.start, easing: in_out}
+- do:
+    move_light: {id: O2, move: intensity, to: 0.5, start: s03.l17.start-1.2s, end: s03.l17.start, easing: in_out}
+- do:
     mark_slide:
       id: O1
+      slide: west
       rivers: [yellowstone, milk, white, cheyenne]
       places: []
       color: '#1f5fff'
@@ -400,12 +500,14 @@ steps:
 - do:
     mark_slide:
       id: O1
+      slide: west
       rivers: [yellowstone, milk, white, cheyenne]
       color: '#7b98c8'
       start: s03.l02.start
 - do:
     mark_slide:
       id: O1
+      slide: west
       rivers: [cannonball, musselshell, james, sioux]
       places: []
       color: '#1f5fff'
@@ -414,12 +516,14 @@ steps:
 - do:
     mark_slide:
       id: O1
+      slide: west
       rivers: [cannonball, musselshell, james, sioux]
       color: '#7b98c8'
       start: s03.l03.start
 - do:
     mark_slide:
       id: O1
+      slide: west
       rivers: [judith, grand, osage, platte]
       places: []
       color: '#1f5fff'
@@ -428,12 +532,14 @@ steps:
 - do:
     mark_slide:
       id: O1
+      slide: west
       rivers: [judith, grand, osage, platte]
       color: '#7b98c8'
       start: s03.l04.start
 - do:
     mark_slide:
-      id: O1
+      id: O2
+      slide: north
       rivers: [skunk, salt, black, minnesota]
       places: []
       color: '#1f5fff'
@@ -441,13 +547,15 @@ steps:
       end: s03.l05.start
 - do:
     mark_slide:
-      id: O1
+      id: O2
+      slide: north
       rivers: [skunk, salt, black, minnesota]
       color: '#7b98c8'
       start: s03.l05.start
 - do:
     mark_slide:
-      id: O1
+      id: O2
+      slide: north
       rivers: [rock, illinois, kankakee]
       places: []
       color: '#1f5fff'
@@ -455,13 +563,15 @@ steps:
       end: s03.l06.start
 - do:
     mark_slide:
-      id: O1
+      id: O2
+      slide: north
       rivers: [rock, illinois, kankakee]
       color: '#7b98c8'
       start: s03.l06.start
 - do:
     mark_slide:
       id: O1
+      slide: east
       rivers: [allegheny, monongahela, kanawha, muskingum]
       places: []
       color: '#1f5fff'
@@ -470,12 +580,14 @@ steps:
 - do:
     mark_slide:
       id: O1
+      slide: east
       rivers: [allegheny, monongahela, kanawha, muskingum]
       color: '#7b98c8'
       start: s03.l07.start
 - do:
     mark_slide:
       id: O1
+      slide: east
       rivers: [miami, wabash, licking, green]
       places: []
       color: '#1f5fff'
@@ -484,12 +596,14 @@ steps:
 - do:
     mark_slide:
       id: O1
+      slide: east
       rivers: [miami, wabash, licking, green]
       color: '#7b98c8'
       start: s03.l08.start
 - do:
     mark_slide:
       id: O1
+      slide: east
       rivers: [cumberland, kentucky, tennessee]
       places: []
       color: '#1f5fff'
@@ -498,12 +612,14 @@ steps:
 - do:
     mark_slide:
       id: O1
+      slide: east
       rivers: [cumberland, kentucky, tennessee]
       color: '#7b98c8'
       start: s03.l09.start
 - do:
     mark_slide:
-      id: O1
+      id: O2
+      slide: south
       rivers: [ouachita, wichita, red, yazoo]
       places: []
       color: '#1f5fff'
@@ -511,13 +627,15 @@ steps:
       end: s03.l10.start
 - do:
     mark_slide:
-      id: O1
+      id: O2
+      slide: south
       rivers: [ouachita, wichita, red, yazoo]
       color: '#7b98c8'
       start: s03.l10.start
 - do:
     mark_slide:
       id: O1
+      slide: west
       rivers: [missouri]
       places: [rockies]
       color: '#1f5fff'
@@ -526,12 +644,14 @@ steps:
 - do:
     mark_slide:
       id: O1
+      slide: west
       rivers: [missouri]
       color: '#7b98c8'
       start: s03.l11.start
 - do:
     mark_slide:
-      id: O1
+      id: O2
+      slide: east
       rivers: [ohio]
       places: [alleghenies]
       color: '#1f5fff'
@@ -539,13 +659,15 @@ steps:
       end: s03.l12.start
 - do:
     mark_slide:
-      id: O1
+      id: O2
+      slide: east
       rivers: [ohio]
       color: '#7b98c8'
       start: s03.l12.start
 - do:
     mark_slide:
       id: O1
+      slide: south
       rivers: [arkansas]
       places: []
       color: '#1f5fff'
@@ -554,12 +676,14 @@ steps:
 - do:
     mark_slide:
       id: O1
+      slide: south
       rivers: [arkansas]
       color: '#7b98c8'
       start: s03.l13.start
 - do:
     mark_slide:
       id: O1
+      slide: south
       rivers: [red]
       places: []
       color: '#1f5fff'
@@ -568,12 +692,14 @@ steps:
 - do:
     mark_slide:
       id: O1
+      slide: south
       rivers: [red]
       color: '#7b98c8'
       start: s03.l14.start
 - do:
     mark_slide:
-      id: O1
+      id: O2
+      slide: north
       rivers: [mississippi]
       places: [minnesota]
       color: '#1f5fff'
@@ -581,13 +707,15 @@ steps:
       end: s03.l15.start
 - do:
     mark_slide:
-      id: O1
+      id: O2
+      slide: north
       rivers: [mississippi]
       color: '#7b98c8'
       start: s03.l15.start
 - do:
     mark_slide:
       id: O1
+      slide: basin
       rivers: all
       places: []
       color: '#1f5fff'
@@ -596,6 +724,7 @@ steps:
 - do:
     mark_slide:
       id: O1
+      slide: basin
       rivers: all
       places: []
       color: '#1f5fff'
@@ -603,7 +732,8 @@ steps:
       end: s03.l17.start
 - do:
     mark_slide:
-      id: O1
+      id: O2
+      slide: south
       rivers: [mississippi]
       places: [gulf]
       color: '#1f5fff'

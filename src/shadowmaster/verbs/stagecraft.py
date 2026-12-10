@@ -152,6 +152,15 @@ class MarkSlide(_StagingVerb):
         return {"light_id": light.id, "marks": len(light.slide.marks)}
 
 
+class ChangeSlide(_StagingVerb):
+    name = "change_slide"
+    summary = "Swap the acetate on an overhead projector's glass (do it while the projector is dark)."
+
+    def describe(self, stage, params):
+        light = stage.lights[params["id"]]
+        return {"light_id": light.id, "sequence": [name for _, name in light.slide.shows]}
+
+
 class MeasureShadow(Verb):
     name = "measure_shadow"
     summary = "Measure one prop's shadow from one lamp on the screen: scale, position, penumbra."

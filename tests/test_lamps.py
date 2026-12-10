@@ -88,3 +88,30 @@ def test_size_override_sets_the_radius():
     light = Stage(300, BANDS, SeededNoise()).rig_light("K", "electric", radius_cm=1)
     light.size_cm = 6
     assert light.radius_cm == 3
+
+
+def test_off_centre_projector_keystones_and_fills_the_screen():
+    from shadowmaster.render.acetate import Projection
+
+    proj = Projection((-110, 10, 300), (0, 15), 520, 520 * 0.66)
+    near, far = proj.to_screen(-1, 0), proj.to_screen(1, 0)
+    # The image spreads further on the side away from the projector.
+    assert abs(far[0] - 0) > abs(near[0] - 0)
+    assert proj.to_screen(1, 1)[1] - proj.to_screen(1, -1)[1] > proj.to_screen(-1, 1)[1] - proj.to_screen(-1, -1)[1]
+    xs, ys = np.meshgrid(np.linspace(-200, 200, 41), np.linspace(-112, 112, 23))
+    u, v, irr = proj.sheet_coords(xs, ys)
+    assert (np.abs(u) <= 1).all() and (np.abs(v) <= 1).all()   # covers the whole 400 x 225 screen
+    assert irr[11, 0] > irr[11, -1]                             # the near side is brighter
+    u0, v0, irr0 = proj.sheet_coords(np.array(0.0), np.array(15.0))
+    assert abs(float(u0)) < 1e-9 and abs(float(v0)) < 1e-9 and abs(float(irr0) - 1) < 1e-9
+
+
+def test_slide_change_holds_from_before_the_shot():
+    from shadowmaster.render.acetate import build_tray
+
+    doc = {"extent": [-100, 30, -80, 45], "rivers": {}, "places": {}}
+    tray = build_tray(doc, {"a": {"center": [-90, 38], "span_deg": 10}, "b": {"center": [-85, 38], "span_deg": 10}}, "a")
+    tray.show("b", -5000)   # changed in an earlier shot
+    assert tray.showing(0).name == "b"
+    with pytest.raises(PlanError):
+        tray.show("c", 0)

@@ -209,10 +209,11 @@ class InspectEdges(Verb):
 
 class InspectMap(Verb):
     name = "inspect_map"
-    summary = "Check that every place a line names is traced on the map acetate while the line is spoken."
+    summary = "Check that every place a line names is traced on a lit projector's sheet, and lands on the screen."
 
-    def __init__(self, stager: ShotStager):
+    def __init__(self, stager: ShotStager, profile: RenderProfile):
         self.stager = stager
+        self.screen_cm = (profile.screen_width_cm, profile.screen_height_cm)
 
     def run(self, session: Session, params: dict) -> dict:
         import yaml
@@ -224,27 +225,38 @@ class InspectMap(Verb):
         geo = yaml.safe_load(open(production.path("geography.yaml")).read())["lines"]
         cues = {c.line_id: c for c in plan_cues(production, scene_id)}
         windows = {sid: a for sid, a, _ in shot_windows(production, scene_id)}
-        named, unmarked = 0, []
+        from ..render.acetate import feature_points, on_screen, screen_coverage
+
+        sw, sh = self.screen_cm
+        named, unmarked, offscreen, coverage = 0, [], [], 1.0
         for shot in production.shots_in(scene_id):
             stage = self.stager.stage(production, session.figures, shot)
-            slides = [l.slide for l in stage.lights.values() if l.slide is not None]
+            projectors = [l for l in stage.lights.values() if l.slide is not None]
+            for light in projectors:
+                coverage = min(coverage, screen_coverage(light, light.slide, 0, sw, sh))
             for lid in shot.line_ids:
                 want = (geo.get(lid) or {}).get("map") or {}
                 if not want:
                     continue
                 named += 1
                 t = cues[lid].start - windows[shot.id] + params.get("settle", 36_000)  # a moment after the overlay goes down
-                marked_r, marked_p = set(), set()
-                for slide in slides:
-                    for m in slide.marks:
-                        if m.start <= t and (m.end is None or t < m.end):
-                            marked_r |= set(m.rivers)
-                            marked_p |= set(m.places)
-                rivers = set(slides[0].rivers(want.get("rivers") or [])) if slides else set()
+                marked_r, marked_p, seen = set(), set(), 0
+                rivers = set(projectors[0].slide.rivers(want.get("rivers") or [])) if projectors else set()
                 places = set(want.get("places") or [])
-                if not slides or not rivers <= marked_r or not places <= marked_p:
+                for light in projectors:
+                    if light.tracks["intensity"].at(t) < 0.3:
+                        continue  # a dark projector shows nothing
+                    tray = light.slide
+                    for m in tray.active_marks(t):
+                        marked_r |= set(m.rivers)
+                        marked_p |= set(m.places)
+                    seen += on_screen(light, tray, t, feature_points(tray.doc, rivers, places), sw, sh)
+                if not projectors or not rivers <= marked_r or not places <= marked_p:
                     unmarked.append(lid)
-        return {"lines_naming_places": named, "lines_traced": named - len(unmarked), "untraced_lines": unmarked}
+                elif seen == 0:
+                    offscreen.append(lid)
+        return {"lines_naming_places": named, "lines_traced": named - len(unmarked), "untraced_lines": unmarked,
+                "off_screen_lines": offscreen, "min_projector_coverage": round(coverage, 4)}
 
 
 class RenderShot(Verb):

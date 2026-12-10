@@ -20,15 +20,62 @@ steps:
     rig_light:
       id: O1
       kind: overhead
-      position_cm: [0, 20, 320]
+      position_cm: [-110, 10, 300]
+      aim_cm: [0, 15]
       radius_cm: 4
       back: spherical
       bands: [D1]
       focus_blur_cm: 1.2
       slide: maps/basin.json
-      slide_center_cm: [0, 36]
-      slide_width_cm: 270
-      intensity: 0.8
+      slides:
+        west:
+          center: [-106.0, 44.0]
+          span_deg: 26
+        north:
+          center: [-91.0, 42.5]
+          span_deg: 16
+        east:
+          center: [-79.0, 40.5]
+          span_deg: 18
+        south:
+          center: [-91.5, 31.5]
+          span_deg: 20
+        basin:
+          center: [-94.0, 39.0]
+          span_deg: 36
+      show: west
+      throw_width_cm: 520
+      intensity: 0.0
+- do:
+    rig_light:
+      id: O2
+      kind: overhead
+      position_cm: [110, 10, 300]
+      aim_cm: [0, 15]
+      radius_cm: 4
+      back: spherical
+      bands: [D1]
+      focus_blur_cm: 1.2
+      slide: maps/basin.json
+      slides:
+        west:
+          center: [-106.0, 44.0]
+          span_deg: 26
+        north:
+          center: [-91.0, 42.5]
+          span_deg: 16
+        east:
+          center: [-79.0, 40.5]
+          span_deg: 18
+        south:
+          center: [-91.5, 31.5]
+          span_deg: 20
+        basin:
+          center: [-94.0, 39.0]
+          span_deg: 36
+      show: east
+      throw_width_cm: 520
+      intensity: 0.0
 - do:
     rig_light:
       id: W
@@ -62,7 +109,7 @@ steps:
       band: D1
       x_cm: 70
       y_cm: -95
-      lights: [K, O1, W]
+      lights: [K, O1, O2, W]
       opacity: 1.0
 - do:
     move_prop:
@@ -81,7 +128,7 @@ steps:
       band: D1
       x_cm: -70
       y_cm: -95
-      lights: [K, O1, W]
+      lights: [K, O1, O2, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l02, to: 1.0, start: s02.l02.start-1.2s, end: s02.l02.start}
@@ -102,7 +149,7 @@ steps:
       band: D1
       x_cm: 70
       y_cm: -95
-      lights: [K, O1, W]
+      lights: [K, O1, O2, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l03, to: 1.0, start: s02.l03.start-1.2s, end: s02.l03.start}
@@ -123,7 +170,7 @@ steps:
       band: D1
       x_cm: -70
       y_cm: -95
-      lights: [K, O1, W]
+      lights: [K, O1, O2, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l04, to: 1.0, start: s02.l04.start-1.2s, end: s02.l04.start}
@@ -144,7 +191,7 @@ steps:
       band: D1
       x_cm: 70
       y_cm: -95
-      lights: [K, O1, W]
+      lights: [K, O1, O2, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l05, to: 1.0, start: s02.l05.start-1.2s, end: s02.l05.start}
@@ -165,7 +212,7 @@ steps:
       band: D1
       x_cm: -70
       y_cm: -95
-      lights: [K, O1, W]
+      lights: [K, O1, O2, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l06, to: 1.0, start: s02.l06.start-1.2s, end: s02.l06.start}
@@ -186,7 +233,7 @@ steps:
       band: D1
       x_cm: 70
       y_cm: -95
-      lights: [K, O1, W]
+      lights: [K, O1, O2, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l07, to: 1.0, start: s02.l07.start-1.2s, end: s02.l07.start}
@@ -207,7 +254,7 @@ steps:
       band: D1
       x_cm: -70
       y_cm: -95
-      lights: [K, O1, W]
+      lights: [K, O1, O2, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l10, to: 1.0, start: s02.l10.start-1.2s, end: s02.l10.start}
@@ -226,7 +273,7 @@ steps:
       band: D1
       x_cm: -260
       y_cm: -58
-      lights: [K, O1, W]
+      lights: [K, O1, O2, W]
       opacity: 0.0
 - do:
     fade_prop: {id: turkeys, to: 1.0, start: s02.l04.start, end: s02.l04.start+0.5s}
@@ -241,8 +288,39 @@ steps:
 - do:
     fade_prop: {id: turkeys, to: 0.0, start: s02.l05.start-1.2s, end: s02.l05.start}
 - do:
+    move_light: {id: O1, move: intensity, to: 0.5, start: s02.l01.start-2.0s, end: s02.l01.start, easing: in_out}
+- do:
+    move_light: {id: O1, move: intensity, to: 0.0, start: s02.l03.start-1.2s, end: s02.l03.start, easing: in_out}
+- do:
+    move_light: {id: O2, move: intensity, to: 0.5, start: s02.l03.start-1.2s, end: s02.l03.start, easing: in_out}
+- do:
+    change_slide: {id: O1, show: north, start: s02.l05.start-1.5s}
+- do:
+    move_light: {id: O2, move: intensity, to: 0.0, start: s02.l05.start-1.2s, end: s02.l05.start, easing: in_out}
+- do:
+    move_light: {id: O1, move: intensity, to: 0.5, start: s02.l05.start-1.2s, end: s02.l05.start, easing: in_out}
+- do:
+    change_slide: {id: O2, show: south, start: s02.l06.start-1.5s}
+- do:
+    move_light: {id: O1, move: intensity, to: 0.0, start: s02.l06.start-1.2s, end: s02.l06.start, easing: in_out}
+- do:
+    move_light: {id: O2, move: intensity, to: 0.5, start: s02.l06.start-1.2s, end: s02.l06.start, easing: in_out}
+- do:
+    change_slide: {id: O1, show: basin, start: s02.l07.start-1.5s}
+- do:
+    move_light: {id: O2, move: intensity, to: 0.0, start: s02.l07.start-1.2s, end: s02.l07.start, easing: in_out}
+- do:
+    move_light: {id: O1, move: intensity, to: 0.5, start: s02.l07.start-1.2s, end: s02.l07.start, easing: in_out}
+- do:
+    change_slide: {id: O2, show: south, start: s02.l10.start-1.5s}
+- do:
+    move_light: {id: O1, move: intensity, to: 0.0, start: s02.l10.start-1.2s, end: s02.l10.start, easing: in_out}
+- do:
+    move_light: {id: O2, move: intensity, to: 0.5, start: s02.l10.start-1.2s, end: s02.l10.start, easing: in_out}
+- do:
     mark_slide:
       id: O1
+      slide: west
       rivers: []
       places: [idaho]
       color: '#1f5fff'
@@ -251,6 +329,7 @@ steps:
 - do:
     mark_slide:
       id: O1
+      slide: west
       rivers: [missouri]
       places: [rockies]
       color: '#1f5fff'
@@ -258,7 +337,8 @@ steps:
       end: s02.l03.start
 - do:
     mark_slide:
-      id: O1
+      id: O2
+      slide: east
       rivers: []
       places: [new_york]
       color: '#1f5fff'
@@ -266,7 +346,8 @@ steps:
       end: s02.l04.start
 - do:
     mark_slide:
-      id: O1
+      id: O2
+      slide: east
       rivers: [allegheny]
       places: [alleghenies]
       color: '#1f5fff'
@@ -275,6 +356,7 @@ steps:
 - do:
     mark_slide:
       id: O1
+      slide: north
       rivers: [mississippi]
       places: [minnesota]
       color: '#1f5fff'
@@ -282,7 +364,8 @@ steps:
       end: s02.l06.start
 - do:
     mark_slide:
-      id: O1
+      id: O2
+      slide: south
       rivers: [mississippi]
       places: [gulf]
       color: '#1f5fff'
@@ -291,6 +374,7 @@ steps:
 - do:
     mark_slide:
       id: O1
+      slide: basin
       rivers: all
       places: []
       color: '#1f5fff'
@@ -299,6 +383,7 @@ steps:
 - do:
     mark_slide:
       id: O1
+      slide: basin
       rivers: all
       places: []
       color: '#1f5fff'
@@ -307,6 +392,7 @@ steps:
 - do:
     mark_slide:
       id: O1
+      slide: basin
       rivers: all
       places: []
       color: '#1f5fff'
@@ -314,7 +400,8 @@ steps:
       end: s02.l10.start
 - do:
     mark_slide:
-      id: O1
+      id: O2
+      slide: south
       rivers: [mississippi]
       places: [gulf]
       color: '#1f5fff'

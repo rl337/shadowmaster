@@ -31,8 +31,8 @@
    "E": "Cool electric: small source, 300 cm, steady white-blue",
    "C": "Colored rig: gelled spot on a track, 250 cm, color and position animated",
    "W": "Back wash: large soft source, 350 cm, dim fill that keeps far layers as soft haze",
-   "O1": "Overhead projector 1: classroom acetate (the basin map); a focused rectangle where black ink blocks light and coloured marker passes its colour",
-   "O2": "Overhead projector 2: a second acetate (spare; for a second map, lettering or a cross-fade)",
+   "O1": "Overhead projector 1, stage left of the key lamp, aimed at screen centre: stylized map sheets (black ink blocks light, coloured marker passes its colour); its image keystones across the whole screen",
+   "O2": "Overhead projector 2, stage right: the same, mirrored; the two take turns so each new sheet dissolves in over the last",
    "F": "Front laser: audience side, draws on the screen, casts no shadows"
   }
  },
@@ -57,7 +57,7 @@
   {
    "scene": "s02",
    "title": "Headwaters",
-   "lightPlan": "K key flame on the near terrain; W big soft wash alone casts the far range (blurred, grey); O1 overhead projector throws the basin-map acetate and traces each named river or place in blue marker.",
+   "lightPlan": "K key flame, centred, on the near terrain; W big soft wash alone casts the far range (blurred, grey); overhead projectors O1 (stage left) and O2 (stage right) stand either side of K, each keystoned across the whole screen, and dissolve between stylized map sheets (cities as landmarks), each named river or place traced in blue marker on an overlay.",
    "parallax": "Lamp truck: the distant range at the screen barely moves and stays sharp, the mid range drifts, and the foreground foothill near the lamp sweeps past big and soft, like a camera move.",
    "props": [
     {
@@ -76,6 +76,7 @@
      "lights": [
       "K",
       "O1",
+      "O2",
       "W"
      ],
      "motion": "walk the ridge crest during the Alleghenies line, then fade"
@@ -87,6 +88,7 @@
      "lights": [
       "K",
       "O1",
+      "O2",
       "W"
      ],
      "motion": "fades in on s02.l01, drifts sideways, fades out for the next place"
@@ -98,6 +100,7 @@
      "lights": [
       "K",
       "O1",
+      "O2",
       "W"
      ],
      "motion": "fades in on s02.l02, drifts sideways, fades out for the next place"
@@ -109,6 +112,7 @@
      "lights": [
       "K",
       "O1",
+      "O2",
       "W"
      ],
      "motion": "fades in on s02.l03, drifts sideways, fades out for the next place"
@@ -120,6 +124,7 @@
      "lights": [
       "K",
       "O1",
+      "O2",
       "W"
      ],
      "motion": "fades in on s02.l04, drifts sideways, fades out for the next place"
@@ -131,6 +136,7 @@
      "lights": [
       "K",
       "O1",
+      "O2",
       "W"
      ],
      "motion": "fades in on s02.l05, drifts sideways, fades out for the next place"
@@ -142,6 +148,7 @@
      "lights": [
       "K",
       "O1",
+      "O2",
       "W"
      ],
      "motion": "fades in on s02.l06, drifts sideways, fades out for the next place"
@@ -153,6 +160,7 @@
      "lights": [
       "K",
       "O1",
+      "O2",
       "W"
      ],
      "motion": "fades in on s02.l07, drifts sideways, fades out for the next place"
@@ -164,6 +172,7 @@
      "lights": [
       "K",
       "O1",
+      "O2",
       "W"
      ],
      "motion": "fades in on s02.l10, drifts sideways, fades out for the next place"
@@ -173,7 +182,7 @@
   {
    "scene": "s03",
    "title": "The Tributaries",
-   "lightPlan": "K key flame on the near terrain; W big soft wash alone casts the far range (blurred, grey); O1 overhead projector throws the basin-map acetate and traces each named river or place in blue marker.",
+   "lightPlan": "K key flame, centred, on the near terrain; W big soft wash alone casts the far range (blurred, grey); overhead projectors O1 (stage left) and O2 (stage right) stand either side of K, each keystoned across the whole screen, and dissolve between stylized map sheets (cities as landmarks), each named river or place traced in blue marker on an overlay.",
    "parallax": "C jumps position per name, so each flashed landscape lands at a different scale and offset behind the map.",
    "props": [
     {
@@ -192,6 +201,7 @@
      "lights": [
       "K",
       "O1",
+      "O2",
       "W"
      ],
      "motion": "fades in on s03.l01, drifts sideways, fades out for the next place"
@@ -203,6 +213,7 @@
      "lights": [
       "K",
       "O1",
+      "O2",
       "W"
      ],
      "motion": "fades in on s03.l02, drifts sideways, fades out for the next place"
@@ -214,6 +225,7 @@
      "lights": [
       "K",
       "O1",
+      "O2",
       "W"
      ],
      "motion": "fades in on s03.l03, drifts sideways, fades out for the next place"
@@ -225,6 +237,7 @@
      "lights": [
       "K",
       "O1",
+      "O2",
       "W"
      ],
      "motion": "fades in on s03.l04, drifts sideways, fades out for the next place"
@@ -236,6 +249,7 @@
      "lights": [
       "K",
       "O1",
+      "O2",
       "W"
      ],
      "motion": "fades in on s03.l05, drifts sideways, fades out for the next place"
@@ -247,6 +261,7 @@
      "lights": [
       "K",
       "O1",
+      "O2",
       "W"
      ],
      "motion": "fades in on s03.l06, drifts sideways, fades out for the next place"
@@ -258,6 +273,7 @@
      "lights": [
       "K",
       "O1",
+      "O2",
       "W"
      ],
      "motion": "fades in on s03.l07, drifts sideways, fades out for the next place"
@@ -269,6 +285,7 @@
      "lights": [
       "K",
       "O1",
+      "O2",
       "W"
      ],
      "motion": "fades in on s03.l08, drifts sideways, fades out for the next place"
@@ -280,6 +297,7 @@
      "lights": [
       "K",
       "O1",
+      "O2",
       "W"
      ],
      "motion": "fades in on s03.l09, drifts sideways, fades out for the next place"
@@ -291,6 +309,7 @@
      "lights": [
       "K",
       "O1",
+      "O2",
       "W"
      ],
      "motion": "fades in on s03.l10, drifts sideways, fades out for the next place"
@@ -302,6 +321,7 @@
      "lights": [
       "K",
       "O1",
+      "O2",
       "W"
      ],
      "motion": "fades in on s03.l11, drifts sideways, fades out for the next place"
@@ -313,6 +333,7 @@
      "lights": [
       "K",
       "O1",
+      "O2",
       "W"
      ],
      "motion": "fades in on s03.l12, drifts sideways, fades out for the next place"
@@ -324,6 +345,7 @@
      "lights": [
       "K",
       "O1",
+      "O2",
       "W"
      ],
      "motion": "fades in on s03.l13, drifts sideways, fades out for the next place"
@@ -335,6 +357,7 @@
      "lights": [
       "K",
       "O1",
+      "O2",
       "W"
      ],
      "motion": "fades in on s03.l14, drifts sideways, fades out for the next place"
@@ -346,6 +369,7 @@
      "lights": [
       "K",
       "O1",
+      "O2",
       "W"
      ],
      "motion": "fades in on s03.l15, drifts sideways, fades out for the next place"
@@ -357,6 +381,7 @@
      "lights": [
       "K",
       "O1",
+      "O2",
       "W"
      ],
      "motion": "fades in on s03.l17, drifts sideways, fades out for the next place"

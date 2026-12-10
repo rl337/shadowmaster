@@ -36,22 +36,27 @@ through (opacity and dye tint), blurred at the edges by that lamp's penumbra.
 Passes add, so two coloured lamps make two coloured shadows. Flame lamps
 flicker from an explicit seed through the injected `NoiseSource`.
 
-Overhead projectors (O1, O2) throw a focused rectangle through an acetate
-slide (`render/acetate.py`): black ink blocks the light and transparent marker
-passes only its own colour, so a river traced in blue marker glows blue on the
-screen. Puppets in a projector's bands block it like any lamp. Props can fade
+Overhead projectors (O1, O2) throw an acetate sheet (`render/acetate.py`) from
+where they stand: each screen pixel is lit along the ray from the projector lens,
+so an off-centre projector keystones its image and lights its near side more.
+Sheets are rasterised once in their own space and sampled through the
+projector's geometry. Black ink blocks the light and transparent marker passes
+only its own colour, so a river traced in blue marker glows blue on the screen. Puppets in a projector's bands block it like any lamp. Props can fade
 (`fade_prop`), and set pieces marked `fullbleed` are checked by
 `inspect_edges` so their ends and bottoms never show.
 
 ## Geography sequence (scenes 02–03)
 
 `productions/the-river/geography.yaml` lists every place each narration line
-names, what the map acetate marks for it, and the terrain set piece shown.
+names, which stylized map sheet is up and what its overlay marks, and the
+terrain set piece shown.
 `tools/stage_geography.py` turns that into shot staging: each place's terrain
 fades in, drifts slowly sideways (alternating direction place to place) and
-cross-fades into the next, while O1 traces the named rivers in blue (in the
-tributary litany, earlier rivers stay traced in a lighter marker, so the basin
-fills in). Times are written relative to narration lines. The basin map in
+cross-fades into the next. Projectors O1 and O2 stand either side of the
+centred key lamp, both aimed at the screen centre and wide enough to fill it;
+they take turns, so each new sheet is loaded on the dark projector and
+dissolves in as the other fades, with the named rivers traced in blue (in the
+tributary litany, earlier rivers stay traced in a lighter marker). Times are written relative to narration lines. The basin map in
 `maps/basin.json` is hand traced and approximate, like a classroom sketch map.
 
 Measurements (`measure_shadow`, `measure_parallax`) rasterise the shadow at

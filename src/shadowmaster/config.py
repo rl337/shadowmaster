@@ -21,7 +21,7 @@ from .verbs.base import Verb, VerbRegistry
 
 VERBS = [
     plan.LoadProduction, plan.ValidatePlan, plan.ForkScene, plan.PlanDigest, plan.LockScene, plan.AttachSource,
-    stagecraft.DefineFigure, stagecraft.RigLight, stagecraft.MoveLight, stagecraft.PlaceProp, stagecraft.MoveProp, stagecraft.FadeProp, stagecraft.MarkSlide,
+    stagecraft.DefineFigure, stagecraft.RigLight, stagecraft.MoveLight, stagecraft.PlaceProp, stagecraft.MoveProp, stagecraft.FadeProp, stagecraft.MarkSlide, stagecraft.ChangeSlide,
     stagecraft.MeasureShadow, stagecraft.MeasureParallax,
     production_verbs.RenderFrame, production_verbs.CompileScore, production_verbs.RenderScene,
     production_verbs.RenderShot, production_verbs.ExportPlayback, production_verbs.CaptionScene, production_verbs.InspectEdges, production_verbs.InspectMap, production_verbs.ExplainGeometry,

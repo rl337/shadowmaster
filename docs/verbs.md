@@ -37,7 +37,8 @@ Time values are integer frames on the 24 kHz audio clock unless a key ends in `_
 | built | `attach_source` | line_id, source | Source every unsourced claim on a line. | claims |
 | built | `caption_scene` | scene_id, out | Plan narration captions (estimated timing until alignment) and write WebVTT + SRT. | cue_count, lines_in_order, overlaps, cues[] |
 | built | `fade_prop` | id, to, start, end, easing | Fade a prop's shadow in or out (opacity 0 to 1). | prop_id, keyframes |
-| built | `mark_slide` | id (overhead projector), rivers[] or all, places[], color, start, end | Lay a pre-traced overlay acetate (rivers and place rings in marker) on the projector from start to end. A sheet of plastic cannot animate, so a mark is on or off. | light_id, marks |
+| built | `mark_slide` | id (overhead projector), slide (sheet name; default the one on the glass at start), rivers[] or all, places[], color, start, end | Lay a pre-traced overlay acetate (rivers and place rings in marker) on the projector from start to end. A sheet of plastic cannot animate, so a mark is on or off. | light_id, marks |
+| built | `change_slide` | id (overhead projector), show (sheet name), start | Swap the sheet on the glass (stage it while the projector is dark). | light_id, sequence |
 | built | `inspect_edges` | scene_id or shot_id, every_s | Check no full-bleed set piece shows an end or bottom edge at any sampled time. | exposed_edges, checks, examples[] |
 | built | `inspect_map` | scene_id | Check every place a line names is traced on the acetate while it is spoken. | lines_naming_places, untraced_lines[] |
 | planned | `explain_frame`, `load_figure`, `sample_joint`, `archive_scene`, `restore_archive` | | Named by stories in `stories/pending.yaml`. | |
@@ -55,7 +56,13 @@ These follow the line's caption cue today and its aligned narration later, so st
 
 `scene-props.json` lists the stage's lamps; `rig_light` ids must come from it:
 K key flame, E cool electric, C coloured rig, W back wash, O1 and O2 overhead projectors, F front laser (milestone 2).
-`rig_light` takes `kind: overhead` with `slide`, `slide_center_cm`, `slide_width_cm`, and any lamp can take
+`rig_light` takes `kind: overhead` with `slide` (a map JSON), `slides: {name: {center: [lon, lat], span_deg}}`
+(the sheets in its tray, cut from that map), `show` (the sheet on the glass), `aim_cm: [x, y]` (where on the
+screen the projector points) and `throw_width_cm` (image width at the aim point). The image is projected
+from the projector's real position: off centre it keystones (larger and dimmer on the far side). Sheets are
+stylized: city dots and names as landmarks and rivers in ink, no outline, so they can be cropped hard.
+`inspect_map` reports lines whose traced features land off screen and each projector's screen coverage.
+Any lamp can take
 `top_cut: {y_cm, soft_cm, floor}` (a barn door that dims the beam above a height).
 
 ### Lamp sources and backs

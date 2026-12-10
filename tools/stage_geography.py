@@ -27,6 +27,12 @@ DRIFT_CM = 70         # each place drifts this far either side of centre
 LAND_Y = -95          # horizon baseline for terrain (cm from screen centre)
 BLUE = "#1f5fff"      # marker for the river or place being named
 FADED = "#7b98c8"     # earlier tributaries stay traced in a lighter marker (scene 03)
+PROJECTORS = ("O1", "O2")  # stage left and stage right of the key lamp
+OHP_X = (-110, 110)   # each overhead projector stands this far off centre ...
+OHP_Y, OHP_Z = 10, 300
+OHP_AIM = [0, 15]     # ... aimed at the middle of the screen, so its image keystones
+OHP_THROW = 520       # image width at the aim point: wide enough that both fill the whole screen
+OHP_LEVEL = 0.5
 FAR_Y = -50           # the far range sits higher, so it peeks over the near terrain
 FAR_DRIFT_CM = 25     # and drifts a third as far as the near terrain: parallax
 SCENES = ("s02", "s03")
@@ -42,7 +48,8 @@ def step(verb, **params):
 
 
 def main(root: Path) -> None:
-    geo = yaml.safe_load((root / "geography.yaml").read_text())["lines"]
+    geography = yaml.safe_load((root / "geography.yaml").read_text())
+    geo, slides = geography["lines"], geography["slides"]
     plan = json.loads((root / "shot-plan.json").read_text())
     props_doc = json.loads((root / "scene-props.json").read_text())
     staging_dir = root / "staging"
@@ -75,7 +82,7 @@ def main(root: Path) -> None:
             x0, x1 = -direction * DRIFT_CM, direction * DRIFT_CM
             opening = i == 0 and first == lines[0]
             choreography.append(step("place_prop", id=pid, figure=terrain, band="D1", x_cm=x0, y_cm=LAND_Y,
-                                     lights=["K", "O1", "W"], opacity=1.0 if opening else 0.0))
+                                     lights=["K", "O1", "O2", "W"], opacity=1.0 if opening else 0.0))
             if not opening:
                 choreography.append(step("fade_prop", id=pid, to=1.0, start=f"{first}.start-{FADE_S}s",
                                          end=f"{first}.start"))
@@ -91,7 +98,7 @@ def main(root: Path) -> None:
             lid = next(l for l in lines if (geo.get(l) or {}).get("places") == ["Allegheny Mountains"])
             choreography += [
                 step("place_prop", id="turkeys", figure="turkey", band="D1", x_cm=-260, y_cm=-58,
-                     lights=["K", "O1", "W"], opacity=0.0),
+                     lights=["K", "O1", "O2", "W"], opacity=0.0),
                 step("fade_prop", id="turkeys", to=1.0, start=f"{lid}.start", end=f"{lid}.start+0.5s"),
                 step("move_prop", id="turkeys", path=[[-260, -58], [260, -58]], start=f"{lid}.start",
                      end=f"{lid}.end+3s"),
@@ -108,33 +115,63 @@ def main(root: Path) -> None:
                  start=f"{lines[0]}.start-{FADE_S}s", end=f"{lines[-1]}.end+{FADE_S}s"),
         ]
         prop_ids.insert(0, "foothill")
-        # The acetate: the line being spoken is traced in blue; in the litany, earlier rivers stay lightly traced.
+        # Two overhead projectors either side of the key lamp take turns. Each run of lines on one sheet
+        # is a segment; the next sheet goes onto the dark projector and dissolves in as the other fades.
+        sheet_of, current = {}, None
+        for lid in lines:
+            current = ((geo.get(lid) or {}).get("map") or {}).get("slide", current)
+            sheet_of[lid] = current
+        runs = []  # [projector, sheet, first line]
+        for lid in lines:
+            if sheet_of[lid] and (not runs or runs[-1][1] != sheet_of[lid]):
+                runs.append([PROJECTORS[len(runs) % 2], sheet_of[lid], lid])
+        projector_of = {}
+        for i, (proj, sheet, first) in enumerate(runs):
+            for lid in lines[lines.index(first):]:
+                if i + 1 < len(runs) and lid == runs[i + 1][2]:
+                    break
+                projector_of[lid] = proj
+            if i == 0:
+                choreography.append(step("move_light", id=proj, move="intensity", to=OHP_LEVEL,
+                                         start=f"{first}.start-{FADE_S + 0.8}s", end=f"{first}.start", easing="in_out"))
+            else:
+                prev = runs[i - 1][0]
+                if i >= 2:  # swap the sheet while this projector is dark
+                    choreography.append(step("change_slide", id=proj, show=sheet, start=f"{first}.start-{FADE_S + 0.3}s"))
+                choreography += [
+                    step("move_light", id=prev, move="intensity", to=0.0, start=f"{first}.start-{FADE_S}s",
+                         end=f"{first}.start", easing="in_out"),
+                    step("move_light", id=proj, move="intensity", to=OHP_LEVEL, start=f"{first}.start-{FADE_S}s",
+                         end=f"{first}.start", easing="in_out"),
+                ]
+        first_sheet = {p: next((r[1] for r in runs if r[0] == p), runs[0][1]) for p in PROJECTORS}
+        # The overlay: the line being spoken is traced in blue; in the litany, earlier rivers stay lightly traced.
         for k, lid in enumerate(lines):
             m = geo.get(lid, {}).get("map") or {}
             if not m:
                 continue
             nxt = lines[k + 1] if k + 1 < len(lines) else None
             rivers = m.get("rivers") or []
-            choreography.append(step("mark_slide", id="O1", rivers=rivers, places=m.get("places") or [], color=BLUE,
-                                     start=f"{lid}.start", end=f"{nxt}.start" if nxt else None))
+            proj, sheet = projector_of[lid], sheet_of[lid]
+            choreography.append(step("mark_slide", id=proj, slide=sheet, rivers=rivers, places=m.get("places") or [],
+                                     color=BLUE, start=f"{lid}.start", end=f"{nxt}.start" if nxt else None))
             if scene == "s03" and rivers != "all" and rivers and nxt:
-                choreography.append(step("mark_slide", id="O1", rivers=rivers, color=FADED, start=f"{nxt}.start"))
+                choreography.append(step("mark_slide", id=proj, slide=sheet, rivers=rivers, color=FADED,
+                                         start=f"{nxt}.start"))
 
         for n, shot in enumerate(shots):
             steps = [
                 step("rig_light", id="K", kind="flame", position_cm=[0, 0, 300], radius_cm=3,
                      back="parabolic", reflector_radius_cm=18, focal_cm=4, flicker_seed=7, intensity=0.9,
                      bands=["D0", "D1", "D2", "D3"], top_cut={"y_cm": -50, "soft_cm": 45, "floor": 0.3}),
-                step("rig_light", id="O1", kind="overhead", position_cm=[0, 20, 320], radius_cm=4, back="spherical", bands=["D1"],
-                     focus_blur_cm=1.2,
-                     slide="maps/basin.json", slide_center_cm=[0, 36], slide_width_cm=270,
-                     intensity=0.0 if n == 0 else 0.8),
+                *[step("rig_light", id=proj, kind="overhead", position_cm=[x, OHP_Y, OHP_Z], aim_cm=OHP_AIM,
+                       radius_cm=4, back="spherical", bands=["D1"], focus_blur_cm=1.2, slide="maps/basin.json",
+                       slides=slides, show=first_sheet[proj], throw_width_cm=OHP_THROW, intensity=0.0)
+                  for proj, x in zip(PROJECTORS, OHP_X)],
                 # A big, dim, soft source close behind the far layer: its shadows are wide and pale.
                 step("rig_light", id="W", kind="wash", position_cm=[0, -40, 350], radius_cm=10, back="black",
                      intensity=0.8, bands=["D1", "D3"], top_cut={"y_cm": -20, "soft_cm": 35, "floor": 0.0}),
             ]
-            if n == 0:
-                steps.append(step("move_light", id="O1", move="intensity", to=0.8, start=0, end=36000, easing="in_out"))
             shot_props = list(prop_ids)
             steps += choreography
             header = (f"# {shot['id']} \"{shot['title']}\": generated by tools/stage_geography.py from geography.yaml.\n"
@@ -152,20 +189,23 @@ def main(root: Path) -> None:
                         "motion": "drifts slowly across the whole scene; cast only by the soft wash W, so it is "
                                   "big, blurred and grey behind the sharp black near terrain"})
         if scene == "s02":
-            keep.append({"id": "turkeys", "prop": "Turkeys", "band": "D1", "lights": ["K", "O1", "W"],
+            keep.append({"id": "turkeys", "prop": "Turkeys", "band": "D1", "lights": ["K", "O1", "O2", "W"],
                          "motion": "walk the ridge crest during the Alleghenies line, then fade"})
         for pid, terrain in new_props.items():
             first = pid.split("_")[1]
-            keep.append({"id": pid, "prop": f"Terrain: {terrain.replace('_', ' ')}", "band": "D1", "lights": ["K", "O1", "W"],
+            keep.append({"id": pid, "prop": f"Terrain: {terrain.replace('_', ' ')}", "band": "D1", "lights": ["K", "O1", "O2", "W"],
                          "motion": f"fades in on {scene}.{first}, drifts sideways, fades out for the next place"})
         sp["props"] = keep
-        sp["lightPlan"] = ("K key flame on the near terrain; W big soft wash alone casts the far range (blurred, grey); O1 overhead projector throws the basin-map acetate and traces "
-                           "each named river or place in blue marker.")
+        sp["lightPlan"] = ("K key flame, centred, on the near terrain; W big soft wash alone casts the far range "
+                           "(blurred, grey); overhead projectors O1 (stage left) and O2 (stage right) stand either side "
+                           "of K, each keystoned across the whole screen, and dissolve between stylized map sheets "
+                           "(cities as landmarks), each named river or place traced in blue marker on an overlay.")
     lights = props_doc["stage"]["lights"]
     lights.pop("O", None)
-    lights["O1"] = ("Overhead projector 1: classroom acetate (the basin map); a focused rectangle where black ink "
-                    "blocks light and coloured marker passes its colour")
-    lights["O2"] = "Overhead projector 2: a second acetate (spare; for a second map, lettering or a cross-fade)"
+    lights["O1"] = ("Overhead projector 1, stage left of the key lamp, aimed at screen centre: stylized map sheets "
+                    "(black ink blocks light, coloured marker passes its colour); its image keystones across the whole screen")
+    lights["O2"] = ("Overhead projector 2, stage right: the same, mirrored; the two take turns so each new sheet "
+                    "dissolves in over the last")
     f = lights.pop("F", None)
     if f:
         lights["F"] = f  # keep the front laser listed last

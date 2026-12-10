@@ -195,7 +195,8 @@ class Stage:
                   slide_edge_cm: float = 6.0, slide_vignette: float = 0.25,
                   color: str | None = None,
                   intensity: float | None = None, flicker_seed: int | None = None, bands=None,
-                  slide_doc: dict | None = None, slide_center_cm=(0.0, 0.0), slide_width_cm: float = 300.0,
+                  slide_doc: dict | None = None, slides: dict | None = None, show: str | None = None,
+                  throw_width_cm: float = 480.0, aim_cm=None,
                   top_cut: dict | None = None, **_) -> Light:
         if kind not in LIGHT_KINDS:
             raise PlanError(f"unknown light kind {kind}")
@@ -216,16 +217,18 @@ class Stage:
         for b in bands:
             if b not in self.bands:
                 raise PlanError(f"light {id}: unknown band {b}")
+        ax, ay = (aim_cm[0] - x, aim_cm[1] - y) if aim_cm is not None else (0.0, 0.0)
         tracks = {
-            "x": Track(x), "y": Track(y), "z": Track(z), "aim_x": Track(0.0), "aim_y": Track(0.0),
+            "x": Track(x), "y": Track(y), "z": Track(z), "aim_x": Track(float(ax)), "aim_y": Track(float(ay)),
             "intensity": Track(default_intensity if intensity is None else intensity),
         }
         slide = None
         if slide_doc is not None:
-            from .render.acetate import Slide
+            from .render.acetate import build_tray
 
-            slide = Slide(slide_doc, tuple(slide_center_cm), float(slide_width_cm), float(focus_blur_cm),
-                          float(slide_edge_cm), float(slide_vignette))
+            slide = build_tray(slide_doc, slides, show, throw_width_cm=float(throw_width_cm),
+                               focus_cm=float(focus_blur_cm), edge_cm=float(slide_edge_cm),
+                               vignette=float(slide_vignette))
         light = Light(id, kind, _hex(color or default_color), float(radius_cm), bands,
                       (flicker_seed if flicker_seed is not None else 1) if flickers else None, tracks, slide,
                       dict(top_cut) if top_cut else None, back, float(reflector_radius_cm), float(reflectivity),
@@ -284,16 +287,28 @@ class Stage:
         return prop
 
     def mark_slide(self, id: str, color: str = "#1f5fff", rivers=None, places=None, start: int = 0,
-                   end: int | None = None, **_) -> Light:
-        """Lay an overlay acetate with these rivers/places already traced in marker (on at start, off at end)."""
+                   end: int | None = None, slide: str | None = None, **_) -> Light:
+        """Lay an overlay sheet with these rivers/places already traced in marker (on at start, off at end).
+        It sits on ``slide`` (default: the sheet on the glass at ``start``)."""
         from .render.acetate import Mark
 
         light = self._light(id)
-        if light.slide is None:
+        tray = light.slide
+        if tray is None:
             raise PlanError(f"light {id} has no slide to mark")
-        mark = Mark(light.slide.rivers(rivers), light.slide.places(places), _hex(color), int(start),
-                    None if end is None else int(end))
-        light.slide.marks.append(mark)
+        sheet = slide or tray.showing(int(start)).name
+        if sheet not in tray.sheets:
+            raise PlanError(f"light {id} has no slide {sheet}")
+        tray.marks.append(Mark(sheet, tray.rivers(rivers), tray.places(places), _hex(color), int(start),
+                               None if end is None else int(end)))
+        return light
+
+    def change_slide(self, id: str, show: str, start: int = 0, **_) -> Light:
+        """Swap the sheet on a projector's glass at ``start``."""
+        light = self._light(id)
+        if light.slide is None:
+            raise PlanError(f"light {id} is not an overhead projector")
+        light.slide.show(show, int(start))
         return light
 
     def _light(self, id: str) -> Light:
