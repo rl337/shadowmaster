@@ -24,7 +24,7 @@ VERBS = [
     stagecraft.DefineFigure, stagecraft.RigLight, stagecraft.MoveLight, stagecraft.PlaceProp, stagecraft.MoveProp,
     stagecraft.MeasureShadow, stagecraft.MeasureParallax,
     production_verbs.RenderFrame, production_verbs.CompileScore, production_verbs.RenderScene,
-    production_verbs.RenderShot, production_verbs.ExportPlayback, production_verbs.ExplainGeometry,
+    production_verbs.RenderShot, production_verbs.ExportPlayback, production_verbs.CaptionScene, production_verbs.ExplainGeometry,
 ]
 
 

@@ -35,6 +35,9 @@ Time values are integer frames on the 24 kHz audio clock unless a key ends in `_
 | built | `plan_digest` | scene_id | Content digest of one scene's plan. | digest |
 | built | `lock_scene` | scene_id | Lock a scene; refuses while a claim lacks a source. | locked, unsourced_lines[] |
 | built | `attach_source` | line_id, source | Source every unsourced claim on a line. | claims |
+| built | `caption_scene` | scene_id, out | Plan narration captions (estimated timing until alignment) and write WebVTT + SRT. | cue_count, lines_in_order, overlaps, cues[] |
 | planned | `explain_frame`, `load_figure`, `sample_joint`, `archive_scene`, `restore_archive` | | Named by stories in `stories/pending.yaml`. | |
+
+`render_scene` takes `captions: off | track | burn` (default `track`: a toggleable mov_text caption track plus `.srt`/`.vtt` sidecars; `burn` also draws them into the picture).
 
 `rig_light`, `move_light`, `place_prop` and `move_prop` accept `scene:` to write the step into every shot of a scene (that is how a fork is re-staged). Shot staging files under `productions/<id>/staging/` are lists of these same four verbs. Run `shadowmaster verbs` for the live list.

@@ -42,11 +42,18 @@ class VideoEncoder:
             w.setframerate(SAMPLE_RATE)
             w.writeframes(np.asarray(pcm, dtype="<i2").tobytes())
 
-    def mux_master(self, frames_dir: Path, wav: Path, out: Path) -> None:
+    def mux_master(self, frames_dir: Path, wav: Path, out: Path, subtitles: Path | None = None) -> None:
+        """H.264 picture, ALAC sound and, optionally, a closed-caption track (mov_text) players can toggle."""
         out.parent.mkdir(parents=True, exist_ok=True)
-        self._run(["-framerate", str(FPS), "-i", str(frames_dir / "%06d.png"), "-i", str(wav),
-                   "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "12", "-preset", "medium",
-                   "-pix_fmt", "yuv420p", "-c:a", "alac", str(out)])
+        argv = ["-framerate", str(FPS), "-i", str(frames_dir / "%06d.png"), "-i", str(wav)]
+        if subtitles is not None:
+            argv += ["-i", str(subtitles)]
+        argv += ["-map", "0:v", "-map", "1:a"]
+        if subtitles is not None:
+            argv += ["-map", "2:s", "-c:s", "mov_text", "-metadata:s:s:0", "language=eng",
+                     "-disposition:s:0", "default"]
+        argv += ["-c:v", "libx264", "-crf", "12", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "alac", str(out)]
+        self._run(argv)
 
     def decoded_audio_sha256(self, video: Path) -> str:
         pcm = video.with_suffix(".decoded.s16le")
@@ -67,10 +74,15 @@ class VideoEncoder:
     def playback_copy(self, source: Path, out: Path, codec: str = "aac") -> None:
         if codec != "aac":
             raise ShadowmasterError(f"unsupported playback codec {codec}")
-        self._run(["-i", str(source), "-map", "0:v", "-map", "0:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
-                   "-movflags", "+faststart", str(out)])
+        self._run(["-i", str(source), "-map", "0:v", "-map", "0:a", "-map", "0:s?", "-c:v", "copy", "-c:a", "aac",
+                   "-b:a", "192k", "-c:s", "copy", "-movflags", "+faststart", str(out)])
 
     def audio_codec(self, video: Path) -> str:
         result = self.runner.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries",
                                   "stream=codec_name", "-of", "default=nw=1:nk=1", str(video)])
         return result.stdout.strip()
+
+    def subtitle_codecs(self, video: Path) -> list[str]:
+        result = self.runner.run(["ffprobe", "-v", "error", "-select_streams", "s", "-show_entries",
+                                  "stream=codec_name", "-of", "default=nw=1:nk=1", str(video)])
+        return [c for c in result.stdout.split() if c]

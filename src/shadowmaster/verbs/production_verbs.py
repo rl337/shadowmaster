@@ -8,6 +8,7 @@ import shutil
 import numpy as np
 
 from .. import optics
+from ..captions import CaptionOverlay, plan_cues, to_srt, to_webvtt
 from ..errors import VerbError
 from ..render.raster import FrameRenderer, RenderProfile
 from ..render.video import VideoEncoder
@@ -85,14 +86,21 @@ class RenderScene(Verb):
             pcm[:n] = track.pcm[:n]
         return Soundtrack(pcm, total)
 
-    def render_shots(self, session: Session, shots, frames_dir, overrides=None) -> tuple[int, str]:
+    def render_shots(self, session: Session, shots, frames_dir, overrides=None, burn=None) -> tuple[int, str]:
+        """Render shots back to back. ``burn`` is a list of scene-time cues to draw into the picture."""
         production = session.require_production()
         digest = hashlib.sha256()
         index = 0
+        overlay = None
         for shot in shots:
             stage = self.stager.stage(production, session.figures, shot, overrides)
             for f in range(shot.duration_samples // SAMPLES_PER_FRAME):
                 image = self.renderer.render(stage, f * SAMPLES_PER_FRAME)
+                if burn:
+                    cue = CaptionOverlay.active(burn, index * SAMPLES_PER_FRAME)
+                    if cue is not None:
+                        overlay = overlay or CaptionOverlay(image.shape[1], image.shape[0])
+                        image = overlay.draw(image, cue.text)
                 digest.update(image.tobytes())
                 self.encoder.write_frame(frames_dir / f"{index:06d}.png", image)
                 index += 1
@@ -108,18 +116,58 @@ class RenderScene(Verb):
         frames_dir = out.with_suffix(".frames")
         shutil.rmtree(frames_dir, ignore_errors=True)
         frames_dir.mkdir(parents=True)
-        count, frames_sha = self.render_shots(session, shots, frames_dir, params.get("overrides"))
+        mode = params.get("captions", "track")
+        if mode not in ("off", "track", "burn"):
+            raise VerbError(f"captions must be off, track or burn, not {mode}")
+        cues = plan_cues(production, scene_id) if mode != "off" else []
+        count, frames_sha = self.render_shots(session, shots, frames_dir, params.get("overrides"),
+                                              burn=cues if mode == "burn" else None)
         total = count * SAMPLES_PER_FRAME
         track = self._soundtrack(session, scene_id, None, total)
         wav = out.with_suffix(".wav")
         self.encoder.write_wav(wav, track.pcm)
-        self.encoder.mux_master(frames_dir, wav, out)
+        srt = None
+        if cues:
+            srt = out.with_suffix(".srt")
+            srt.write_text(to_srt(cues))
+            out.with_suffix(".vtt").write_text(to_webvtt(cues, ESTIMATED_NOTE))
+        self.encoder.mux_master(frames_dir, wav, out, subtitles=srt)
         if not params.get("keep_frames", False):
             shutil.rmtree(frames_dir)
         audio_sha = self.encoder.decoded_audio_sha256(out)
         return {"path": str(out), "shots": [s.id for s in shots], "video_frames": count, "fps": FPS,
                 "duration_s": count / FPS, "frames_sha256": frames_sha, "audio_sha256": audio_sha,
-                "profile": self.profile.name}
+                "profile": self.profile.name, "captions": mode, "caption_cues": len(cues),
+                "subtitle_tracks": self.encoder.subtitle_codecs(out) if cues else []}
+
+
+ESTIMATED_NOTE = ("Timing is estimated: each shot's narration lines are spread across the shot by word count "
+                  "until the narration audio is aligned.")
+
+
+class CaptionScene(Verb):
+    name = "caption_scene"
+    summary = "Plan closed captions for a scene's narration and write WebVTT and SRT files."
+
+    def run(self, session: Session, params: dict) -> dict:
+        production = session.require_production()
+        scene_id = params["scene_id"]
+        cues = plan_cues(production, scene_id)
+        out = session.output(params.get("out", f"build/{scene_id}.vtt"))
+        out.write_text(to_webvtt(cues, ESTIMATED_NOTE))
+        out.with_suffix(".srt").write_text(to_srt(cues))
+        expected = [lid for shot in production.shots_in(scene_id) for lid in shot.line_ids]
+        overlaps = sum(1 for a, b in zip(cues, cues[1:]) if b.start < a.end)
+        return {
+            "path": str(out), "cue_count": len(cues),
+            "lines_in_order": [c.line_id for c in cues] == expected,
+            "all_lines_covered": set(expected) <= {c.line_id for c in cues},
+            "overlaps": overlaps,
+            "shortest_cue_s": round(min((c.end - c.start) for c in cues) / SAMPLE_RATE, 3) if cues else 0,
+            "text_available": sum(1 for c in cues if not c.text.startswith("[")),
+            "estimated": True,
+            "cues": [{"line_id": c.line_id, "start": c.start, "end": c.end} for c in cues],
+        }
 
 
 class RenderShot(Verb):
@@ -165,6 +213,7 @@ class ExportPlayback(Verb):
                                         if source.is_relative_to(session.workspace) else "build/playback.mp4"))
         self.encoder.playback_copy(source, out, params.get("codec", "aac"))
         return {"path": str(out), "codec": self.encoder.audio_codec(out),
+                "subtitle_tracks": self.encoder.subtitle_codecs(out),
                 "video_stream_matches_master":
                     self.encoder.video_stream_sha256(out) == self.encoder.video_stream_sha256(source)}
 

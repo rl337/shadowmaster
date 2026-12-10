@@ -61,6 +61,7 @@ shadowmaster run headwaters.yaml --workspace build/ws --profile laptop
 Milestone 1 in progress. Built: plan loading and validation, figures with
 joints and dyed hide, lamp rigs with camera moves and seeded flame flicker,
 band-limited multi-lamp shadow rendering with penumbra, measurement verbs,
-submediant scoring, scene masters and browser copies, scene forks and source
+submediant scoring, scene masters and browser copies with closed captions
+(estimated timing until the narration audio is aligned), scene forks and source
 locking. Next: rod physics, the laser layer (basin map), narration alignment
 and sync inspection, render estimates and archives.

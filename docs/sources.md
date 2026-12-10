@@ -23,7 +23,8 @@ lines by id.
 To work with the text locally, put a cleaned copy at
 `productions/the-river/local/narration.json` (same shape as the index, with a
 `text` on each line). That folder is git-ignored and the loader attaches the
-text when it is there. A test (`tests/test_wiring.py`) fails if line text is
+text when it is there. Without it, captions show line ids (`[s02.l03]`) so timing
+can still be reviewed. A test (`tests/test_wiring.py`) fails if line text is
 ever added to the committed index.
 
 Rewritten scenes will carry their own text plus a `claims` list with sources on
