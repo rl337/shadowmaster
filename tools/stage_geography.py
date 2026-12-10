@@ -157,9 +157,13 @@ def main(root: Path) -> None:
                                      color=BLUE, start=f"{lid}.start", end=f"{nxt}.start" if nxt else None))
             if scene == "s03" and rivers != "all" and rivers and nxt:
                 # The lighter overlay stays with its map sheet, whichever projector the sheet goes on next.
-                for other in PROJECTORS:
-                    choreography.append(step("mark_slide", id=other, slide=sheet, rivers=rivers, color=FADED,
-                                             start=f"{nxt}.start"))
+                # A river named again later is lifted off the lighter overlay while it is traced in blue.
+                for river in rivers:
+                    again = next((l for l in lines[k + 1:] if river in (((geo.get(l) or {}).get("map") or {})
+                                                                        .get("rivers") or [])), None)
+                    for other in PROJECTORS:
+                        choreography.append(step("mark_slide", id=other, slide=sheet, rivers=[river], color=FADED,
+                                                 start=f"{nxt}.start", end=f"{again}.start" if again else None))
 
         for n, shot in enumerate(shots):
             steps = [

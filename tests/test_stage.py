@@ -78,3 +78,16 @@ def test_litany_traces_follow_their_sheet_to_either_projector(tmp_path):
         if m and m.get("color") == "#7b98c8":
             faded.setdefault((m["slide"], tuple(m["rivers"])), set()).add(m["id"])
     assert faded and all(ids == {"O1", "O2"} for ids in faded.values())
+
+
+def test_a_river_named_again_is_never_traced_twice_at_once(tmp_path):
+    reg = registry(PreviewConfig)
+    session = Session(tmp_path, [REPO])
+    reg.call(session, "load_production", {"path": "productions/the-river"})
+    reg.call(session, "render_frame", {"shot_id": "s03.sh03", "frame": 0})
+    for light in ("O1", "O2"):
+        tray = session.stage.lights[light].slide
+        times = sorted({m.start for m in tray.marks} | {m.end for m in tray.marks if m.end is not None})
+        for t in times:
+            seen = [r for m in tray.active_marks(t) for r in m.rivers]
+            assert len(seen) == len(set(seen)), (light, t)
