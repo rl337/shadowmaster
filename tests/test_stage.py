@@ -125,3 +125,18 @@ def test_terrain_shadow_is_lit_only_by_the_fill(tmp_path):
     for p in terrain:
         lit_by = {l for l in stage.lights if stage.casts(p, stage.lights[l])}
         assert lit_by == {"K", "W"}
+
+
+def test_scenes_drift_in_alternating_directions(tmp_path):
+    """Every set piece in a scene drifts the same way; the next scene drifts back the other way."""
+    reg = registry(PreviewConfig)
+    session = Session(tmp_path, [REPO])
+    reg.call(session, "load_production", {"path": "productions/the-river"})
+    signs = {}
+    for scene in ("s02", "s03"):
+        for step in session.production.shots[f"{scene}.sh01"].staging:
+            move = step["do"].get("move_prop")
+            if move and len(move["path"]) == 2:
+                (x0, _), (x1, _) = move["path"]
+                signs.setdefault(scene, set()).add((x1 > x0) - (x1 < x0))
+    assert signs["s02"] == {1} and signs["s03"] == {-1}

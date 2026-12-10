@@ -1,7 +1,7 @@
 """Write shot staging for scenes 02-03 from productions/the-river/geography.yaml.
 
 Each narration line that names a place gets a wide terrain set piece that
-fades in, drifts slowly sideways (alternating direction from line to line) and
+fades in, drifts slowly sideways (one way for a whole scene, the other way in the next) and
 fades out as the next place fades in. An overhead projector throws the
 classroom basin-map acetate over the scene and traces the named rivers and
 places in blue marker. Behind the terrain, a far range sits near the big, dim
@@ -108,9 +108,11 @@ def main(root: Path) -> None:
     props_doc = json.loads((root / "scene-props.json").read_text())
     staging_dir = root / "staging"
 
-    for scene in SCENES:
+    for n_scene, scene in enumerate(SCENES):
         shots = [s for s in plan["shots"] if s["scene"] == scene]
         lines = [lid for s in shots for lid in s["lineIds"]]
+        # The whole scene drifts one way; the next scene drifts back the other way.
+        direction = 1 if n_scene % 2 == 0 else -1
         # Which terrain owns each line (a line naming no place keeps the one before).
         owner, current = {}, None
         for lid in lines:
@@ -132,7 +134,6 @@ def main(root: Path) -> None:
         # narration-relative times, so drift, fades and marker strokes run on across shot boundaries.
         choreography, prop_ids = [], []
         for i, (pid, terrain, first, last) in enumerate(segments):
-            direction = -1 if i % 2 == 0 else 1            # first place drifts right to left, the next left to right
             opening = i == 0 and first == lines[0]
             window = dict(start=f"{first}.start-{FADE_S}s", end=f"{last}.end+{FADE_S}s")
             nxt = segments[i + 1][2] if i + 1 < len(segments) else None
@@ -166,10 +167,10 @@ def main(root: Path) -> None:
         if scene == "s02":
             lid = next(l for l in lines if (geo.get(l) or {}).get("places") == ["Allegheny Mountains"])
             choreography += [
-                step("place_prop", id="turkeys", figure="turkey", band=FG_BAND, x_cm=at(-260, FG_D),
+                step("place_prop", id="turkeys", figure="turkey", band=FG_BAND, x_cm=at(-direction * 260, FG_D),
                      y_cm=at(GROUND_Y + 4 * FG_SIZE, FG_D), scale=round(FG_SCALE, 4), lights=FG_LIGHTS, opacity=0.0),
                 step("fade_prop", id="turkeys", to=1.0, start=f"{lid}.start", end=f"{lid}.start+0.5s"),
-                step("move_prop", id="turkeys", path=[[at(-260, FG_D), at(GROUND_Y + 4 * FG_SIZE, FG_D)], [at(260, FG_D), at(GROUND_Y + 4 * FG_SIZE, FG_D)]], start=f"{lid}.start",
+                step("move_prop", id="turkeys", path=[[at(-direction * 260, FG_D), at(GROUND_Y + 4 * FG_SIZE, FG_D)], [at(direction * 260, FG_D), at(GROUND_Y + 4 * FG_SIZE, FG_D)]], start=f"{lid}.start",
                      end=f"{lid}.end+3s"),
             ]
             nxt = lines[lines.index(lid) + 1]
@@ -178,9 +179,9 @@ def main(root: Path) -> None:
             prop_ids.append("turkeys")
         # Background layer: one far range for the whole scene, cast only by the soft wash.
         choreography[:0] = [
-            step("place_prop", id="foothill", figure="foothill_ridge", band=FAR_BAND, x_cm=far(FAR_DRIFT_CM),
+            step("place_prop", id="foothill", figure="foothill_ridge", band=FAR_BAND, x_cm=far(-direction * FAR_DRIFT_CM),
                  y_cm=far(FAR_Y), scale=round(FAR_SCALE, 4), lights=["W"]),
-            step("move_prop", id="foothill", path=[[far(FAR_DRIFT_CM), far(FAR_Y)], [far(-FAR_DRIFT_CM), far(FAR_Y)]],
+            step("move_prop", id="foothill", path=[[far(-direction * FAR_DRIFT_CM), far(FAR_Y)], [far(direction * FAR_DRIFT_CM), far(FAR_Y)]],
                  start=f"{lines[0]}.start-{FADE_S}s", end=f"{lines[-1]}.end+{FADE_S}s"),
         ]
         prop_ids.insert(0, "foothill")

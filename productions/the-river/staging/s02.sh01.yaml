@@ -105,7 +105,7 @@ steps:
       id: foothill
       figure: foothill_ridge
       band: D7
-      x_cm: 12.96
+      x_cm: -12.96
       y_cm: -19.66
       scale: 0.525
       lights: [W]
@@ -113,8 +113,8 @@ steps:
     move_prop:
       id: foothill
       path:
-      - [12.96, -19.66]
       - [-12.96, -19.66]
+      - [12.96, -19.66]
       start: s02.l01.start-1.2s
       end: s02.l10.end+1.2s
 - do:
@@ -122,7 +122,7 @@ steps:
       id: land_l01
       figure: idaho_sawtooth
       band: D6
-      x_cm: 33.6
+      x_cm: -33.6
       y_cm: -45.6
       scale: 0.4966
       lights: [K, W]
@@ -131,8 +131,8 @@ steps:
     move_prop:
       id: land_l01
       path:
-      - [33.6, -45.6]
       - [-33.6, -45.6]
+      - [33.6, -45.6]
       start: s02.l01.start-1.2s
       end: s02.l01.end+1.2s
 - do:
@@ -142,7 +142,7 @@ steps:
       id: land_l01_pine0
       figure: pine
       band: D5
-      x_cm: -22.4
+      x_cm: -145.6
       y_cm: -56.0
       scale: 0.6048
       lights: [K, W, E]
@@ -151,8 +151,8 @@ steps:
     move_prop:
       id: land_l01_pine0
       path:
-      - [-22.4, -56.0]
       - [-145.6, -56.0]
+      - [-22.4, -56.0]
       start: s02.l01.start-1.2s
       end: s02.l01.end+1.2s
 - do:
@@ -162,7 +162,7 @@ steps:
       id: land_l01_pine1
       figure: pine
       band: D5
-      x_cm: 2.8
+      x_cm: -120.4
       y_cm: -56.0
       scale: 0.6048
       lights: [K, W, E]
@@ -171,8 +171,8 @@ steps:
     move_prop:
       id: land_l01_pine1
       path:
-      - [2.8, -56.0]
       - [-120.4, -56.0]
+      - [2.8, -56.0]
       start: s02.l01.start-1.2s
       end: s02.l01.end+1.2s
 - do:
@@ -182,7 +182,7 @@ steps:
       id: land_l01_deer2
       figure: deer
       band: D5
-      x_cm: 75.6
+      x_cm: -47.6
       y_cm: -56.0
       scale: 1.008
       lights: [K, W, E]
@@ -191,8 +191,8 @@ steps:
     move_prop:
       id: land_l01_deer2
       path:
-      - [75.6, -56.0]
       - [-47.6, -56.0]
+      - [75.6, -56.0]
       start: s02.l01.start-1.2s
       end: s02.l01.end+1.2s
 - do:
@@ -202,7 +202,7 @@ steps:
       id: land_l01_pine3
       figure: pine
       band: D5
-      x_cm: 145.6
+      x_cm: 22.4
       y_cm: -56.0
       scale: 0.6048
       lights: [K, W, E]
@@ -211,8 +211,8 @@ steps:
     move_prop:
       id: land_l01_pine3
       path:
-      - [145.6, -56.0]
       - [22.4, -56.0]
+      - [145.6, -56.0]
       start: s02.l01.start-1.2s
       end: s02.l01.end+1.2s
 - do:
@@ -341,7 +341,7 @@ steps:
       id: land_l03
       figure: new_york_hills
       band: D6
-      x_cm: 33.6
+      x_cm: -33.6
       y_cm: -45.6
       scale: 0.4966
       lights: [K, W]
@@ -352,8 +352,8 @@ steps:
     move_prop:
       id: land_l03
       path:
-      - [33.6, -45.6]
       - [-33.6, -45.6]
+      - [33.6, -45.6]
       start: s02.l03.start-1.2s
       end: s02.l03.end+1.2s
 - do:
@@ -363,7 +363,7 @@ steps:
       id: land_l03_fence0
       figure: fence
       band: D5
-      x_cm: -5.6
+      x_cm: -128.8
       y_cm: -56.0
       scale: 1.008
       lights: [K, W, E]
@@ -374,8 +374,8 @@ steps:
     move_prop:
       id: land_l03_fence0
       path:
-      - [-5.6, -56.0]
       - [-128.8, -56.0]
+      - [-5.6, -56.0]
       start: s02.l03.start-1.2s
       end: s02.l03.end+1.2s
 - do:
@@ -385,7 +385,7 @@ steps:
       id: land_l03_cow1
       figure: cow
       band: D5
-      x_cm: 39.2
+      x_cm: -84.0
       y_cm: -56.0
       scale: 1.008
       lights: [K, W, E]
@@ -396,8 +396,8 @@ steps:
     move_prop:
       id: land_l03_cow1
       path:
-      - [39.2, -56.0]
       - [-84.0, -56.0]
+      - [39.2, -56.0]
       start: s02.l03.start-1.2s
       end: s02.l03.end+1.2s
 - do:
@@ -407,7 +407,7 @@ steps:
       id: land_l03_barn2
       figure: barn
       band: D5
-      x_cm: 100.8
+      x_cm: -22.4
       y_cm: -56.0
       scale: 0.8568
       lights: [K, W, E]
@@ -418,8 +418,8 @@ steps:
     move_prop:
       id: land_l03_barn2
       path:
-      - [100.8, -56.0]
       - [-22.4, -56.0]
+      - [100.8, -56.0]
       start: s02.l03.start-1.2s
       end: s02.l03.end+1.2s
 - do:
@@ -429,7 +429,7 @@ steps:
       id: land_l03_fence3
       figure: fence
       band: D5
-      x_cm: 154.0
+      x_cm: 30.8
       y_cm: -56.0
       scale: 1.008
       lights: [K, W, E]
@@ -440,8 +440,8 @@ steps:
     move_prop:
       id: land_l03_fence3
       path:
-      - [154.0, -56.0]
       - [30.8, -56.0]
+      - [154.0, -56.0]
       start: s02.l03.start-1.2s
       end: s02.l03.end+1.2s
 - do:
@@ -561,7 +561,7 @@ steps:
       id: land_l05
       figure: minnesota_pines
       band: D6
-      x_cm: 33.6
+      x_cm: -33.6
       y_cm: -45.6
       scale: 0.4966
       lights: [K, W]
@@ -572,8 +572,8 @@ steps:
     move_prop:
       id: land_l05
       path:
-      - [33.6, -45.6]
       - [-33.6, -45.6]
+      - [33.6, -45.6]
       start: s02.l05.start-1.2s
       end: s02.l05.end+1.2s
 - do:
@@ -583,7 +583,7 @@ steps:
       id: land_l05_pine0
       figure: pine
       band: D5
-      x_cm: -30.8
+      x_cm: -154.0
       y_cm: -56.0
       scale: 0.6048
       lights: [K, W, E]
@@ -594,8 +594,8 @@ steps:
     move_prop:
       id: land_l05_pine0
       path:
-      - [-30.8, -56.0]
       - [-154.0, -56.0]
+      - [-30.8, -56.0]
       start: s02.l05.start-1.2s
       end: s02.l05.end+1.2s
 - do:
@@ -605,7 +605,7 @@ steps:
       id: land_l05_pine1
       figure: pine
       band: D5
-      x_cm: -5.6
+      x_cm: -128.8
       y_cm: -56.0
       scale: 0.6048
       lights: [K, W, E]
@@ -616,8 +616,8 @@ steps:
     move_prop:
       id: land_l05_pine1
       path:
-      - [-5.6, -56.0]
       - [-128.8, -56.0]
+      - [-5.6, -56.0]
       start: s02.l05.start-1.2s
       end: s02.l05.end+1.2s
 - do:
@@ -627,7 +627,7 @@ steps:
       id: land_l05_deer2
       figure: deer
       band: D5
-      x_cm: 50.4
+      x_cm: -72.8
       y_cm: -56.0
       scale: 1.008
       lights: [K, W, E]
@@ -638,8 +638,8 @@ steps:
     move_prop:
       id: land_l05_deer2
       path:
-      - [50.4, -56.0]
       - [-72.8, -56.0]
+      - [50.4, -56.0]
       start: s02.l05.start-1.2s
       end: s02.l05.end+1.2s
 - do:
@@ -649,7 +649,7 @@ steps:
       id: land_l05_pine3
       figure: pine
       band: D5
-      x_cm: 120.4
+      x_cm: -2.8
       y_cm: -56.0
       scale: 0.6048
       lights: [K, W, E]
@@ -660,8 +660,8 @@ steps:
     move_prop:
       id: land_l05_pine3
       path:
-      - [120.4, -56.0]
       - [-2.8, -56.0]
+      - [120.4, -56.0]
       start: s02.l05.start-1.2s
       end: s02.l05.end+1.2s
 - do:
@@ -671,7 +671,7 @@ steps:
       id: land_l05_pine4
       figure: pine
       band: D5
-      x_cm: 145.6
+      x_cm: 22.4
       y_cm: -56.0
       scale: 0.6048
       lights: [K, W, E]
@@ -682,8 +682,8 @@ steps:
     move_prop:
       id: land_l05_pine4
       path:
-      - [145.6, -56.0]
       - [22.4, -56.0]
+      - [145.6, -56.0]
       start: s02.l05.start-1.2s
       end: s02.l05.end+1.2s
 - do:
@@ -825,7 +825,7 @@ steps:
       id: land_l07
       figure: streams_wide
       band: D6
-      x_cm: 33.6
+      x_cm: -33.6
       y_cm: -45.6
       scale: 0.4966
       lights: [K, W]
@@ -836,8 +836,8 @@ steps:
     move_prop:
       id: land_l07
       path:
-      - [33.6, -45.6]
       - [-33.6, -45.6]
+      - [33.6, -45.6]
       start: s02.l07.start-1.2s
       end: s02.l09.end+1.2s
 - do:
@@ -847,7 +847,7 @@ steps:
       id: land_l07_cow0
       figure: cow
       band: D5
-      x_cm: -5.6
+      x_cm: -128.8
       y_cm: -56.0
       scale: 1.008
       lights: [K, W, E]
@@ -858,8 +858,8 @@ steps:
     move_prop:
       id: land_l07_cow0
       path:
-      - [-5.6, -56.0]
       - [-128.8, -56.0]
+      - [-5.6, -56.0]
       start: s02.l07.start-1.2s
       end: s02.l09.end+1.2s
 - do:
@@ -869,7 +869,7 @@ steps:
       id: land_l07_cow1
       figure: cow
       band: D5
-      x_cm: 28.0
+      x_cm: -95.2
       y_cm: -56.0
       scale: 1.008
       lights: [K, W, E]
@@ -880,8 +880,8 @@ steps:
     move_prop:
       id: land_l07_cow1
       path:
-      - [28.0, -56.0]
       - [-95.2, -56.0]
+      - [28.0, -56.0]
       start: s02.l07.start-1.2s
       end: s02.l09.end+1.2s
 - do:
@@ -891,7 +891,7 @@ steps:
       id: land_l07_fence2
       figure: fence
       band: D5
-      x_cm: 78.4
+      x_cm: -44.8
       y_cm: -56.0
       scale: 1.008
       lights: [K, W, E]
@@ -902,8 +902,8 @@ steps:
     move_prop:
       id: land_l07_fence2
       path:
-      - [78.4, -56.0]
       - [-44.8, -56.0]
+      - [78.4, -56.0]
       start: s02.l07.start-1.2s
       end: s02.l09.end+1.2s
 - do:
@@ -913,7 +913,7 @@ steps:
       id: land_l07_windmill3
       figure: windmill
       band: D5
-      x_cm: 140.0
+      x_cm: 16.8
       y_cm: -56.0
       scale: 0.4838
       lights: [K, W, E]
@@ -924,8 +924,8 @@ steps:
     move_prop:
       id: land_l07_windmill3
       path:
-      - [140.0, -56.0]
       - [16.8, -56.0]
+      - [140.0, -56.0]
       start: s02.l07.start-1.2s
       end: s02.l09.end+1.2s
 - do:

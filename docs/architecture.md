@@ -51,7 +51,7 @@ only its own colour, so a river traced in blue marker glows blue on the screen. 
 names, which stylized map sheet is up and what its overlay marks, and the
 terrain set piece shown.
 `tools/stage_geography.py` turns that into shot staging: each place's terrain
-fades in, drifts slowly sideways (alternating direction place to place) and
+fades in, drifts slowly sideways (one way for a whole scene, the other way in the next) and
 cross-fades into the next. Projectors O1 and O2 stand either side of the
 centred key lamp, both aimed at the screen centre and wide enough to fill it;
 they take turns, so each new sheet is loaded on the dark projector and
