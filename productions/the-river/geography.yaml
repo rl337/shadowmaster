@@ -12,9 +12,11 @@ version: 2
 # dissolves in as the other fades.
 slides:
   west:  {center: [-106.0, 44.0], span_deg: 26}   # Idaho, the Rockies, the upper Missouri country
-  north: {center: [-93.0, 45.5], span_deg: 16}    # upper Mississippi: Lake Itasca, Minnesota, Iowa, Illinois
+  north: {center: [-91.0, 42.5], span_deg: 16}    # upper Mississippi: Minnesota, Iowa, Illinois
+  itasca: {center: [-94.5, 46.5], span_deg: 10}   # the headwaters: Lake Itasca and northern Minnesota
   east:  {center: [-79.0, 40.5], span_deg: 18}    # Ohio valley, the Alleghenies, toward New York
   south: {center: [-91.5, 31.5], span_deg: 20}    # lower Mississippi, Red and Arkansas, the Gulf
+  midwest: {center: [-91.5, 39.0], span_deg: 30} # the middle tributaries: Sioux, Osage, Illinois, Tennessee
   basin: {center: [-94.0, 39.0], span_deg: 36}    # the whole river system
 lines:
   # Scene 02, Headwaters
@@ -22,10 +24,10 @@ lines:
   s02.l02: {places: [Rocky Mountains], map: {slide: west, places: [rockies], rivers: [missouri]}, terrain: glacier_peaks}
   r02.l01: {places: [Shoshone and Nez Perce country], map: {slide: west, places: [idaho]}, terrain: idaho_sawtooth}
   r02.l02: {places: [Seneca hills, Allegheny, New York], map: {slide: east, places: [new_york, alleghenies], rivers: [allegheny]}, terrain: allegheny_ridges_wide, turkeys: true}
-  r02.l03: {places: [Elk Lake], map: {slide: north, places: [itasca], rivers: [mississippi]}, terrain: minnesota_pines}
+  r02.l03: {places: [Elk Lake], map: {slide: itasca, places: [itasca], rivers: [mississippi]}, terrain: minnesota_pines}
   r02.l04: {places: []}
   r02.l05: {places: []}
-  r02.l06: {places: [Itasca], map: {slide: north, places: [itasca, minnesota]}}
+  r02.l06: {places: [Itasca], map: {slide: itasca, places: [itasca, minnesota]}}
   r02.l07: {places: []}
   r02.l08: {places: [Gulf of Mexico], map: {slide: south, rivers: [mississippi], places: [gulf]}, terrain: gulf_delta}
   r02.l09: {places: [], map: {slide: basin, rivers: all}, terrain: streams_wide}
@@ -33,12 +35,12 @@ lines:
   s03.l01: {places: [Yellowstone, Milk, White, Cheyenne], map: {slide: west, rivers: [yellowstone, milk, white, cheyenne]}, terrain: badlands_bison}
   r03.l01: {places: [Cheyenne], map: {slide: west, rivers: [cheyenne]}}
   r03.l02: {places: []}
-  r03.l03: {places: [Sioux], map: {slide: west, rivers: [sioux]}, terrain: high_plains}
+  r03.l03: {places: [Sioux], map: {slide: midwest, rivers: [sioux]}, terrain: high_plains}
   r03.l04: {places: [Mankato], map: {slide: north, rivers: [minnesota], places: [mankato]}, terrain: prairie_farm}
-  r03.l05: {places: [Osage], map: {slide: west, rivers: [osage]}, terrain: high_plains}
-  r03.l06: {places: [Illinois], map: {slide: north, rivers: [illinois]}, terrain: prairie_farm}
+  r03.l05: {places: [Osage], map: {slide: midwest, rivers: [osage]}, terrain: high_plains}
+  r03.l06: {places: [Illinois], map: {slide: midwest, rivers: [illinois]}, terrain: prairie_farm}
   r03.l07: {places: [Miami], map: {slide: east, rivers: [miami]}, terrain: river_bluffs}
-  r03.l08: {places: [Tennessee], map: {slide: south, rivers: [tennessee]}}
+  r03.l08: {places: [Tennessee], map: {slide: midwest, rivers: [tennessee]}}
   r03.l09: {places: []}
   r03.l10: {places: [Ouachita, Wichita, Yazoo], map: {slide: south, rivers: [ouachita, wichita, yazoo]}, terrain: gulf_delta}
   r03.l11: {places: [Missouri], map: {slide: west, rivers: [missouri]}, terrain: badlands_bison}

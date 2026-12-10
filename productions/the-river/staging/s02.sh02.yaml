@@ -32,14 +32,20 @@ steps:
           center: [-106.0, 44.0]
           span_deg: 26
         north:
-          center: [-93.0, 45.5]
+          center: [-91.0, 42.5]
           span_deg: 16
+        itasca:
+          center: [-94.5, 46.5]
+          span_deg: 10
         east:
           center: [-79.0, 40.5]
           span_deg: 18
         south:
           center: [-91.5, 31.5]
           span_deg: 20
+        midwest:
+          center: [-91.5, 39.0]
+          span_deg: 30
         basin:
           center: [-94.0, 39.0]
           span_deg: 36
@@ -63,14 +69,20 @@ steps:
           center: [-106.0, 44.0]
           span_deg: 26
         north:
-          center: [-93.0, 45.5]
+          center: [-91.0, 42.5]
           span_deg: 16
+        itasca:
+          center: [-94.5, 46.5]
+          span_deg: 10
         east:
           center: [-79.0, 40.5]
           span_deg: 18
         south:
           center: [-91.5, 31.5]
           span_deg: 20
+        midwest:
+          center: [-91.5, 39.0]
+          span_deg: 30
         basin:
           center: [-94.0, 39.0]
           span_deg: 36
@@ -949,7 +961,7 @@ steps:
 - do:
     move_light: {id: O2, move: intensity, to: 0.5, start: r02.l02.start-1.2s, end: r02.l02.start, easing: in_out}
 - do:
-    change_slide: {id: O1, show: north, start: r02.l03.start-1.5s}
+    change_slide: {id: O1, show: itasca, start: r02.l03.start-1.5s}
 - do:
     move_light: {id: O2, move: intensity, to: 0.0, start: r02.l03.start-1.2s, end: r02.l03.start, easing: in_out}
 - do:
@@ -1005,7 +1017,7 @@ steps:
 - do:
     mark_slide:
       id: O1
-      slide: north
+      slide: itasca
       rivers: [mississippi]
       places: [itasca]
       color: '#1f5fff'
@@ -1014,7 +1026,7 @@ steps:
 - do:
     mark_slide:
       id: O1
-      slide: north
+      slide: itasca
       rivers: []
       places: [itasca, minnesota]
       color: '#1f5fff'

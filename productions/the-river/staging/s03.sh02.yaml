@@ -32,14 +32,20 @@ steps:
           center: [-106.0, 44.0]
           span_deg: 26
         north:
-          center: [-93.0, 45.5]
+          center: [-91.0, 42.5]
           span_deg: 16
+        itasca:
+          center: [-94.5, 46.5]
+          span_deg: 10
         east:
           center: [-79.0, 40.5]
           span_deg: 18
         south:
           center: [-91.5, 31.5]
           span_deg: 20
+        midwest:
+          center: [-91.5, 39.0]
+          span_deg: 30
         basin:
           center: [-94.0, 39.0]
           span_deg: 36
@@ -63,18 +69,24 @@ steps:
           center: [-106.0, 44.0]
           span_deg: 26
         north:
-          center: [-93.0, 45.5]
+          center: [-91.0, 42.5]
           span_deg: 16
+        itasca:
+          center: [-94.5, 46.5]
+          span_deg: 10
         east:
           center: [-79.0, 40.5]
           span_deg: 18
         south:
           center: [-91.5, 31.5]
           span_deg: 20
+        midwest:
+          center: [-91.5, 39.0]
+          span_deg: 30
         basin:
           center: [-94.0, 39.0]
           span_deg: 36
-      show: north
+      show: midwest
       throw_width_cm: 520
       slide_mask_bottom: 0.36
       intensity: 0.0
@@ -1361,21 +1373,21 @@ steps:
 - do:
     move_light: {id: O1, move: intensity, to: 0.5, start: s03.l01.start-2.0s, end: s03.l01.start, easing: in_out}
 - do:
-    move_light: {id: O1, move: intensity, to: 0.0, start: r03.l04.start-1.2s, end: r03.l04.start, easing: in_out}
+    move_light: {id: O1, move: intensity, to: 0.0, start: r03.l03.start-1.2s, end: r03.l03.start, easing: in_out}
 - do:
-    move_light: {id: O2, move: intensity, to: 0.5, start: r03.l04.start-1.2s, end: r03.l04.start, easing: in_out}
+    move_light: {id: O2, move: intensity, to: 0.5, start: r03.l03.start-1.2s, end: r03.l03.start, easing: in_out}
 - do:
-    change_slide: {id: O1, show: west, start: r03.l05.start-1.5s}
+    change_slide: {id: O1, show: north, start: r03.l04.start-1.5s}
 - do:
-    move_light: {id: O2, move: intensity, to: 0.0, start: r03.l05.start-1.2s, end: r03.l05.start, easing: in_out}
+    move_light: {id: O2, move: intensity, to: 0.0, start: r03.l04.start-1.2s, end: r03.l04.start, easing: in_out}
 - do:
-    move_light: {id: O1, move: intensity, to: 0.5, start: r03.l05.start-1.2s, end: r03.l05.start, easing: in_out}
+    move_light: {id: O1, move: intensity, to: 0.5, start: r03.l04.start-1.2s, end: r03.l04.start, easing: in_out}
 - do:
-    change_slide: {id: O2, show: north, start: r03.l06.start-1.5s}
+    change_slide: {id: O2, show: midwest, start: r03.l05.start-1.5s}
 - do:
-    move_light: {id: O1, move: intensity, to: 0.0, start: r03.l06.start-1.2s, end: r03.l06.start, easing: in_out}
+    move_light: {id: O1, move: intensity, to: 0.0, start: r03.l05.start-1.2s, end: r03.l05.start, easing: in_out}
 - do:
-    move_light: {id: O2, move: intensity, to: 0.5, start: r03.l06.start-1.2s, end: r03.l06.start, easing: in_out}
+    move_light: {id: O2, move: intensity, to: 0.5, start: r03.l05.start-1.2s, end: r03.l05.start, easing: in_out}
 - do:
     change_slide: {id: O1, show: east, start: r03.l07.start-1.5s}
 - do:
@@ -1383,35 +1395,41 @@ steps:
 - do:
     move_light: {id: O1, move: intensity, to: 0.5, start: r03.l07.start-1.2s, end: r03.l07.start, easing: in_out}
 - do:
-    change_slide: {id: O2, show: south, start: r03.l08.start-1.5s}
+    change_slide: {id: O2, show: midwest, start: r03.l08.start-1.5s}
 - do:
     move_light: {id: O1, move: intensity, to: 0.0, start: r03.l08.start-1.2s, end: r03.l08.start, easing: in_out}
 - do:
     move_light: {id: O2, move: intensity, to: 0.5, start: r03.l08.start-1.2s, end: r03.l08.start, easing: in_out}
 - do:
-    change_slide: {id: O1, show: west, start: r03.l11.start-1.5s}
+    change_slide: {id: O1, show: south, start: r03.l10.start-1.5s}
 - do:
-    move_light: {id: O2, move: intensity, to: 0.0, start: r03.l11.start-1.2s, end: r03.l11.start, easing: in_out}
+    move_light: {id: O2, move: intensity, to: 0.0, start: r03.l10.start-1.2s, end: r03.l10.start, easing: in_out}
 - do:
-    move_light: {id: O1, move: intensity, to: 0.5, start: r03.l11.start-1.2s, end: r03.l11.start, easing: in_out}
+    move_light: {id: O1, move: intensity, to: 0.5, start: r03.l10.start-1.2s, end: r03.l10.start, easing: in_out}
 - do:
-    change_slide: {id: O2, show: south, start: r03.l12.start-1.5s}
+    change_slide: {id: O2, show: west, start: r03.l11.start-1.5s}
 - do:
-    move_light: {id: O1, move: intensity, to: 0.0, start: r03.l12.start-1.2s, end: r03.l12.start, easing: in_out}
+    move_light: {id: O1, move: intensity, to: 0.0, start: r03.l11.start-1.2s, end: r03.l11.start, easing: in_out}
 - do:
-    move_light: {id: O2, move: intensity, to: 0.5, start: r03.l12.start-1.2s, end: r03.l12.start, easing: in_out}
+    move_light: {id: O2, move: intensity, to: 0.5, start: r03.l11.start-1.2s, end: r03.l11.start, easing: in_out}
 - do:
-    change_slide: {id: O1, show: basin, start: r03.l13.start-1.5s}
+    change_slide: {id: O1, show: south, start: r03.l12.start-1.5s}
 - do:
-    move_light: {id: O2, move: intensity, to: 0.0, start: r03.l13.start-1.2s, end: r03.l13.start, easing: in_out}
+    move_light: {id: O2, move: intensity, to: 0.0, start: r03.l12.start-1.2s, end: r03.l12.start, easing: in_out}
 - do:
-    move_light: {id: O1, move: intensity, to: 0.5, start: r03.l13.start-1.2s, end: r03.l13.start, easing: in_out}
+    move_light: {id: O1, move: intensity, to: 0.5, start: r03.l12.start-1.2s, end: r03.l12.start, easing: in_out}
 - do:
-    change_slide: {id: O2, show: south, start: r03.l16.start-1.5s}
+    change_slide: {id: O2, show: basin, start: r03.l13.start-1.5s}
 - do:
-    move_light: {id: O1, move: intensity, to: 0.0, start: r03.l16.start-1.2s, end: r03.l16.start, easing: in_out}
+    move_light: {id: O1, move: intensity, to: 0.0, start: r03.l13.start-1.2s, end: r03.l13.start, easing: in_out}
 - do:
-    move_light: {id: O2, move: intensity, to: 0.5, start: r03.l16.start-1.2s, end: r03.l16.start, easing: in_out}
+    move_light: {id: O2, move: intensity, to: 0.5, start: r03.l13.start-1.2s, end: r03.l13.start, easing: in_out}
+- do:
+    change_slide: {id: O1, show: south, start: r03.l16.start-1.5s}
+- do:
+    move_light: {id: O2, move: intensity, to: 0.0, start: r03.l16.start-1.2s, end: r03.l16.start, easing: in_out}
+- do:
+    move_light: {id: O1, move: intensity, to: 0.5, start: r03.l16.start-1.2s, end: r03.l16.start, easing: in_out}
 - do:
     mark_slide:
       id: O1
@@ -1512,8 +1530,8 @@ steps:
       end: null
 - do:
     mark_slide:
-      id: O1
-      slide: west
+      id: O2
+      slide: midwest
       rivers: [sioux]
       places: []
       color: '#1f5fff'
@@ -1522,7 +1540,7 @@ steps:
 - do:
     mark_slide:
       id: O1
-      slide: west
+      slide: midwest
       rivers: [sioux]
       color: '#7b98c8'
       start: r03.l04.start
@@ -1530,14 +1548,14 @@ steps:
 - do:
     mark_slide:
       id: O2
-      slide: west
+      slide: midwest
       rivers: [sioux]
       color: '#7b98c8'
       start: r03.l04.start
       end: null
 - do:
     mark_slide:
-      id: O2
+      id: O1
       slide: north
       rivers: [minnesota]
       places: [mankato]
@@ -1562,8 +1580,8 @@ steps:
       end: null
 - do:
     mark_slide:
-      id: O1
-      slide: west
+      id: O2
+      slide: midwest
       rivers: [osage]
       places: []
       color: '#1f5fff'
@@ -1572,7 +1590,7 @@ steps:
 - do:
     mark_slide:
       id: O1
-      slide: west
+      slide: midwest
       rivers: [osage]
       color: '#7b98c8'
       start: r03.l06.start
@@ -1580,7 +1598,7 @@ steps:
 - do:
     mark_slide:
       id: O2
-      slide: west
+      slide: midwest
       rivers: [osage]
       color: '#7b98c8'
       start: r03.l06.start
@@ -1588,7 +1606,7 @@ steps:
 - do:
     mark_slide:
       id: O2
-      slide: north
+      slide: midwest
       rivers: [illinois]
       places: []
       color: '#1f5fff'
@@ -1597,7 +1615,7 @@ steps:
 - do:
     mark_slide:
       id: O1
-      slide: north
+      slide: midwest
       rivers: [illinois]
       color: '#7b98c8'
       start: r03.l07.start
@@ -1605,7 +1623,7 @@ steps:
 - do:
     mark_slide:
       id: O2
-      slide: north
+      slide: midwest
       rivers: [illinois]
       color: '#7b98c8'
       start: r03.l07.start
@@ -1638,7 +1656,7 @@ steps:
 - do:
     mark_slide:
       id: O2
-      slide: south
+      slide: midwest
       rivers: [tennessee]
       places: []
       color: '#1f5fff'
@@ -1647,7 +1665,7 @@ steps:
 - do:
     mark_slide:
       id: O1
-      slide: south
+      slide: midwest
       rivers: [tennessee]
       color: '#7b98c8'
       start: r03.l09.start
@@ -1655,14 +1673,14 @@ steps:
 - do:
     mark_slide:
       id: O2
-      slide: south
+      slide: midwest
       rivers: [tennessee]
       color: '#7b98c8'
       start: r03.l09.start
       end: null
 - do:
     mark_slide:
-      id: O2
+      id: O1
       slide: south
       rivers: [ouachita, wichita, yazoo]
       places: []
@@ -1719,7 +1737,7 @@ steps:
       end: null
 - do:
     mark_slide:
-      id: O1
+      id: O2
       slide: west
       rivers: [missouri]
       places: []
@@ -1744,7 +1762,7 @@ steps:
       end: null
 - do:
     mark_slide:
-      id: O2
+      id: O1
       slide: south
       rivers: [arkansas]
       places: []
@@ -1769,7 +1787,7 @@ steps:
       end: null
 - do:
     mark_slide:
-      id: O1
+      id: O2
       slide: basin
       rivers: all
       places: []
@@ -1778,7 +1796,7 @@ steps:
       end: r03.l14.start
 - do:
     mark_slide:
-      id: O1
+      id: O2
       slide: basin
       rivers: all
       places: []
@@ -1787,7 +1805,7 @@ steps:
       end: r03.l16.start
 - do:
     mark_slide:
-      id: O2
+      id: O1
       slide: south
       rivers: [mississippi]
       places: [gulf]
