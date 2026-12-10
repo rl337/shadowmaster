@@ -36,3 +36,11 @@ def test_burned_caption_marks_the_bottom_of_the_frame_only():
     out = CaptionOverlay(320, 180).draw(frame, "Down from the glacier peaks of the Rockies")
     changed = np.argwhere((out != frame).any(axis=2))
     assert len(changed) and changed[:, 0].min() > 180 // 2
+
+
+def test_blank_line_text_still_gets_a_readable_cue():
+    prod = production()
+    for lid in prod.shot("s02.sh01").line_ids:
+        prod.lines[lid].text = "   "
+    cues = [c for c in plan_cues(prod, "s02") if c.line_id in prod.shot("s02.sh01").line_ids]
+    assert all(c.end - c.start > 24_000 and c.text.startswith("[") for c in cues)

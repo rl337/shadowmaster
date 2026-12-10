@@ -44,7 +44,8 @@ def shot_windows(production: Production, scene_id: str) -> list[tuple[str, int, 
 
 def line_text(production: Production, line_id: str) -> str:
     text = production.lines[line_id].text if line_id in production.lines else None
-    return text.strip() if text else f"[{line_id}]"
+    text = (text or "").strip()
+    return text or f"[{line_id}]"
 
 
 def plan_cues(production: Production, scene_id: str) -> list[Cue]:
@@ -54,7 +55,7 @@ def plan_cues(production: Production, scene_id: str) -> list[Cue]:
         if not lines:
             continue
         texts = [line_text(production, lid) for lid in lines]
-        weights = [len(t.split()) if not t.startswith("[") else DEFAULT_WORDS for t in texts]
+        weights = [max(1, len(t.split())) if not t.startswith("[") else DEFAULT_WORDS for t in texts]
         usable = end - start - LEAD_IN - GAP * len(lines)
         if usable <= 0:
             raise ValueError(f"shot {shot_id} is too short for {len(lines)} caption lines")
