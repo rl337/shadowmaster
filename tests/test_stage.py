@@ -46,3 +46,22 @@ def test_a_later_move_with_the_same_start_wins():
     track.add(0, 100, 0, 40)  # a correction appended by restaging
     assert track.at(50) == 20
     assert track.at(100) == 40
+
+
+def test_terrain_moves_continuously_across_a_shot_boundary(tmp_path):
+    from shadowmaster.captions import shot_windows
+
+    reg = registry(PreviewConfig)
+    session = Session(tmp_path, [REPO])
+    reg.call(session, "load_production", {"path": "productions/the-river"})
+    prod = session.production
+    stager = reg.verbs["render_frame"].stager
+    (a, a0, a1), (b, b0, _) = shot_windows(prod, "s02")[:2]
+    end_a = stager.stage(prod, session.figures, prod.shot(a))
+    start_b = stager.stage(prod, session.figures, prod.shot(b))
+    t = a1 - a0 - 1000  # last frame of the first shot
+    for pid, prop in end_a.props.items():
+        if pid in start_b.props and prop.opacity.at(t) > 0:
+            other = start_b.props[pid]
+            assert abs(prop.x.at(t) - other.x.at(0)) < 1.0
+            assert abs(prop.opacity.at(t) - other.opacity.at(0)) < 0.1

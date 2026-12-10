@@ -71,7 +71,14 @@
    "propIds": [
     "foothill",
     "land_l01",
-    "land_l02"
+    "land_l02",
+    "land_l03",
+    "land_l04",
+    "land_l05",
+    "land_l06",
+    "land_l07",
+    "land_l10",
+    "turkeys"
    ]
   },
   {
@@ -98,9 +105,14 @@
    ],
    "estSeconds": 16,
    "propIds": [
+    "land_l01",
+    "land_l02",
     "land_l03",
     "land_l04",
     "land_l05",
+    "land_l06",
+    "land_l07",
+    "land_l10",
     "turkeys"
    ]
   },
@@ -128,9 +140,15 @@
    ],
    "estSeconds": 31,
    "propIds": [
+    "land_l01",
+    "land_l02",
+    "land_l03",
+    "land_l04",
+    "land_l05",
     "land_l06",
     "land_l07",
-    "land_l10"
+    "land_l10",
+    "turkeys"
    ]
   },
   {
@@ -173,7 +191,14 @@
     "land_l06",
     "land_l07",
     "land_l08",
-    "land_l09"
+    "land_l09",
+    "land_l10",
+    "land_l11",
+    "land_l12",
+    "land_l13",
+    "land_l14",
+    "land_l15",
+    "land_l17"
    ]
   },
   {
@@ -200,11 +225,22 @@
    ],
    "estSeconds": 32,
    "propIds": [
+    "land_l01",
+    "land_l02",
+    "land_l03",
+    "land_l04",
+    "land_l05",
+    "land_l06",
+    "land_l07",
+    "land_l08",
+    "land_l09",
     "land_l10",
     "land_l11",
     "land_l12",
     "land_l13",
-    "land_l14"
+    "land_l14",
+    "land_l15",
+    "land_l17"
    ]
   },
   {
@@ -230,6 +266,20 @@
    ],
    "estSeconds": 18,
    "propIds": [
+    "land_l01",
+    "land_l02",
+    "land_l03",
+    "land_l04",
+    "land_l05",
+    "land_l06",
+    "land_l07",
+    "land_l08",
+    "land_l09",
+    "land_l10",
+    "land_l11",
+    "land_l12",
+    "land_l13",
+    "land_l14",
     "land_l15",
     "land_l17"
    ]
