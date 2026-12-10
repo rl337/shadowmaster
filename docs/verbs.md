@@ -72,5 +72,15 @@ with the lamp `L` cm away. What sits behind the source is `back`:
   and every shadow gets a hard core (from the source) inside a soft halo (from the dish mouth).
 
 `intensity` is the brightness at the hot spot, so changing the back changes beam shape and softness, not exposure.
+### Layered shadows
+
+Depth alone puts the blurriest layer next to the lamp, where it is also the biggest and moves most when the
+lamp moves, so it reads as foreground. For a dull, blurred background behind a sharp, dark foreground, give
+each layer its own lamp: cast the background only by a big, dim source (e.g. W, `radius_cm: 10` at 350 cm,
+the background props listing only `W`), and let the foreground block every lamp. The background's shadow is
+then filled by the other lamps' light (grey) and spread by the big source (blurred), while the foreground,
+just off the cloth, stays black and crisp. Parallax comes from moving the layers at different speeds
+(scenes 02 and 03: the far range drifts a third as far as the near terrain).
+
 Overhead projectors also take `focus_blur_cm` (projector focus on the ink and marker), `slide_edge_cm`
 (softness of the lit patch's border) and `slide_vignette` (how much darker its corners are).

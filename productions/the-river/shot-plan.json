@@ -105,6 +105,7 @@
    ],
    "estSeconds": 16,
    "propIds": [
+    "foothill",
     "land_l01",
     "land_l02",
     "land_l03",
@@ -140,6 +141,7 @@
    ],
    "estSeconds": 31,
    "propIds": [
+    "foothill",
     "land_l01",
     "land_l02",
     "land_l03",
@@ -183,6 +185,7 @@
    ],
    "estSeconds": 53,
    "propIds": [
+    "foothill",
     "land_l01",
     "land_l02",
     "land_l03",
@@ -225,6 +228,7 @@
    ],
    "estSeconds": 32,
    "propIds": [
+    "foothill",
     "land_l01",
     "land_l02",
     "land_l03",
@@ -266,6 +270,7 @@
    ],
    "estSeconds": 18,
    "propIds": [
+    "foothill",
     "land_l01",
     "land_l02",
     "land_l03",

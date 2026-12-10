@@ -57,18 +57,17 @@
   {
    "scene": "s02",
    "title": "Headwaters",
-   "lightPlan": "K key flame on the terrain; O1 overhead projector throws the basin-map acetate and traces each named river or place in blue marker.",
+   "lightPlan": "K key flame on the near terrain; W big soft wash alone casts the far range (blurred, grey); O1 overhead projector throws the basin-map acetate and traces each named river or place in blue marker.",
    "parallax": "Lamp truck: the distant range at the screen barely moves and stays sharp, the mid range drifts, and the foreground foothill near the lamp sweeps past big and soft, like a camera move.",
    "props": [
     {
      "id": "foothill",
-     "prop": "Foothill ridge, foreground",
+     "prop": "Far range (background layer)",
      "band": "D3",
      "lights": [
-      "K",
       "W"
      ],
-     "motion": "static; sweeps past in the lamp truck"
+     "motion": "drifts slowly across the whole scene; cast only by the soft wash W, so it is big, blurred and grey behind the sharp black near terrain"
     },
     {
      "id": "turkeys",
@@ -85,7 +84,8 @@
      "band": "D1",
      "lights": [
       "K",
-      "O1"
+      "O1",
+      "W"
      ],
      "motion": "fades in on s02.l01, drifts sideways, fades out for the next place"
     },
@@ -95,7 +95,8 @@
      "band": "D1",
      "lights": [
       "K",
-      "O1"
+      "O1",
+      "W"
      ],
      "motion": "fades in on s02.l02, drifts sideways, fades out for the next place"
     },
@@ -105,7 +106,8 @@
      "band": "D1",
      "lights": [
       "K",
-      "O1"
+      "O1",
+      "W"
      ],
      "motion": "fades in on s02.l03, drifts sideways, fades out for the next place"
     },
@@ -115,7 +117,8 @@
      "band": "D1",
      "lights": [
       "K",
-      "O1"
+      "O1",
+      "W"
      ],
      "motion": "fades in on s02.l04, drifts sideways, fades out for the next place"
     },
@@ -125,7 +128,8 @@
      "band": "D1",
      "lights": [
       "K",
-      "O1"
+      "O1",
+      "W"
      ],
      "motion": "fades in on s02.l05, drifts sideways, fades out for the next place"
     },
@@ -135,7 +139,8 @@
      "band": "D1",
      "lights": [
       "K",
-      "O1"
+      "O1",
+      "W"
      ],
      "motion": "fades in on s02.l06, drifts sideways, fades out for the next place"
     },
@@ -145,7 +150,8 @@
      "band": "D1",
      "lights": [
       "K",
-      "O1"
+      "O1",
+      "W"
      ],
      "motion": "fades in on s02.l07, drifts sideways, fades out for the next place"
     },
@@ -155,7 +161,8 @@
      "band": "D1",
      "lights": [
       "K",
-      "O1"
+      "O1",
+      "W"
      ],
      "motion": "fades in on s02.l10, drifts sideways, fades out for the next place"
     }
@@ -164,16 +171,26 @@
   {
    "scene": "s03",
    "title": "The Tributaries",
-   "lightPlan": "K key flame on the terrain; O1 overhead projector throws the basin-map acetate and traces each named river or place in blue marker.",
+   "lightPlan": "K key flame on the near terrain; W big soft wash alone casts the far range (blurred, grey); O1 overhead projector throws the basin-map acetate and traces each named river or place in blue marker.",
    "parallax": "C jumps position per name, so each flashed landscape lands at a different scale and offset behind the map.",
    "props": [
+    {
+     "id": "foothill",
+     "prop": "Far range (background layer)",
+     "band": "D3",
+     "lights": [
+      "W"
+     ],
+     "motion": "drifts slowly across the whole scene; cast only by the soft wash W, so it is big, blurred and grey behind the sharp black near terrain"
+    },
     {
      "id": "land_l01",
      "prop": "Terrain: badlands bison",
      "band": "D1",
      "lights": [
       "K",
-      "O1"
+      "O1",
+      "W"
      ],
      "motion": "fades in on s03.l01, drifts sideways, fades out for the next place"
     },
@@ -183,7 +200,8 @@
      "band": "D1",
      "lights": [
       "K",
-      "O1"
+      "O1",
+      "W"
      ],
      "motion": "fades in on s03.l02, drifts sideways, fades out for the next place"
     },
@@ -193,7 +211,8 @@
      "band": "D1",
      "lights": [
       "K",
-      "O1"
+      "O1",
+      "W"
      ],
      "motion": "fades in on s03.l03, drifts sideways, fades out for the next place"
     },
@@ -203,7 +222,8 @@
      "band": "D1",
      "lights": [
       "K",
-      "O1"
+      "O1",
+      "W"
      ],
      "motion": "fades in on s03.l04, drifts sideways, fades out for the next place"
     },
@@ -213,7 +233,8 @@
      "band": "D1",
      "lights": [
       "K",
-      "O1"
+      "O1",
+      "W"
      ],
      "motion": "fades in on s03.l05, drifts sideways, fades out for the next place"
     },
@@ -223,7 +244,8 @@
      "band": "D1",
      "lights": [
       "K",
-      "O1"
+      "O1",
+      "W"
      ],
      "motion": "fades in on s03.l06, drifts sideways, fades out for the next place"
     },
@@ -233,7 +255,8 @@
      "band": "D1",
      "lights": [
       "K",
-      "O1"
+      "O1",
+      "W"
      ],
      "motion": "fades in on s03.l07, drifts sideways, fades out for the next place"
     },
@@ -243,7 +266,8 @@
      "band": "D1",
      "lights": [
       "K",
-      "O1"
+      "O1",
+      "W"
      ],
      "motion": "fades in on s03.l08, drifts sideways, fades out for the next place"
     },
@@ -253,7 +277,8 @@
      "band": "D1",
      "lights": [
       "K",
-      "O1"
+      "O1",
+      "W"
      ],
      "motion": "fades in on s03.l09, drifts sideways, fades out for the next place"
     },
@@ -263,7 +288,8 @@
      "band": "D1",
      "lights": [
       "K",
-      "O1"
+      "O1",
+      "W"
      ],
      "motion": "fades in on s03.l10, drifts sideways, fades out for the next place"
     },
@@ -273,7 +299,8 @@
      "band": "D1",
      "lights": [
       "K",
-      "O1"
+      "O1",
+      "W"
      ],
      "motion": "fades in on s03.l11, drifts sideways, fades out for the next place"
     },
@@ -283,7 +310,8 @@
      "band": "D1",
      "lights": [
       "K",
-      "O1"
+      "O1",
+      "W"
      ],
      "motion": "fades in on s03.l12, drifts sideways, fades out for the next place"
     },
@@ -293,7 +321,8 @@
      "band": "D1",
      "lights": [
       "K",
-      "O1"
+      "O1",
+      "W"
      ],
      "motion": "fades in on s03.l13, drifts sideways, fades out for the next place"
     },
@@ -303,7 +332,8 @@
      "band": "D1",
      "lights": [
       "K",
-      "O1"
+      "O1",
+      "W"
      ],
      "motion": "fades in on s03.l14, drifts sideways, fades out for the next place"
     },
@@ -313,7 +343,8 @@
      "band": "D1",
      "lights": [
       "K",
-      "O1"
+      "O1",
+      "W"
      ],
      "motion": "fades in on s03.l15, drifts sideways, fades out for the next place"
     },
@@ -323,7 +354,8 @@
      "band": "D1",
      "lights": [
       "K",
-      "O1"
+      "O1",
+      "W"
      ],
      "motion": "fades in on s03.l17, drifts sideways, fades out for the next place"
     }

@@ -28,7 +28,7 @@ steps:
     measure_shadow:
       prop_id: foothill
       frame: 0
-      light_id: K
+      light_id: W
   save: measured
 complete:
   expect:

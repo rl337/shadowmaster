@@ -30,7 +30,33 @@ steps:
       slide_width_cm: 270
       intensity: 0.0
 - do:
+    rig_light:
+      id: W
+      kind: wash
+      position_cm: [0, -40, 350]
+      radius_cm: 10
+      back: black
+      intensity: 0.8
+      bands: [D1, D3]
+      top_cut: {y_cm: -20, soft_cm: 35, floor: 0.0}
+- do:
     move_light: {id: O1, move: intensity, to: 0.8, start: 0, end: 36000, easing: in_out}
+- do:
+    place_prop:
+      id: foothill
+      figure: foothill_ridge
+      band: D3
+      x_cm: 25
+      y_cm: -50
+      lights: [W]
+- do:
+    move_prop:
+      id: foothill
+      path:
+      - [25, -50]
+      - [-25, -50]
+      start: s03.l01.start-1.2s
+      end: s03.l17.end+1.2s
 - do:
     place_prop:
       id: land_l01
@@ -38,7 +64,7 @@ steps:
       band: D1
       x_cm: 70
       y_cm: -95
-      lights: [K, O1]
+      lights: [K, O1, W]
       opacity: 1.0
 - do:
     move_prop:
@@ -57,7 +83,7 @@ steps:
       band: D1
       x_cm: -70
       y_cm: -95
-      lights: [K, O1]
+      lights: [K, O1, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l02, to: 1.0, start: s03.l02.start-1.2s, end: s03.l02.start}
@@ -78,7 +104,7 @@ steps:
       band: D1
       x_cm: 70
       y_cm: -95
-      lights: [K, O1]
+      lights: [K, O1, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l03, to: 1.0, start: s03.l03.start-1.2s, end: s03.l03.start}
@@ -99,7 +125,7 @@ steps:
       band: D1
       x_cm: -70
       y_cm: -95
-      lights: [K, O1]
+      lights: [K, O1, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l04, to: 1.0, start: s03.l04.start-1.2s, end: s03.l04.start}
@@ -120,7 +146,7 @@ steps:
       band: D1
       x_cm: 70
       y_cm: -95
-      lights: [K, O1]
+      lights: [K, O1, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l05, to: 1.0, start: s03.l05.start-1.2s, end: s03.l05.start}
@@ -141,7 +167,7 @@ steps:
       band: D1
       x_cm: -70
       y_cm: -95
-      lights: [K, O1]
+      lights: [K, O1, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l06, to: 1.0, start: s03.l06.start-1.2s, end: s03.l06.start}
@@ -162,7 +188,7 @@ steps:
       band: D1
       x_cm: 70
       y_cm: -95
-      lights: [K, O1]
+      lights: [K, O1, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l07, to: 1.0, start: s03.l07.start-1.2s, end: s03.l07.start}
@@ -183,7 +209,7 @@ steps:
       band: D1
       x_cm: -70
       y_cm: -95
-      lights: [K, O1]
+      lights: [K, O1, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l08, to: 1.0, start: s03.l08.start-1.2s, end: s03.l08.start}
@@ -204,7 +230,7 @@ steps:
       band: D1
       x_cm: 70
       y_cm: -95
-      lights: [K, O1]
+      lights: [K, O1, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l09, to: 1.0, start: s03.l09.start-1.2s, end: s03.l09.start}
@@ -225,7 +251,7 @@ steps:
       band: D1
       x_cm: -70
       y_cm: -95
-      lights: [K, O1]
+      lights: [K, O1, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l10, to: 1.0, start: s03.l10.start-1.2s, end: s03.l10.start}
@@ -246,7 +272,7 @@ steps:
       band: D1
       x_cm: 70
       y_cm: -95
-      lights: [K, O1]
+      lights: [K, O1, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l11, to: 1.0, start: s03.l11.start-1.2s, end: s03.l11.start}
@@ -267,7 +293,7 @@ steps:
       band: D1
       x_cm: -70
       y_cm: -95
-      lights: [K, O1]
+      lights: [K, O1, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l12, to: 1.0, start: s03.l12.start-1.2s, end: s03.l12.start}
@@ -288,7 +314,7 @@ steps:
       band: D1
       x_cm: 70
       y_cm: -95
-      lights: [K, O1]
+      lights: [K, O1, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l13, to: 1.0, start: s03.l13.start-1.2s, end: s03.l13.start}
@@ -309,7 +335,7 @@ steps:
       band: D1
       x_cm: -70
       y_cm: -95
-      lights: [K, O1]
+      lights: [K, O1, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l14, to: 1.0, start: s03.l14.start-1.2s, end: s03.l14.start}
@@ -330,7 +356,7 @@ steps:
       band: D1
       x_cm: 70
       y_cm: -95
-      lights: [K, O1]
+      lights: [K, O1, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l15, to: 1.0, start: s03.l15.start-1.2s, end: s03.l15.start}
@@ -351,7 +377,7 @@ steps:
       band: D1
       x_cm: -70
       y_cm: -95
-      lights: [K, O1]
+      lights: [K, O1, W]
       opacity: 0.0
 - do:
     fade_prop: {id: land_l17, to: 1.0, start: s03.l17.start-1.2s, end: s03.l17.start}

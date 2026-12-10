@@ -64,3 +64,21 @@ def test_softer_source_widens_the_rendered_edge():
         lo, hi = np.percentile(row, 5), np.percentile(row, 95)
         return int(((row > lo + 0.1 * (hi - lo)) & (row < hi - 0.1 * (hi - lo))).sum())
     assert edge_width(rigged("black", radius_cm=8)) > edge_width(rigged("black", radius_cm=0.5))
+
+
+def test_layer_cast_by_its_own_soft_lamp_is_blurred_and_grey():
+    """Background props cast only by a big soft lamp: wide penumbra, and the key fills the shadow."""
+    stage = Stage(300, {"D1": 10.0, "D3": 110.0}, SeededNoise())
+    stage.rig_light("K", "electric", position_cm=[0, 0, 300], radius_cm=1, bands=["D1", "D3"])
+    stage.rig_light("W", "wash", position_cm=[0, 0, 350], radius_cm=10, intensity=0.8, bands=["D1", "D3"])
+    card = figure_from_spec(BUILTIN_FIGURES["test_card_20cm"])
+    stage.place_prop("near", card, "D1", x_cm=-60, lights=["K", "W"])
+    stage.place_prop("far", card, "D3", x_cm=60, lights=["W"])
+    assert stage.shadow("far", "W", 0).penumbra_cm > 5 * stage.shadow("near", "K", 0).penumbra_cm
+    profile = RenderProfile("t", 400, 225, 300.0)
+    frame = RasterRenderer(profile).render(stage, 0).astype(float).mean(axis=2)
+    k = profile.px_per_cm
+    row = int(profile.height / 2 - 12 * k)
+    near = frame[row, int((150 - 61) * k)]
+    far = frame[row, int((150 + 60 * 350 / 240) * k)]
+    assert near < 20 < far < frame[row, int(150 * k)]
