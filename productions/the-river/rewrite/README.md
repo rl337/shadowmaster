@@ -14,4 +14,13 @@ behind the levees and the cotton, the Black refugees held in guarded camps in
 - `original-line-hashes.json`: digests that let `tests/test_rewrite.py` prove no
   other original text slipped in. See `docs/sources.md`.
 
+The production uses this script: `production.yaml` names it as `script`, and the
+loader puts its lines in place of the original's, so captions (`caption_scene`,
+`render_scene captions: track|burn`) show the retold narration. Shots keep their
+ids. `../script-shots.yaml` says which script lines each staged shot (s02, s03)
+carries and how long it runs; other shots share their scene's lines in
+proportion to the original lines they carried. Shot lengths in `../shot-plan.json`
+were re-estimated for the new narration at the original narrator's pace
+(about 1.45 words a second).
+
 Status: draft.

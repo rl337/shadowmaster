@@ -22,7 +22,7 @@ from .timeline import SAMPLE_RATE
 
 STAGING_VERBS = ("rig_light", "move_light", "place_prop", "move_prop", "fade_prop", "mark_slide", "change_slide")
 TIME_KEYS = ("start", "end")
-_TIME = re.compile(r"^(?P<line>s\d+\.l\d+)\.(?P<edge>start|end)(?:(?P<sign>[+-])(?P<sec>\d+(?:\.\d+)?)s)?$")
+_TIME = re.compile(r"^(?P<line>[sr]\d+\.l\d+)\.(?P<edge>start|end)(?:(?P<sign>[+-])(?P<sec>\d+(?:\.\d+)?)s)?$")
 
 
 @dataclass

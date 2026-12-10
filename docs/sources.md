@@ -44,5 +44,7 @@ CI checks this without the text, using SHA-256 digests of each normalized
 original line in `rewrite/original-line-hashes.json`. Regenerate them from a
 local copy with `python tools/rewrite_guard.py hash productions/the-river/local/narration.json`.
 
+The production's captions use this script (see `productions/the-river/rewrite/README.md`).
+
 Sources are cited per scene for now. Per-line `claims`, so that `lock_scene`
 can refuse a scene with an unsourced claim, are the next step.

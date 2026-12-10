@@ -1,0 +1,12 @@
+# Which lines of the production's narration (rewrite/script.yaml) each shot carries, and how long the
+# shot runs for them. Shots not listed here share their scene's lines in proportion to how many original
+# lines they carried (see ProductionLoader). Lengths assume about 1.4 spoken words a second, the
+# original narrator's pace in these scenes.
+format: shadowmaster.script-shots
+shots:
+  s02.sh01: {lines: [s02.l01, s02.l02], seconds: 11}
+  s02.sh02: {lines: [r02.l01, r02.l02, r02.l03], seconds: 21}
+  s02.sh03: {lines: [r02.l04, r02.l05, r02.l06, r02.l07, r02.l08, r02.l09], seconds: 35}
+  s03.sh01: {lines: [s03.l01, r03.l01, r03.l02, r03.l03, r03.l04, r03.l05, r03.l06, r03.l07, r03.l08, r03.l09], seconds: 71}
+  s03.sh02: {lines: [r03.l10, r03.l11, r03.l12, r03.l13, r03.l14], seconds: 24}
+  s03.sh03: {lines: [r03.l15, r03.l16], seconds: 12}
