@@ -8,8 +8,8 @@ screen point is lit by the ray from the projector lens through it, so a projecto
 side throws a keystoned image (bigger and dimmer on the far side), and two projectors either side of
 the key lamp each fill the screen with their own distortion.
 
-Sheets are stylized maps: city dots and names as landmarks, rivers in ink, no coastline or borders,
-so a sheet can be cropped hard (large parts off frame or behind other projections) and still read.
+Sheets are stylized maps: bare city dots as landmarks, rivers in ink, no coastline, borders or
+lettering (the piece projects no text; the closed captions carry the words), so a sheet can be cropped hard (large parts off frame or behind other projections) and still read.
 A projector's tray holds several sheets cut from one map at different windows; ``change_slide`` swaps
 the sheet on the glass (do it while the projector is dark, as a teacher would). Highlights are overlay
 sheets with a river or place already traced in marker, laid on at ``start`` and lifted at ``end``:
@@ -22,7 +22,7 @@ import math
 from dataclasses import dataclass, field
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter
 
 from ..errors import PlanError
 
@@ -32,7 +32,6 @@ SHEET_PX = 2000      # raster width of one sheet
 INK = 0.05           # transmission of black ink
 MARKER_CM = 2.4      # marker stroke width on the screen
 CITY_CM = 2.6        # city dot diameter on the screen
-TEXT_CM = 9.0        # lettering height on the screen
 
 
 @dataclass
@@ -185,10 +184,6 @@ class AcetateRenderer:
         h = int(round(w * SHEET_ASPECT))
         return w, h, w / tray.throw_width_cm  # sheet px per screen cm (at the aim distance)
 
-    def _font(self, tray: SlideTray):
-        _, _, k = self._sheet_px(tray)
-        return _font(max(9, int(TEXT_CM * k)))
-
     def _xy(self, tray: SlideTray, sheet: Sheet, lon: float, lat: float):
         w, h, _ = self._sheet_px(tray)
         u, v = sheet.to_sheet(lon, lat)
@@ -200,11 +195,11 @@ class AcetateRenderer:
             return self._sheets[key]
         w, h, k = self._sheet_px(tray)
         doc = tray.doc
-        # Ink: rivers as lines, cities as dots with their names. No outline: the cities are the reference.
+        # Ink: rivers as lines, cities as bare dots. No outline and no lettering: the cities are the
+        # reference, and any words belong to the closed captions.
         img = Image.new("L", (w, h), 255)
         d = ImageDraw.Draw(img)
         ink = int(INK * 255)
-        font = self._font(tray)
         for river in doc["rivers"].values():
             width = max(1, int((1.6 if river.get("rank", 2) == 1 else 0.9) * k))
             d.line([self._xy(tray, sheet, *p) for p in river["points"]], fill=ink, width=width, joint="curve")
@@ -212,7 +207,6 @@ class AcetateRenderer:
         for city in doc.get("cities", {}).values():
             cx, cy = self._xy(tray, sheet, *city["at"])
             d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=ink)
-            d.text((cx + r * 1.6, cy - r * 3.2), city["name"], font=font, fill=ink)
         blur = max(0.1, tray.focus_cm / 2) * k
         base = np.asarray(img.filter(ImageFilter.GaussianBlur(blur)), dtype=np.float32) / 255.0
         out = base[..., None].repeat(3, axis=2)
@@ -229,7 +223,6 @@ class AcetateRenderer:
                     cx, cy = self._xy(tray, sheet, *place["at"])
                     rr = 6 * k
                     d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=rgb, width=max(2, int(0.8 * k)))
-                    d.text((cx + rr * 1.2, cy - rr), place["name"], font=font, fill=rgb)
             # Blur premultiplied colour so soft stroke edges keep the marker's hue instead of going dark.
             m = np.asarray(layer, dtype=np.float32) / 255.0
             a = m[..., 3:4]
@@ -315,11 +308,3 @@ def _sample(img: np.ndarray, u, v) -> np.ndarray:
     bot = img[y0 + 1, x0] * (1 - fx) + img[y0 + 1, x0 + 1] * fx
     return (top * (1 - fy) + bot * fy) * inside[..., None]
 
-
-def _font(size: int):
-    for name in ("DejaVuSans.ttf", "Arial.ttf", "LiberationSans-Regular.ttf"):
-        try:
-            return ImageFont.truetype(name, size)
-        except OSError:
-            continue
-    return ImageFont.load_default(size=size)
