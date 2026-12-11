@@ -7,6 +7,10 @@ sources:
   narration_text: "https://archive.org/download/riverparelorentz00lorerich/riverparelorentz00lorerich_djvu.txt"
   note: "Line ids only are kept here. The original text is not committed; see docs/sources.md."
 narration: narration-index.json
+# The production's own narration (captions, staging cues): the retold script, which quotes only each
+# scene's opening line or two of the original.
+script: rewrite/script.yaml
+scriptShots: script-shots.yaml
 shotPlan: shot-plan.json
 sceneProps: scene-props.json
 figures: figures

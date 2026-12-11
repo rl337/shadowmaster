@@ -2,7 +2,7 @@
  "format": "shadowmaster.shot-plan",
  "version": 1,
  "title": "The River",
- "note": "Planned against the original narration; scenes map one to one onto the planned rewrite.",
+ "note": "Planned against the original narration's line ids; the retold script (rewrite/script.yaml) is placed onto these shots for captions.",
  "shots": [
   {
    "scene": "s01",
@@ -70,50 +70,44 @@
    "estSeconds": 11,
    "propIds": [
     "foothill",
-    "land_l01",
-    "land_l01_pine0",
-    "land_l01_pine1",
-    "land_l01_deer2",
-    "land_l01_pine3",
+    "land_s02l01",
+    "land_s02l01_pine0",
+    "land_s02l01_pine1",
+    "land_s02l01_deer2",
+    "land_s02l01_pine3",
     "ground",
-    "land_l02",
-    "land_l02_pine0",
-    "land_l02_deer1",
-    "land_l02_pine2",
-    "land_l02_pine3",
-    "land_l03",
-    "land_l03_fence0",
-    "land_l03_cow1",
-    "land_l03_barn2",
-    "land_l03_fence3",
-    "land_l04",
-    "land_l04_pine0",
-    "land_l04_pine1",
-    "land_l04_deer2",
-    "land_l04_pine3",
-    "land_l05",
-    "land_l05_pine0",
-    "land_l05_pine1",
-    "land_l05_deer2",
-    "land_l05_pine3",
-    "land_l05_pine4",
-    "land_l06",
-    "land_l06_reeds0",
-    "land_l06_heron1",
-    "land_l06_reeds2",
-    "land_l06_reeds3",
-    "land_l06_heron4",
-    "land_l07",
-    "land_l07_cow0",
-    "land_l07_cow1",
-    "land_l07_fence2",
-    "land_l07_windmill3",
-    "land_l10",
-    "land_l10_reeds0",
-    "land_l10_heron1",
-    "land_l10_reeds2",
-    "land_l10_reeds3",
-    "land_l10_heron4",
+    "land_s02l02",
+    "land_s02l02_pine0",
+    "land_s02l02_deer1",
+    "land_s02l02_pine2",
+    "land_s02l02_pine3",
+    "land_r02l01",
+    "land_r02l01_pine0",
+    "land_r02l01_pine1",
+    "land_r02l01_deer2",
+    "land_r02l01_pine3",
+    "land_r02l02",
+    "land_r02l02_pine0",
+    "land_r02l02_pine1",
+    "land_r02l02_deer2",
+    "land_r02l02_pine3",
+    "land_r02l03",
+    "land_r02l03_pine0",
+    "land_r02l03_pine1",
+    "land_r02l03_deer2",
+    "land_r02l03_pine3",
+    "land_r02l03_pine4",
+    "land_r02l08",
+    "land_r02l08_reeds0",
+    "land_r02l08_heron1",
+    "land_r02l08_reeds2",
+    "land_r02l08_reeds3",
+    "land_r02l08_heron4",
+    "land_r02l09",
+    "land_r02l09_cow0",
+    "land_r02l09_cow1",
+    "land_r02l09_fence2",
+    "land_r02l09_windmill3",
     "turkeys"
    ]
   },
@@ -142,50 +136,44 @@
    "estSeconds": 16,
    "propIds": [
     "foothill",
-    "land_l01",
-    "land_l01_pine0",
-    "land_l01_pine1",
-    "land_l01_deer2",
-    "land_l01_pine3",
+    "land_s02l01",
+    "land_s02l01_pine0",
+    "land_s02l01_pine1",
+    "land_s02l01_deer2",
+    "land_s02l01_pine3",
     "ground",
-    "land_l02",
-    "land_l02_pine0",
-    "land_l02_deer1",
-    "land_l02_pine2",
-    "land_l02_pine3",
-    "land_l03",
-    "land_l03_fence0",
-    "land_l03_cow1",
-    "land_l03_barn2",
-    "land_l03_fence3",
-    "land_l04",
-    "land_l04_pine0",
-    "land_l04_pine1",
-    "land_l04_deer2",
-    "land_l04_pine3",
-    "land_l05",
-    "land_l05_pine0",
-    "land_l05_pine1",
-    "land_l05_deer2",
-    "land_l05_pine3",
-    "land_l05_pine4",
-    "land_l06",
-    "land_l06_reeds0",
-    "land_l06_heron1",
-    "land_l06_reeds2",
-    "land_l06_reeds3",
-    "land_l06_heron4",
-    "land_l07",
-    "land_l07_cow0",
-    "land_l07_cow1",
-    "land_l07_fence2",
-    "land_l07_windmill3",
-    "land_l10",
-    "land_l10_reeds0",
-    "land_l10_heron1",
-    "land_l10_reeds2",
-    "land_l10_reeds3",
-    "land_l10_heron4",
+    "land_s02l02",
+    "land_s02l02_pine0",
+    "land_s02l02_deer1",
+    "land_s02l02_pine2",
+    "land_s02l02_pine3",
+    "land_r02l01",
+    "land_r02l01_pine0",
+    "land_r02l01_pine1",
+    "land_r02l01_deer2",
+    "land_r02l01_pine3",
+    "land_r02l02",
+    "land_r02l02_pine0",
+    "land_r02l02_pine1",
+    "land_r02l02_deer2",
+    "land_r02l02_pine3",
+    "land_r02l03",
+    "land_r02l03_pine0",
+    "land_r02l03_pine1",
+    "land_r02l03_deer2",
+    "land_r02l03_pine3",
+    "land_r02l03_pine4",
+    "land_r02l08",
+    "land_r02l08_reeds0",
+    "land_r02l08_heron1",
+    "land_r02l08_reeds2",
+    "land_r02l08_reeds3",
+    "land_r02l08_heron4",
+    "land_r02l09",
+    "land_r02l09_cow0",
+    "land_r02l09_cow1",
+    "land_r02l09_fence2",
+    "land_r02l09_windmill3",
     "turkeys"
    ]
   },
@@ -214,50 +202,44 @@
    "estSeconds": 31,
    "propIds": [
     "foothill",
-    "land_l01",
-    "land_l01_pine0",
-    "land_l01_pine1",
-    "land_l01_deer2",
-    "land_l01_pine3",
+    "land_s02l01",
+    "land_s02l01_pine0",
+    "land_s02l01_pine1",
+    "land_s02l01_deer2",
+    "land_s02l01_pine3",
     "ground",
-    "land_l02",
-    "land_l02_pine0",
-    "land_l02_deer1",
-    "land_l02_pine2",
-    "land_l02_pine3",
-    "land_l03",
-    "land_l03_fence0",
-    "land_l03_cow1",
-    "land_l03_barn2",
-    "land_l03_fence3",
-    "land_l04",
-    "land_l04_pine0",
-    "land_l04_pine1",
-    "land_l04_deer2",
-    "land_l04_pine3",
-    "land_l05",
-    "land_l05_pine0",
-    "land_l05_pine1",
-    "land_l05_deer2",
-    "land_l05_pine3",
-    "land_l05_pine4",
-    "land_l06",
-    "land_l06_reeds0",
-    "land_l06_heron1",
-    "land_l06_reeds2",
-    "land_l06_reeds3",
-    "land_l06_heron4",
-    "land_l07",
-    "land_l07_cow0",
-    "land_l07_cow1",
-    "land_l07_fence2",
-    "land_l07_windmill3",
-    "land_l10",
-    "land_l10_reeds0",
-    "land_l10_heron1",
-    "land_l10_reeds2",
-    "land_l10_reeds3",
-    "land_l10_heron4",
+    "land_s02l02",
+    "land_s02l02_pine0",
+    "land_s02l02_deer1",
+    "land_s02l02_pine2",
+    "land_s02l02_pine3",
+    "land_r02l01",
+    "land_r02l01_pine0",
+    "land_r02l01_pine1",
+    "land_r02l01_deer2",
+    "land_r02l01_pine3",
+    "land_r02l02",
+    "land_r02l02_pine0",
+    "land_r02l02_pine1",
+    "land_r02l02_deer2",
+    "land_r02l02_pine3",
+    "land_r02l03",
+    "land_r02l03_pine0",
+    "land_r02l03_pine1",
+    "land_r02l03_deer2",
+    "land_r02l03_pine3",
+    "land_r02l03_pine4",
+    "land_r02l08",
+    "land_r02l08_reeds0",
+    "land_r02l08_heron1",
+    "land_r02l08_reeds2",
+    "land_r02l08_reeds3",
+    "land_r02l08_heron4",
+    "land_r02l09",
+    "land_r02l09_cow0",
+    "land_r02l09_cow1",
+    "land_r02l09_fence2",
+    "land_r02l09_windmill3",
     "turkeys"
    ]
   },
@@ -294,90 +276,64 @@
    "estSeconds": 53,
    "propIds": [
     "foothill",
-    "land_l01",
-    "land_l01_bison0",
-    "land_l01_bison1",
-    "land_l01_bison2",
-    "land_l01_bison3",
+    "land_s03l01",
+    "land_s03l01_bison0",
+    "land_s03l01_bison1",
+    "land_s03l01_bison2",
+    "land_s03l01_bison3",
     "ground",
-    "land_l02",
-    "land_l02_windmill0",
-    "land_l02_cow1",
-    "land_l02_fence2",
-    "land_l02_cow3",
-    "land_l03",
-    "land_l03_bison0",
-    "land_l03_bison1",
-    "land_l03_bison2",
-    "land_l03_bison3",
-    "land_l04",
-    "land_l04_barn0",
-    "land_l04_fence1",
-    "land_l04_cow2",
-    "land_l04_windmill3",
-    "land_l05",
-    "land_l05_barn0",
-    "land_l05_fence1",
-    "land_l05_cow2",
-    "land_l05_windmill3",
-    "land_l06",
-    "land_l06_pine0",
-    "land_l06_pine1",
-    "land_l06_deer2",
-    "land_l06_pine3",
-    "land_l07",
-    "land_l07_pine0",
-    "land_l07_deer1",
-    "land_l07_pine2",
-    "land_l07_reeds3",
-    "land_l08",
-    "land_l08_pine0",
-    "land_l08_deer1",
-    "land_l08_pine2",
-    "land_l08_reeds3",
-    "land_l09",
-    "land_l09_reeds0",
-    "land_l09_heron1",
-    "land_l09_reeds2",
-    "land_l09_reeds3",
-    "land_l09_heron4",
-    "land_l10",
-    "land_l10_pine0",
-    "land_l10_deer1",
-    "land_l10_pine2",
-    "land_l10_pine3",
-    "land_l11",
-    "land_l11_pine0",
-    "land_l11_pine1",
-    "land_l11_deer2",
-    "land_l11_pine3",
-    "land_l12",
-    "land_l12_windmill0",
-    "land_l12_cow1",
-    "land_l12_fence2",
-    "land_l12_cow3",
-    "land_l13",
-    "land_l13_windmill0",
-    "land_l13_cow1",
-    "land_l13_fence2",
-    "land_l13_cow3",
-    "land_l14",
-    "land_l14_pine0",
-    "land_l14_pine1",
-    "land_l14_deer2",
-    "land_l14_pine3",
-    "land_l14_pine4",
-    "land_l15",
-    "land_l15_cow0",
-    "land_l15_cow1",
-    "land_l15_fence2",
-    "land_l15_windmill3",
-    "land_l17",
-    "land_l17_reeds0",
-    "land_l17_heron1",
-    "land_l17_reeds2",
-    "land_l17_reeds3",
-    "land_l17_heron4"
+    "land_r03l03",
+    "land_r03l03_windmill0",
+    "land_r03l03_cow1",
+    "land_r03l03_fence2",
+    "land_r03l03_cow3",
+    "land_r03l04",
+    "land_r03l04_barn0",
+    "land_r03l04_fence1",
+    "land_r03l04_cow2",
+    "land_r03l04_windmill3",
+    "land_r03l05",
+    "land_r03l05_windmill0",
+    "land_r03l05_cow1",
+    "land_r03l05_fence2",
+    "land_r03l05_cow3",
+    "land_r03l06",
+    "land_r03l06_barn0",
+    "land_r03l06_fence1",
+    "land_r03l06_cow2",
+    "land_r03l06_windmill3",
+    "land_r03l07",
+    "land_r03l07_pine0",
+    "land_r03l07_deer1",
+    "land_r03l07_pine2",
+    "land_r03l07_reeds3",
+    "land_r03l10",
+    "land_r03l10_reeds0",
+    "land_r03l10_heron1",
+    "land_r03l10_reeds2",
+    "land_r03l10_reeds3",
+    "land_r03l10_heron4",
+    "land_r03l11",
+    "land_r03l11_bison0",
+    "land_r03l11_bison1",
+    "land_r03l11_bison2",
+    "land_r03l11_bison3",
+    "land_r03l12",
+    "land_r03l12_windmill0",
+    "land_r03l12_cow1",
+    "land_r03l12_fence2",
+    "land_r03l12_cow3",
+    "land_r03l13",
+    "land_r03l13_cow0",
+    "land_r03l13_cow1",
+    "land_r03l13_fence2",
+    "land_r03l13_windmill3",
+    "land_r03l16",
+    "land_r03l16_reeds0",
+    "land_r03l16_heron1",
+    "land_r03l16_reeds2",
+    "land_r03l16_reeds3",
+    "land_r03l16_heron4"
    ]
   },
   {
@@ -405,90 +361,64 @@
    "estSeconds": 32,
    "propIds": [
     "foothill",
-    "land_l01",
-    "land_l01_bison0",
-    "land_l01_bison1",
-    "land_l01_bison2",
-    "land_l01_bison3",
+    "land_s03l01",
+    "land_s03l01_bison0",
+    "land_s03l01_bison1",
+    "land_s03l01_bison2",
+    "land_s03l01_bison3",
     "ground",
-    "land_l02",
-    "land_l02_windmill0",
-    "land_l02_cow1",
-    "land_l02_fence2",
-    "land_l02_cow3",
-    "land_l03",
-    "land_l03_bison0",
-    "land_l03_bison1",
-    "land_l03_bison2",
-    "land_l03_bison3",
-    "land_l04",
-    "land_l04_barn0",
-    "land_l04_fence1",
-    "land_l04_cow2",
-    "land_l04_windmill3",
-    "land_l05",
-    "land_l05_barn0",
-    "land_l05_fence1",
-    "land_l05_cow2",
-    "land_l05_windmill3",
-    "land_l06",
-    "land_l06_pine0",
-    "land_l06_pine1",
-    "land_l06_deer2",
-    "land_l06_pine3",
-    "land_l07",
-    "land_l07_pine0",
-    "land_l07_deer1",
-    "land_l07_pine2",
-    "land_l07_reeds3",
-    "land_l08",
-    "land_l08_pine0",
-    "land_l08_deer1",
-    "land_l08_pine2",
-    "land_l08_reeds3",
-    "land_l09",
-    "land_l09_reeds0",
-    "land_l09_heron1",
-    "land_l09_reeds2",
-    "land_l09_reeds3",
-    "land_l09_heron4",
-    "land_l10",
-    "land_l10_pine0",
-    "land_l10_deer1",
-    "land_l10_pine2",
-    "land_l10_pine3",
-    "land_l11",
-    "land_l11_pine0",
-    "land_l11_pine1",
-    "land_l11_deer2",
-    "land_l11_pine3",
-    "land_l12",
-    "land_l12_windmill0",
-    "land_l12_cow1",
-    "land_l12_fence2",
-    "land_l12_cow3",
-    "land_l13",
-    "land_l13_windmill0",
-    "land_l13_cow1",
-    "land_l13_fence2",
-    "land_l13_cow3",
-    "land_l14",
-    "land_l14_pine0",
-    "land_l14_pine1",
-    "land_l14_deer2",
-    "land_l14_pine3",
-    "land_l14_pine4",
-    "land_l15",
-    "land_l15_cow0",
-    "land_l15_cow1",
-    "land_l15_fence2",
-    "land_l15_windmill3",
-    "land_l17",
-    "land_l17_reeds0",
-    "land_l17_heron1",
-    "land_l17_reeds2",
-    "land_l17_reeds3",
-    "land_l17_heron4"
+    "land_r03l03",
+    "land_r03l03_windmill0",
+    "land_r03l03_cow1",
+    "land_r03l03_fence2",
+    "land_r03l03_cow3",
+    "land_r03l04",
+    "land_r03l04_barn0",
+    "land_r03l04_fence1",
+    "land_r03l04_cow2",
+    "land_r03l04_windmill3",
+    "land_r03l05",
+    "land_r03l05_windmill0",
+    "land_r03l05_cow1",
+    "land_r03l05_fence2",
+    "land_r03l05_cow3",
+    "land_r03l06",
+    "land_r03l06_barn0",
+    "land_r03l06_fence1",
+    "land_r03l06_cow2",
+    "land_r03l06_windmill3",
+    "land_r03l07",
+    "land_r03l07_pine0",
+    "land_r03l07_deer1",
+    "land_r03l07_pine2",
+    "land_r03l07_reeds3",
+    "land_r03l10",
+    "land_r03l10_reeds0",
+    "land_r03l10_heron1",
+    "land_r03l10_reeds2",
+    "land_r03l10_reeds3",
+    "land_r03l10_heron4",
+    "land_r03l11",
+    "land_r03l11_bison0",
+    "land_r03l11_bison1",
+    "land_r03l11_bison2",
+    "land_r03l11_bison3",
+    "land_r03l12",
+    "land_r03l12_windmill0",
+    "land_r03l12_cow1",
+    "land_r03l12_fence2",
+    "land_r03l12_cow3",
+    "land_r03l13",
+    "land_r03l13_cow0",
+    "land_r03l13_cow1",
+    "land_r03l13_fence2",
+    "land_r03l13_windmill3",
+    "land_r03l16",
+    "land_r03l16_reeds0",
+    "land_r03l16_heron1",
+    "land_r03l16_reeds2",
+    "land_r03l16_reeds3",
+    "land_r03l16_heron4"
    ]
   },
   {
@@ -515,90 +445,64 @@
    "estSeconds": 18,
    "propIds": [
     "foothill",
-    "land_l01",
-    "land_l01_bison0",
-    "land_l01_bison1",
-    "land_l01_bison2",
-    "land_l01_bison3",
+    "land_s03l01",
+    "land_s03l01_bison0",
+    "land_s03l01_bison1",
+    "land_s03l01_bison2",
+    "land_s03l01_bison3",
     "ground",
-    "land_l02",
-    "land_l02_windmill0",
-    "land_l02_cow1",
-    "land_l02_fence2",
-    "land_l02_cow3",
-    "land_l03",
-    "land_l03_bison0",
-    "land_l03_bison1",
-    "land_l03_bison2",
-    "land_l03_bison3",
-    "land_l04",
-    "land_l04_barn0",
-    "land_l04_fence1",
-    "land_l04_cow2",
-    "land_l04_windmill3",
-    "land_l05",
-    "land_l05_barn0",
-    "land_l05_fence1",
-    "land_l05_cow2",
-    "land_l05_windmill3",
-    "land_l06",
-    "land_l06_pine0",
-    "land_l06_pine1",
-    "land_l06_deer2",
-    "land_l06_pine3",
-    "land_l07",
-    "land_l07_pine0",
-    "land_l07_deer1",
-    "land_l07_pine2",
-    "land_l07_reeds3",
-    "land_l08",
-    "land_l08_pine0",
-    "land_l08_deer1",
-    "land_l08_pine2",
-    "land_l08_reeds3",
-    "land_l09",
-    "land_l09_reeds0",
-    "land_l09_heron1",
-    "land_l09_reeds2",
-    "land_l09_reeds3",
-    "land_l09_heron4",
-    "land_l10",
-    "land_l10_pine0",
-    "land_l10_deer1",
-    "land_l10_pine2",
-    "land_l10_pine3",
-    "land_l11",
-    "land_l11_pine0",
-    "land_l11_pine1",
-    "land_l11_deer2",
-    "land_l11_pine3",
-    "land_l12",
-    "land_l12_windmill0",
-    "land_l12_cow1",
-    "land_l12_fence2",
-    "land_l12_cow3",
-    "land_l13",
-    "land_l13_windmill0",
-    "land_l13_cow1",
-    "land_l13_fence2",
-    "land_l13_cow3",
-    "land_l14",
-    "land_l14_pine0",
-    "land_l14_pine1",
-    "land_l14_deer2",
-    "land_l14_pine3",
-    "land_l14_pine4",
-    "land_l15",
-    "land_l15_cow0",
-    "land_l15_cow1",
-    "land_l15_fence2",
-    "land_l15_windmill3",
-    "land_l17",
-    "land_l17_reeds0",
-    "land_l17_heron1",
-    "land_l17_reeds2",
-    "land_l17_reeds3",
-    "land_l17_heron4"
+    "land_r03l03",
+    "land_r03l03_windmill0",
+    "land_r03l03_cow1",
+    "land_r03l03_fence2",
+    "land_r03l03_cow3",
+    "land_r03l04",
+    "land_r03l04_barn0",
+    "land_r03l04_fence1",
+    "land_r03l04_cow2",
+    "land_r03l04_windmill3",
+    "land_r03l05",
+    "land_r03l05_windmill0",
+    "land_r03l05_cow1",
+    "land_r03l05_fence2",
+    "land_r03l05_cow3",
+    "land_r03l06",
+    "land_r03l06_barn0",
+    "land_r03l06_fence1",
+    "land_r03l06_cow2",
+    "land_r03l06_windmill3",
+    "land_r03l07",
+    "land_r03l07_pine0",
+    "land_r03l07_deer1",
+    "land_r03l07_pine2",
+    "land_r03l07_reeds3",
+    "land_r03l10",
+    "land_r03l10_reeds0",
+    "land_r03l10_heron1",
+    "land_r03l10_reeds2",
+    "land_r03l10_reeds3",
+    "land_r03l10_heron4",
+    "land_r03l11",
+    "land_r03l11_bison0",
+    "land_r03l11_bison1",
+    "land_r03l11_bison2",
+    "land_r03l11_bison3",
+    "land_r03l12",
+    "land_r03l12_windmill0",
+    "land_r03l12_cow1",
+    "land_r03l12_fence2",
+    "land_r03l12_cow3",
+    "land_r03l13",
+    "land_r03l13_cow0",
+    "land_r03l13_cow1",
+    "land_r03l13_fence2",
+    "land_r03l13_windmill3",
+    "land_r03l16",
+    "land_r03l16_reeds0",
+    "land_r03l16_heron1",
+    "land_r03l16_reeds2",
+    "land_r03l16_reeds3",
+    "land_r03l16_heron4"
    ]
   },
   {
@@ -625,7 +529,7 @@
     "s04.l05",
     "s04.l06"
    ],
-   "estSeconds": 19
+   "estSeconds": 42
   },
   {
    "scene": "s04",
@@ -650,7 +554,7 @@
     "s04.l07",
     "s04.l08"
    ],
-   "estSeconds": 12
+   "estSeconds": 14
   },
   {
    "scene": "s04",
@@ -721,7 +625,7 @@
     "s04.l17",
     "s04.l18"
    ],
-   "estSeconds": 17
+   "estSeconds": 33
   },
   {
    "scene": "s05",
@@ -769,7 +673,7 @@
     "s05.l06",
     "s05.l07"
    ],
-   "estSeconds": 19
+   "estSeconds": 48
   },
   {
    "scene": "s06",
@@ -791,7 +695,7 @@
     "s06.l01",
     "s06.l02"
    ],
-   "estSeconds": 15
+   "estSeconds": 18
   },
   {
    "scene": "s06",
@@ -813,7 +717,7 @@
     "s06.l05",
     "s06.l06"
    ],
-   "estSeconds": 45
+   "estSeconds": 51
   },
   {
    "scene": "s07",
@@ -869,7 +773,7 @@
     "s08.l04",
     "s08.l05"
    ],
-   "estSeconds": 18
+   "estSeconds": 36
   },
   {
    "scene": "s08",
@@ -890,7 +794,7 @@
     "s08.l06",
     "s08.l07"
    ],
-   "estSeconds": 14
+   "estSeconds": 15
   },
   {
    "scene": "s08",
@@ -915,7 +819,7 @@
     "s08.l10",
     "s08.l11"
    ],
-   "estSeconds": 12
+   "estSeconds": 37
   },
   {
    "scene": "s08",
@@ -941,7 +845,7 @@
     "s08.l15",
     "s08.l16"
    ],
-   "estSeconds": 21
+   "estSeconds": 28
   },
   {
    "scene": "s09",
@@ -967,7 +871,7 @@
     "s09.l05",
     "s09.l06"
    ],
-   "estSeconds": 25
+   "estSeconds": 44
   },
   {
    "scene": "s09",
@@ -1041,7 +945,7 @@
     "s09.l20",
     "s09.l21"
    ],
-   "estSeconds": 35
+   "estSeconds": 63
   },
   {
    "scene": "s10",
@@ -1062,7 +966,7 @@
     "s10.l02",
     "s10.l03"
    ],
-   "estSeconds": 12
+   "estSeconds": 15
   },
   {
    "scene": "s10",
@@ -1079,7 +983,7 @@
     "s10.l04",
     "s10.l05"
    ],
-   "estSeconds": 11
+   "estSeconds": 26
   },
   {
    "scene": "s10",
@@ -1103,7 +1007,7 @@
     "s10.l09",
     "s10.l10"
    ],
-   "estSeconds": 35
+   "estSeconds": 41
   },
   {
    "scene": "s11",
@@ -1126,7 +1030,7 @@
     "s11.l04",
     "s11.l05"
    ],
-   "estSeconds": 26
+   "estSeconds": 31
   },
   {
    "scene": "s11",
@@ -1150,7 +1054,7 @@
     "s11.l09",
     "s11.l10"
    ],
-   "estSeconds": 8
+   "estSeconds": 21
   },
   {
    "scene": "s11",
@@ -1181,7 +1085,7 @@
     "s11.l21",
     "s11.l22"
    ],
-   "estSeconds": 56
+   "estSeconds": 78
   },
   {
    "scene": "s12",
@@ -1206,7 +1110,7 @@
     "s12.l05",
     "s12.l06"
    ],
-   "estSeconds": 21
+   "estSeconds": 44
   },
   {
    "scene": "s12",
@@ -1231,7 +1135,7 @@
     "s12.l11",
     "s12.l12"
    ],
-   "estSeconds": 21
+   "estSeconds": 39
   },
   {
    "scene": "s13",
@@ -1259,7 +1163,7 @@
     "s13.l07",
     "s13.l08"
    ],
-   "estSeconds": 29
+   "estSeconds": 43
   },
   {
    "scene": "s13",
@@ -1314,7 +1218,7 @@
     "s13.l21",
     "s13.l22"
    ],
-   "estSeconds": 40
+   "estSeconds": 44
   },
   {
    "scene": "s14",
@@ -1341,7 +1245,7 @@
     "s14.l05",
     "s14.l06"
    ],
-   "estSeconds": 23
+   "estSeconds": 43
   },
   {
    "scene": "s14",
@@ -1366,7 +1270,7 @@
     "s14.l12",
     "s14.l13"
    ],
-   "estSeconds": 17
+   "estSeconds": 34
   },
   {
    "scene": "s15",
@@ -1387,7 +1291,7 @@
     "s15.l02",
     "s15.l03"
    ],
-   "estSeconds": 33
+   "estSeconds": 40
   },
   {
    "scene": "s15",
@@ -1412,7 +1316,7 @@
     "s15.l05",
     "s15.l06"
    ],
-   "estSeconds": 32
+   "estSeconds": 42
   },
   {
    "scene": "s15",
@@ -1479,7 +1383,7 @@
     "s16.l09",
     "s16.l10"
    ],
-   "estSeconds": 33
+   "estSeconds": 50
   },
   {
    "scene": "s16",
@@ -1504,7 +1408,7 @@
     "s16.l14",
     "s16.l15"
    ],
-   "estSeconds": 30
+   "estSeconds": 37
   },
   {
    "scene": "s16",
@@ -1525,7 +1429,7 @@
     "s16.l19",
     "s16.l20"
    ],
-   "estSeconds": 25
+   "estSeconds": 33
   },
   {
    "scene": "s17",
@@ -1547,7 +1451,7 @@
     "s17.l02",
     "s17.l03"
    ],
-   "estSeconds": 26
+   "estSeconds": 27
   },
   {
    "scene": "s17",
@@ -1633,7 +1537,7 @@
     "s18.l03",
     "s18.l04"
    ],
-   "estSeconds": 29
+   "estSeconds": 60
   },
   {
    "scene": "s18",
@@ -1653,7 +1557,7 @@
    "lineIds": [
     "s18.l05"
    ],
-   "estSeconds": 26
+   "estSeconds": 28
   },
   {
    "scene": "s19",
@@ -1680,7 +1584,7 @@
     "s19.l04",
     "s19.l05"
    ],
-   "estSeconds": 58
+   "estSeconds": 64
   },
   {
    "scene": "s19",
@@ -1723,7 +1627,7 @@
     "s20.l02",
     "s20.l03"
    ],
-   "estSeconds": 38
+   "estSeconds": 81
   },
   {
    "scene": "s20",
@@ -1762,7 +1666,7 @@
     "s21.l01",
     "s21.l02"
    ],
-   "estSeconds": 17
+   "estSeconds": 20
   },
   {
    "scene": "s21",
@@ -1786,7 +1690,7 @@
     "s21.l05",
     "s21.l06"
    ],
-   "estSeconds": 27
+   "estSeconds": 43
   },
   {
    "scene": "s21",
@@ -1807,15 +1711,69 @@
   },
   {
    "scene": "s22",
-   "lines": "",
-   "title": "Epilogue (pending rewrite)",
-   "desc": "Held until the rewrite decides its use.",
+   "lines": "1-5",
+   "title": "We got",
+   "desc": "The epilogue's line, read in full and lettered by the front laser on a dark screen; then the people it names rise as foreground silhouettes, each charge answered.",
    "props": [],
-   "caps": [],
+   "caps": [
+    "laser.draw",
+    "light.multi"
+   ],
    "sound": "",
    "id": "s22.sh01",
-   "lineIds": [],
-   "estSeconds": 6
+   "lineIds": [
+    "s22.l01",
+    "s22.l02",
+    "s22.l03",
+    "s22.l04",
+    "s22.l05"
+   ],
+   "estSeconds": 42
+  },
+  {
+   "scene": "s22",
+   "lines": "6-11",
+   "title": "Control, or repair",
+   "desc": "The levee line and the acetate map return; control lines dim one by one as the repair lines name land, treaty rights and names given back.",
+   "props": [],
+   "caps": [
+    "light.multi",
+    "laser.draw"
+   ],
+   "sound": "",
+   "id": "s22.sh02",
+   "lineIds": [
+    "s22.l06",
+    "s22.l07",
+    "s22.l08",
+    "s22.l09",
+    "s22.l10",
+    "s22.l11"
+   ],
+   "estSeconds": 78
+  },
+  {
+   "scene": "s22",
+   "lines": "12-18",
+   "title": "We built it",
+   "desc": "The litany of names, each a figure joining one line across the screen; all lamps up on 'We built it'.",
+   "props": [],
+   "caps": [
+    "light.multi",
+    "sync.beat"
+   ],
+   "sound": "final chord",
+   "id": "s22.sh03",
+   "lineIds": [
+    "s22.l12",
+    "s22.l13",
+    "s22.l14",
+    "s22.l15",
+    "s22.l16",
+    "s22.l17",
+    "s22.l18"
+   ],
+   "estSeconds": 50
   }
  ]
 }

@@ -22,6 +22,11 @@ from pathlib import Path
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from pyiv.files import RealFilesystem  # noqa: E402
+
+from shadowmaster.model.production import ProductionLoader  # noqa: E402
+
 FADE_S = 1.2          # crossfade between places
 DRIFT_CM = 70         # each place drifts this far either side of centre
 LAND_Y = -95          # horizon baseline for terrain (cm from screen centre)
@@ -107,10 +112,12 @@ def main(root: Path) -> None:
     plan = json.loads((root / "shot-plan.json").read_text())
     props_doc = json.loads((root / "scene-props.json").read_text())
     staging_dir = root / "staging"
+    # The narration being staged: the production's script (the rewrite) when it names one.
+    production = ProductionLoader(RealFilesystem()).load(str(root))
 
     for n_scene, scene in enumerate(SCENES):
         shots = [s for s in plan["shots"] if s["scene"] == scene]
-        lines = [lid for s in shots for lid in s["lineIds"]]
+        lines = [lid for s in shots for lid in production.shot(s["id"]).line_ids]
         # The whole scene drifts one way; the next scene drifts back the other way.
         direction = 1 if n_scene % 2 == 0 else -1
         # Which terrain owns each line (a line naming no place keeps the one before).
@@ -124,10 +131,10 @@ def main(root: Path) -> None:
             o = owner[lid]
             if o is None:
                 continue
-            if segments and segments[-1][0] == f"land_{o.split('.')[1]}":
+            if segments and segments[-1][0] == "land_" + o.replace(".", ""):
                 segments[-1][3] = lid
             else:
-                segments.append([f"land_{o.split('.')[1]}", geo[o]["terrain"], lid, lid])
+                segments.append(["land_" + o.replace(".", ""), geo[o]["terrain"], lid, lid])
 
         new_props = {}
         # A shadow stage has no cuts: every shot carries the whole scene's choreography, written in
@@ -156,16 +163,16 @@ def main(root: Path) -> None:
                     choreography.append(step("fade_prop", id=prop, to=0.0, start=f"{nxt}.start-{FADE_S}s",
                                              end=f"{nxt}.start"))
                 prop_ids.append(prop)
-                new_props[prop] = (fig, band, lights)
+                new_props[prop] = (fig, band, lights, first)
             # The ground line is a fixed ledge, like the banana-trunk stage of wayang: puppets are carried
             # along it, so it never has to follow two places drifting opposite ways during a cross-fade.
             if i == 0:
                 choreography.append(step("place_prop", id="ground", figure="ground_strip", band=FG_BAND, x_cm=0,
                                          y_cm=at(GROUND_Y, FG_D), scale=round(FG_SCALE, 4), lights=FG_LIGHTS))
                 prop_ids.append("ground")
-                new_props["ground"] = ("ground_strip", FG_BAND, FG_LIGHTS)
+                new_props["ground"] = ("ground_strip", FG_BAND, FG_LIGHTS, lines[0])
         if scene == "s02":
-            lid = next(l for l in lines if (geo.get(l) or {}).get("places") == ["Allegheny Mountains"])
+            lid = next(l for l in lines if (geo.get(l) or {}).get("turkeys"))
             choreography += [
                 step("place_prop", id="turkeys", figure="turkey", band=FG_BAND, x_cm=at(-direction * 260, FG_D),
                      y_cm=at(GROUND_Y + 4 * FG_SIZE, FG_D), scale=round(FG_SCALE, 4), lights=FG_LIGHTS, opacity=0.0),
@@ -272,15 +279,14 @@ def main(root: Path) -> None:
         if scene == "s02":
             keep.append({"id": "turkeys", "prop": "Turkeys (rod puppets)", "band": FG_BAND, "lights": FG_LIGHTS,
                          "motion": "walk the ground line during the Alleghenies line, then fade"})
-        for pid, (fig, band, lights) in new_props.items():
+        for pid, (fig, band, lights, first) in new_props.items():
             if pid == "ground":
                 keep.append({"id": pid, "prop": "Ground line with grass tufts (foreground floor)", "band": band,
                              "lights": lights, "motion": "a fixed ledge; the foreground puppets are carried along it"})
                 continue
-            first = pid.split("_")[1]
             kind = "Terrain" if band == MID_BAND else "Foreground"
             keep.append({"id": pid, "prop": f"{kind}: {fig.replace('_', ' ')}", "band": band, "lights": lights,
-                         "motion": f"fades in on {scene}.{first}, drifts sideways, fades out for the next place"})
+                         "motion": f"fades in on {first}, drifts sideways, fades out for the next place"})
         sp["props"] = keep
         sp["lightPlan"] = ("K tight key spot and W soft wash side by side 750 cm back: the foreground blocks both "
                            "(black), the place terrain only K (grey), the far range only W (pale, blurred); overhead projectors O1 (stage left) and O2 (stage right) stand either side "

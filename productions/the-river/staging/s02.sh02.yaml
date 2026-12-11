@@ -34,12 +34,18 @@ steps:
         north:
           center: [-91.0, 42.5]
           span_deg: 16
+        itasca:
+          center: [-94.5, 46.5]
+          span_deg: 10
         east:
           center: [-79.0, 40.5]
           span_deg: 18
         south:
           center: [-91.5, 31.5]
           span_deg: 20
+        midwest:
+          center: [-91.5, 39.0]
+          span_deg: 30
         basin:
           center: [-94.0, 39.0]
           span_deg: 36
@@ -65,12 +71,18 @@ steps:
         north:
           center: [-91.0, 42.5]
           span_deg: 16
+        itasca:
+          center: [-94.5, 46.5]
+          span_deg: 10
         east:
           center: [-79.0, 40.5]
           span_deg: 18
         south:
           center: [-91.5, 31.5]
           span_deg: 20
+        midwest:
+          center: [-91.5, 39.0]
+          span_deg: 30
         basin:
           center: [-94.0, 39.0]
           span_deg: 36
@@ -116,10 +128,10 @@ steps:
       - [-12.96, -19.66]
       - [12.96, -19.66]
       start: s02.l01.start-1.2s
-      end: s02.l10.end+1.2s
+      end: r02.l09.end+1.2s
 - do:
     place_prop:
-      id: land_l01
+      id: land_s02l01
       figure: idaho_sawtooth
       band: D6
       x_cm: -33.6
@@ -129,17 +141,17 @@ steps:
       opacity: 1.0
 - do:
     move_prop:
-      id: land_l01
+      id: land_s02l01
       path:
       - [-33.6, -45.6]
       - [33.6, -45.6]
       start: s02.l01.start-1.2s
       end: s02.l01.end+1.2s
 - do:
-    fade_prop: {id: land_l01, to: 0.0, start: s02.l02.start-1.2s, end: s02.l02.start}
+    fade_prop: {id: land_s02l01, to: 0.0, start: s02.l02.start-1.2s, end: s02.l02.start}
 - do:
     place_prop:
-      id: land_l01_pine0
+      id: land_s02l01_pine0
       figure: pine
       band: D5
       x_cm: -145.6
@@ -149,17 +161,17 @@ steps:
       opacity: 1.0
 - do:
     move_prop:
-      id: land_l01_pine0
+      id: land_s02l01_pine0
       path:
       - [-145.6, -56.0]
       - [-22.4, -56.0]
       start: s02.l01.start-1.2s
       end: s02.l01.end+1.2s
 - do:
-    fade_prop: {id: land_l01_pine0, to: 0.0, start: s02.l02.start-1.2s, end: s02.l02.start}
+    fade_prop: {id: land_s02l01_pine0, to: 0.0, start: s02.l02.start-1.2s, end: s02.l02.start}
 - do:
     place_prop:
-      id: land_l01_pine1
+      id: land_s02l01_pine1
       figure: pine
       band: D5
       x_cm: -120.4
@@ -169,17 +181,17 @@ steps:
       opacity: 1.0
 - do:
     move_prop:
-      id: land_l01_pine1
+      id: land_s02l01_pine1
       path:
       - [-120.4, -56.0]
       - [2.8, -56.0]
       start: s02.l01.start-1.2s
       end: s02.l01.end+1.2s
 - do:
-    fade_prop: {id: land_l01_pine1, to: 0.0, start: s02.l02.start-1.2s, end: s02.l02.start}
+    fade_prop: {id: land_s02l01_pine1, to: 0.0, start: s02.l02.start-1.2s, end: s02.l02.start}
 - do:
     place_prop:
-      id: land_l01_deer2
+      id: land_s02l01_deer2
       figure: deer
       band: D5
       x_cm: -47.6
@@ -189,17 +201,17 @@ steps:
       opacity: 1.0
 - do:
     move_prop:
-      id: land_l01_deer2
+      id: land_s02l01_deer2
       path:
       - [-47.6, -56.0]
       - [75.6, -56.0]
       start: s02.l01.start-1.2s
       end: s02.l01.end+1.2s
 - do:
-    fade_prop: {id: land_l01_deer2, to: 0.0, start: s02.l02.start-1.2s, end: s02.l02.start}
+    fade_prop: {id: land_s02l01_deer2, to: 0.0, start: s02.l02.start-1.2s, end: s02.l02.start}
 - do:
     place_prop:
-      id: land_l01_pine3
+      id: land_s02l01_pine3
       figure: pine
       band: D5
       x_cm: 22.4
@@ -209,14 +221,14 @@ steps:
       opacity: 1.0
 - do:
     move_prop:
-      id: land_l01_pine3
+      id: land_s02l01_pine3
       path:
       - [22.4, -56.0]
       - [145.6, -56.0]
       start: s02.l01.start-1.2s
       end: s02.l01.end+1.2s
 - do:
-    fade_prop: {id: land_l01_pine3, to: 0.0, start: s02.l02.start-1.2s, end: s02.l02.start}
+    fade_prop: {id: land_s02l01_pine3, to: 0.0, start: s02.l02.start-1.2s, end: s02.l02.start}
 - do:
     place_prop:
       id: ground
@@ -228,7 +240,7 @@ steps:
       lights: [K, W, E]
 - do:
     place_prop:
-      id: land_l02
+      id: land_s02l02
       figure: glacier_peaks
       band: D6
       x_cm: -33.6
@@ -237,20 +249,20 @@ steps:
       lights: [K, W]
       opacity: 0.0
 - do:
-    fade_prop: {id: land_l02, to: 1.0, start: s02.l02.start-1.2s, end: s02.l02.start}
+    fade_prop: {id: land_s02l02, to: 1.0, start: s02.l02.start-1.2s, end: s02.l02.start}
 - do:
     move_prop:
-      id: land_l02
+      id: land_s02l02
       path:
       - [-33.6, -45.6]
       - [33.6, -45.6]
       start: s02.l02.start-1.2s
       end: s02.l02.end+1.2s
 - do:
-    fade_prop: {id: land_l02, to: 0.0, start: s02.l03.start-1.2s, end: s02.l03.start}
+    fade_prop: {id: land_s02l02, to: 0.0, start: r02.l01.start-1.2s, end: r02.l01.start}
 - do:
     place_prop:
-      id: land_l02_pine0
+      id: land_s02l02_pine0
       figure: pine
       band: D5
       x_cm: -151.2
@@ -259,20 +271,20 @@ steps:
       lights: [K, W, E]
       opacity: 0.0
 - do:
-    fade_prop: {id: land_l02_pine0, to: 1.0, start: s02.l02.start-1.2s, end: s02.l02.start}
+    fade_prop: {id: land_s02l02_pine0, to: 1.0, start: s02.l02.start-1.2s, end: s02.l02.start}
 - do:
     move_prop:
-      id: land_l02_pine0
+      id: land_s02l02_pine0
       path:
       - [-151.2, -56.0]
       - [-28.0, -56.0]
       start: s02.l02.start-1.2s
       end: s02.l02.end+1.2s
 - do:
-    fade_prop: {id: land_l02_pine0, to: 0.0, start: s02.l03.start-1.2s, end: s02.l03.start}
+    fade_prop: {id: land_s02l02_pine0, to: 0.0, start: r02.l01.start-1.2s, end: r02.l01.start}
 - do:
     place_prop:
-      id: land_l02_deer1
+      id: land_s02l02_deer1
       figure: deer
       band: D5
       x_cm: -72.8
@@ -281,20 +293,20 @@ steps:
       lights: [K, W, E]
       opacity: 0.0
 - do:
-    fade_prop: {id: land_l02_deer1, to: 1.0, start: s02.l02.start-1.2s, end: s02.l02.start}
+    fade_prop: {id: land_s02l02_deer1, to: 1.0, start: s02.l02.start-1.2s, end: s02.l02.start}
 - do:
     move_prop:
-      id: land_l02_deer1
+      id: land_s02l02_deer1
       path:
       - [-72.8, -56.0]
       - [50.4, -56.0]
       start: s02.l02.start-1.2s
       end: s02.l02.end+1.2s
 - do:
-    fade_prop: {id: land_l02_deer1, to: 0.0, start: s02.l03.start-1.2s, end: s02.l03.start}
+    fade_prop: {id: land_s02l02_deer1, to: 0.0, start: r02.l01.start-1.2s, end: r02.l01.start}
 - do:
     place_prop:
-      id: land_l02_pine2
+      id: land_s02l02_pine2
       figure: pine
       band: D5
       x_cm: 5.6
@@ -303,20 +315,20 @@ steps:
       lights: [K, W, E]
       opacity: 0.0
 - do:
-    fade_prop: {id: land_l02_pine2, to: 1.0, start: s02.l02.start-1.2s, end: s02.l02.start}
+    fade_prop: {id: land_s02l02_pine2, to: 1.0, start: s02.l02.start-1.2s, end: s02.l02.start}
 - do:
     move_prop:
-      id: land_l02_pine2
+      id: land_s02l02_pine2
       path:
       - [5.6, -56.0]
       - [128.8, -56.0]
       start: s02.l02.start-1.2s
       end: s02.l02.end+1.2s
 - do:
-    fade_prop: {id: land_l02_pine2, to: 0.0, start: s02.l03.start-1.2s, end: s02.l03.start}
+    fade_prop: {id: land_s02l02_pine2, to: 0.0, start: r02.l01.start-1.2s, end: r02.l01.start}
 - do:
     place_prop:
-      id: land_l02_pine3
+      id: land_s02l02_pine3
       figure: pine
       band: D5
       x_cm: 30.8
@@ -325,21 +337,21 @@ steps:
       lights: [K, W, E]
       opacity: 0.0
 - do:
-    fade_prop: {id: land_l02_pine3, to: 1.0, start: s02.l02.start-1.2s, end: s02.l02.start}
+    fade_prop: {id: land_s02l02_pine3, to: 1.0, start: s02.l02.start-1.2s, end: s02.l02.start}
 - do:
     move_prop:
-      id: land_l02_pine3
+      id: land_s02l02_pine3
       path:
       - [30.8, -56.0]
       - [154.0, -56.0]
       start: s02.l02.start-1.2s
       end: s02.l02.end+1.2s
 - do:
-    fade_prop: {id: land_l02_pine3, to: 0.0, start: s02.l03.start-1.2s, end: s02.l03.start}
+    fade_prop: {id: land_s02l02_pine3, to: 0.0, start: r02.l01.start-1.2s, end: r02.l01.start}
 - do:
     place_prop:
-      id: land_l03
-      figure: new_york_hills
+      id: land_r02l01
+      figure: idaho_sawtooth
       band: D6
       x_cm: -33.6
       y_cm: -45.6
@@ -347,328 +359,86 @@ steps:
       lights: [K, W]
       opacity: 0.0
 - do:
-    fade_prop: {id: land_l03, to: 1.0, start: s02.l03.start-1.2s, end: s02.l03.start}
+    fade_prop: {id: land_r02l01, to: 1.0, start: r02.l01.start-1.2s, end: r02.l01.start}
 - do:
     move_prop:
-      id: land_l03
+      id: land_r02l01
       path:
       - [-33.6, -45.6]
       - [33.6, -45.6]
-      start: s02.l03.start-1.2s
-      end: s02.l03.end+1.2s
+      start: r02.l01.start-1.2s
+      end: r02.l01.end+1.2s
 - do:
-    fade_prop: {id: land_l03, to: 0.0, start: s02.l04.start-1.2s, end: s02.l04.start}
+    fade_prop: {id: land_r02l01, to: 0.0, start: r02.l02.start-1.2s, end: r02.l02.start}
 - do:
     place_prop:
-      id: land_l03_fence0
-      figure: fence
+      id: land_r02l01_pine0
+      figure: pine
       band: D5
-      x_cm: -128.8
+      x_cm: -145.6
       y_cm: -56.0
-      scale: 1.008
+      scale: 0.6048
       lights: [K, W, E]
       opacity: 0.0
 - do:
-    fade_prop: {id: land_l03_fence0, to: 1.0, start: s02.l03.start-1.2s, end: s02.l03.start}
+    fade_prop: {id: land_r02l01_pine0, to: 1.0, start: r02.l01.start-1.2s, end: r02.l01.start}
 - do:
     move_prop:
-      id: land_l03_fence0
+      id: land_r02l01_pine0
       path:
-      - [-128.8, -56.0]
-      - [-5.6, -56.0]
-      start: s02.l03.start-1.2s
-      end: s02.l03.end+1.2s
-- do:
-    fade_prop: {id: land_l03_fence0, to: 0.0, start: s02.l04.start-1.2s, end: s02.l04.start}
-- do:
-    place_prop:
-      id: land_l03_cow1
-      figure: cow
-      band: D5
-      x_cm: -84.0
-      y_cm: -56.0
-      scale: 1.008
-      lights: [K, W, E]
-      opacity: 0.0
-- do:
-    fade_prop: {id: land_l03_cow1, to: 1.0, start: s02.l03.start-1.2s, end: s02.l03.start}
-- do:
-    move_prop:
-      id: land_l03_cow1
-      path:
-      - [-84.0, -56.0]
-      - [39.2, -56.0]
-      start: s02.l03.start-1.2s
-      end: s02.l03.end+1.2s
-- do:
-    fade_prop: {id: land_l03_cow1, to: 0.0, start: s02.l04.start-1.2s, end: s02.l04.start}
-- do:
-    place_prop:
-      id: land_l03_barn2
-      figure: barn
-      band: D5
-      x_cm: -22.4
-      y_cm: -56.0
-      scale: 0.8568
-      lights: [K, W, E]
-      opacity: 0.0
-- do:
-    fade_prop: {id: land_l03_barn2, to: 1.0, start: s02.l03.start-1.2s, end: s02.l03.start}
-- do:
-    move_prop:
-      id: land_l03_barn2
-      path:
+      - [-145.6, -56.0]
       - [-22.4, -56.0]
-      - [100.8, -56.0]
-      start: s02.l03.start-1.2s
-      end: s02.l03.end+1.2s
+      start: r02.l01.start-1.2s
+      end: r02.l01.end+1.2s
 - do:
-    fade_prop: {id: land_l03_barn2, to: 0.0, start: s02.l04.start-1.2s, end: s02.l04.start}
-- do:
-    place_prop:
-      id: land_l03_fence3
-      figure: fence
-      band: D5
-      x_cm: 30.8
-      y_cm: -56.0
-      scale: 1.008
-      lights: [K, W, E]
-      opacity: 0.0
-- do:
-    fade_prop: {id: land_l03_fence3, to: 1.0, start: s02.l03.start-1.2s, end: s02.l03.start}
-- do:
-    move_prop:
-      id: land_l03_fence3
-      path:
-      - [30.8, -56.0]
-      - [154.0, -56.0]
-      start: s02.l03.start-1.2s
-      end: s02.l03.end+1.2s
-- do:
-    fade_prop: {id: land_l03_fence3, to: 0.0, start: s02.l04.start-1.2s, end: s02.l04.start}
+    fade_prop: {id: land_r02l01_pine0, to: 0.0, start: r02.l02.start-1.2s, end: r02.l02.start}
 - do:
     place_prop:
-      id: land_l04
-      figure: allegheny_ridges_wide
-      band: D6
-      x_cm: -33.6
-      y_cm: -45.6
-      scale: 0.4966
-      lights: [K, W]
-      opacity: 0.0
-- do:
-    fade_prop: {id: land_l04, to: 1.0, start: s02.l04.start-1.2s, end: s02.l04.start}
-- do:
-    move_prop:
-      id: land_l04
-      path:
-      - [-33.6, -45.6]
-      - [33.6, -45.6]
-      start: s02.l04.start-1.2s
-      end: s02.l04.end+1.2s
-- do:
-    fade_prop: {id: land_l04, to: 0.0, start: s02.l05.start-1.2s, end: s02.l05.start}
-- do:
-    place_prop:
-      id: land_l04_pine0
+      id: land_r02l01_pine1
       figure: pine
       band: D5
-      x_cm: -156.8
+      x_cm: -120.4
       y_cm: -56.0
       scale: 0.6048
       lights: [K, W, E]
       opacity: 0.0
 - do:
-    fade_prop: {id: land_l04_pine0, to: 1.0, start: s02.l04.start-1.2s, end: s02.l04.start}
+    fade_prop: {id: land_r02l01_pine1, to: 1.0, start: r02.l01.start-1.2s, end: r02.l01.start}
 - do:
     move_prop:
-      id: land_l04_pine0
+      id: land_r02l01_pine1
       path:
-      - [-156.8, -56.0]
-      - [-33.6, -56.0]
-      start: s02.l04.start-1.2s
-      end: s02.l04.end+1.2s
+      - [-120.4, -56.0]
+      - [2.8, -56.0]
+      start: r02.l01.start-1.2s
+      end: r02.l01.end+1.2s
 - do:
-    fade_prop: {id: land_l04_pine0, to: 0.0, start: s02.l05.start-1.2s, end: s02.l05.start}
+    fade_prop: {id: land_r02l01_pine1, to: 0.0, start: r02.l02.start-1.2s, end: r02.l02.start}
 - do:
     place_prop:
-      id: land_l04_pine1
-      figure: pine
-      band: D5
-      x_cm: -131.6
-      y_cm: -56.0
-      scale: 0.6048
-      lights: [K, W, E]
-      opacity: 0.0
-- do:
-    fade_prop: {id: land_l04_pine1, to: 1.0, start: s02.l04.start-1.2s, end: s02.l04.start}
-- do:
-    move_prop:
-      id: land_l04_pine1
-      path:
-      - [-131.6, -56.0]
-      - [-8.4, -56.0]
-      start: s02.l04.start-1.2s
-      end: s02.l04.end+1.2s
-- do:
-    fade_prop: {id: land_l04_pine1, to: 0.0, start: s02.l05.start-1.2s, end: s02.l05.start}
-- do:
-    place_prop:
-      id: land_l04_deer2
+      id: land_r02l01_deer2
       figure: deer
       band: D5
-      x_cm: -8.4
+      x_cm: -47.6
       y_cm: -56.0
       scale: 1.008
       lights: [K, W, E]
       opacity: 0.0
 - do:
-    fade_prop: {id: land_l04_deer2, to: 1.0, start: s02.l04.start-1.2s, end: s02.l04.start}
+    fade_prop: {id: land_r02l01_deer2, to: 1.0, start: r02.l01.start-1.2s, end: r02.l01.start}
 - do:
     move_prop:
-      id: land_l04_deer2
+      id: land_r02l01_deer2
       path:
-      - [-8.4, -56.0]
-      - [114.8, -56.0]
-      start: s02.l04.start-1.2s
-      end: s02.l04.end+1.2s
+      - [-47.6, -56.0]
+      - [75.6, -56.0]
+      start: r02.l01.start-1.2s
+      end: r02.l01.end+1.2s
 - do:
-    fade_prop: {id: land_l04_deer2, to: 0.0, start: s02.l05.start-1.2s, end: s02.l05.start}
+    fade_prop: {id: land_r02l01_deer2, to: 0.0, start: r02.l02.start-1.2s, end: r02.l02.start}
 - do:
     place_prop:
-      id: land_l04_pine3
-      figure: pine
-      band: D5
-      x_cm: 28.0
-      y_cm: -56.0
-      scale: 0.6048
-      lights: [K, W, E]
-      opacity: 0.0
-- do:
-    fade_prop: {id: land_l04_pine3, to: 1.0, start: s02.l04.start-1.2s, end: s02.l04.start}
-- do:
-    move_prop:
-      id: land_l04_pine3
-      path:
-      - [28.0, -56.0]
-      - [151.2, -56.0]
-      start: s02.l04.start-1.2s
-      end: s02.l04.end+1.2s
-- do:
-    fade_prop: {id: land_l04_pine3, to: 0.0, start: s02.l05.start-1.2s, end: s02.l05.start}
-- do:
-    place_prop:
-      id: land_l05
-      figure: minnesota_pines
-      band: D6
-      x_cm: -33.6
-      y_cm: -45.6
-      scale: 0.4966
-      lights: [K, W]
-      opacity: 0.0
-- do:
-    fade_prop: {id: land_l05, to: 1.0, start: s02.l05.start-1.2s, end: s02.l05.start}
-- do:
-    move_prop:
-      id: land_l05
-      path:
-      - [-33.6, -45.6]
-      - [33.6, -45.6]
-      start: s02.l05.start-1.2s
-      end: s02.l05.end+1.2s
-- do:
-    fade_prop: {id: land_l05, to: 0.0, start: s02.l06.start-1.2s, end: s02.l06.start}
-- do:
-    place_prop:
-      id: land_l05_pine0
-      figure: pine
-      band: D5
-      x_cm: -154.0
-      y_cm: -56.0
-      scale: 0.6048
-      lights: [K, W, E]
-      opacity: 0.0
-- do:
-    fade_prop: {id: land_l05_pine0, to: 1.0, start: s02.l05.start-1.2s, end: s02.l05.start}
-- do:
-    move_prop:
-      id: land_l05_pine0
-      path:
-      - [-154.0, -56.0]
-      - [-30.8, -56.0]
-      start: s02.l05.start-1.2s
-      end: s02.l05.end+1.2s
-- do:
-    fade_prop: {id: land_l05_pine0, to: 0.0, start: s02.l06.start-1.2s, end: s02.l06.start}
-- do:
-    place_prop:
-      id: land_l05_pine1
-      figure: pine
-      band: D5
-      x_cm: -128.8
-      y_cm: -56.0
-      scale: 0.6048
-      lights: [K, W, E]
-      opacity: 0.0
-- do:
-    fade_prop: {id: land_l05_pine1, to: 1.0, start: s02.l05.start-1.2s, end: s02.l05.start}
-- do:
-    move_prop:
-      id: land_l05_pine1
-      path:
-      - [-128.8, -56.0]
-      - [-5.6, -56.0]
-      start: s02.l05.start-1.2s
-      end: s02.l05.end+1.2s
-- do:
-    fade_prop: {id: land_l05_pine1, to: 0.0, start: s02.l06.start-1.2s, end: s02.l06.start}
-- do:
-    place_prop:
-      id: land_l05_deer2
-      figure: deer
-      band: D5
-      x_cm: -72.8
-      y_cm: -56.0
-      scale: 1.008
-      lights: [K, W, E]
-      opacity: 0.0
-- do:
-    fade_prop: {id: land_l05_deer2, to: 1.0, start: s02.l05.start-1.2s, end: s02.l05.start}
-- do:
-    move_prop:
-      id: land_l05_deer2
-      path:
-      - [-72.8, -56.0]
-      - [50.4, -56.0]
-      start: s02.l05.start-1.2s
-      end: s02.l05.end+1.2s
-- do:
-    fade_prop: {id: land_l05_deer2, to: 0.0, start: s02.l06.start-1.2s, end: s02.l06.start}
-- do:
-    place_prop:
-      id: land_l05_pine3
-      figure: pine
-      band: D5
-      x_cm: -2.8
-      y_cm: -56.0
-      scale: 0.6048
-      lights: [K, W, E]
-      opacity: 0.0
-- do:
-    fade_prop: {id: land_l05_pine3, to: 1.0, start: s02.l05.start-1.2s, end: s02.l05.start}
-- do:
-    move_prop:
-      id: land_l05_pine3
-      path:
-      - [-2.8, -56.0]
-      - [120.4, -56.0]
-      start: s02.l05.start-1.2s
-      end: s02.l05.end+1.2s
-- do:
-    fade_prop: {id: land_l05_pine3, to: 0.0, start: s02.l06.start-1.2s, end: s02.l06.start}
-- do:
-    place_prop:
-      id: land_l05_pine4
+      id: land_r02l01_pine3
       figure: pine
       band: D5
       x_cm: 22.4
@@ -677,20 +447,262 @@ steps:
       lights: [K, W, E]
       opacity: 0.0
 - do:
-    fade_prop: {id: land_l05_pine4, to: 1.0, start: s02.l05.start-1.2s, end: s02.l05.start}
+    fade_prop: {id: land_r02l01_pine3, to: 1.0, start: r02.l01.start-1.2s, end: r02.l01.start}
 - do:
     move_prop:
-      id: land_l05_pine4
+      id: land_r02l01_pine3
       path:
       - [22.4, -56.0]
       - [145.6, -56.0]
-      start: s02.l05.start-1.2s
-      end: s02.l05.end+1.2s
+      start: r02.l01.start-1.2s
+      end: r02.l01.end+1.2s
 - do:
-    fade_prop: {id: land_l05_pine4, to: 0.0, start: s02.l06.start-1.2s, end: s02.l06.start}
+    fade_prop: {id: land_r02l01_pine3, to: 0.0, start: r02.l02.start-1.2s, end: r02.l02.start}
 - do:
     place_prop:
-      id: land_l06
+      id: land_r02l02
+      figure: allegheny_ridges_wide
+      band: D6
+      x_cm: -33.6
+      y_cm: -45.6
+      scale: 0.4966
+      lights: [K, W]
+      opacity: 0.0
+- do:
+    fade_prop: {id: land_r02l02, to: 1.0, start: r02.l02.start-1.2s, end: r02.l02.start}
+- do:
+    move_prop:
+      id: land_r02l02
+      path:
+      - [-33.6, -45.6]
+      - [33.6, -45.6]
+      start: r02.l02.start-1.2s
+      end: r02.l02.end+1.2s
+- do:
+    fade_prop: {id: land_r02l02, to: 0.0, start: r02.l03.start-1.2s, end: r02.l03.start}
+- do:
+    place_prop:
+      id: land_r02l02_pine0
+      figure: pine
+      band: D5
+      x_cm: -156.8
+      y_cm: -56.0
+      scale: 0.6048
+      lights: [K, W, E]
+      opacity: 0.0
+- do:
+    fade_prop: {id: land_r02l02_pine0, to: 1.0, start: r02.l02.start-1.2s, end: r02.l02.start}
+- do:
+    move_prop:
+      id: land_r02l02_pine0
+      path:
+      - [-156.8, -56.0]
+      - [-33.6, -56.0]
+      start: r02.l02.start-1.2s
+      end: r02.l02.end+1.2s
+- do:
+    fade_prop: {id: land_r02l02_pine0, to: 0.0, start: r02.l03.start-1.2s, end: r02.l03.start}
+- do:
+    place_prop:
+      id: land_r02l02_pine1
+      figure: pine
+      band: D5
+      x_cm: -131.6
+      y_cm: -56.0
+      scale: 0.6048
+      lights: [K, W, E]
+      opacity: 0.0
+- do:
+    fade_prop: {id: land_r02l02_pine1, to: 1.0, start: r02.l02.start-1.2s, end: r02.l02.start}
+- do:
+    move_prop:
+      id: land_r02l02_pine1
+      path:
+      - [-131.6, -56.0]
+      - [-8.4, -56.0]
+      start: r02.l02.start-1.2s
+      end: r02.l02.end+1.2s
+- do:
+    fade_prop: {id: land_r02l02_pine1, to: 0.0, start: r02.l03.start-1.2s, end: r02.l03.start}
+- do:
+    place_prop:
+      id: land_r02l02_deer2
+      figure: deer
+      band: D5
+      x_cm: -8.4
+      y_cm: -56.0
+      scale: 1.008
+      lights: [K, W, E]
+      opacity: 0.0
+- do:
+    fade_prop: {id: land_r02l02_deer2, to: 1.0, start: r02.l02.start-1.2s, end: r02.l02.start}
+- do:
+    move_prop:
+      id: land_r02l02_deer2
+      path:
+      - [-8.4, -56.0]
+      - [114.8, -56.0]
+      start: r02.l02.start-1.2s
+      end: r02.l02.end+1.2s
+- do:
+    fade_prop: {id: land_r02l02_deer2, to: 0.0, start: r02.l03.start-1.2s, end: r02.l03.start}
+- do:
+    place_prop:
+      id: land_r02l02_pine3
+      figure: pine
+      band: D5
+      x_cm: 28.0
+      y_cm: -56.0
+      scale: 0.6048
+      lights: [K, W, E]
+      opacity: 0.0
+- do:
+    fade_prop: {id: land_r02l02_pine3, to: 1.0, start: r02.l02.start-1.2s, end: r02.l02.start}
+- do:
+    move_prop:
+      id: land_r02l02_pine3
+      path:
+      - [28.0, -56.0]
+      - [151.2, -56.0]
+      start: r02.l02.start-1.2s
+      end: r02.l02.end+1.2s
+- do:
+    fade_prop: {id: land_r02l02_pine3, to: 0.0, start: r02.l03.start-1.2s, end: r02.l03.start}
+- do:
+    place_prop:
+      id: land_r02l03
+      figure: minnesota_pines
+      band: D6
+      x_cm: -33.6
+      y_cm: -45.6
+      scale: 0.4966
+      lights: [K, W]
+      opacity: 0.0
+- do:
+    fade_prop: {id: land_r02l03, to: 1.0, start: r02.l03.start-1.2s, end: r02.l03.start}
+- do:
+    move_prop:
+      id: land_r02l03
+      path:
+      - [-33.6, -45.6]
+      - [33.6, -45.6]
+      start: r02.l03.start-1.2s
+      end: r02.l07.end+1.2s
+- do:
+    fade_prop: {id: land_r02l03, to: 0.0, start: r02.l08.start-1.2s, end: r02.l08.start}
+- do:
+    place_prop:
+      id: land_r02l03_pine0
+      figure: pine
+      band: D5
+      x_cm: -154.0
+      y_cm: -56.0
+      scale: 0.6048
+      lights: [K, W, E]
+      opacity: 0.0
+- do:
+    fade_prop: {id: land_r02l03_pine0, to: 1.0, start: r02.l03.start-1.2s, end: r02.l03.start}
+- do:
+    move_prop:
+      id: land_r02l03_pine0
+      path:
+      - [-154.0, -56.0]
+      - [-30.8, -56.0]
+      start: r02.l03.start-1.2s
+      end: r02.l07.end+1.2s
+- do:
+    fade_prop: {id: land_r02l03_pine0, to: 0.0, start: r02.l08.start-1.2s, end: r02.l08.start}
+- do:
+    place_prop:
+      id: land_r02l03_pine1
+      figure: pine
+      band: D5
+      x_cm: -128.8
+      y_cm: -56.0
+      scale: 0.6048
+      lights: [K, W, E]
+      opacity: 0.0
+- do:
+    fade_prop: {id: land_r02l03_pine1, to: 1.0, start: r02.l03.start-1.2s, end: r02.l03.start}
+- do:
+    move_prop:
+      id: land_r02l03_pine1
+      path:
+      - [-128.8, -56.0]
+      - [-5.6, -56.0]
+      start: r02.l03.start-1.2s
+      end: r02.l07.end+1.2s
+- do:
+    fade_prop: {id: land_r02l03_pine1, to: 0.0, start: r02.l08.start-1.2s, end: r02.l08.start}
+- do:
+    place_prop:
+      id: land_r02l03_deer2
+      figure: deer
+      band: D5
+      x_cm: -72.8
+      y_cm: -56.0
+      scale: 1.008
+      lights: [K, W, E]
+      opacity: 0.0
+- do:
+    fade_prop: {id: land_r02l03_deer2, to: 1.0, start: r02.l03.start-1.2s, end: r02.l03.start}
+- do:
+    move_prop:
+      id: land_r02l03_deer2
+      path:
+      - [-72.8, -56.0]
+      - [50.4, -56.0]
+      start: r02.l03.start-1.2s
+      end: r02.l07.end+1.2s
+- do:
+    fade_prop: {id: land_r02l03_deer2, to: 0.0, start: r02.l08.start-1.2s, end: r02.l08.start}
+- do:
+    place_prop:
+      id: land_r02l03_pine3
+      figure: pine
+      band: D5
+      x_cm: -2.8
+      y_cm: -56.0
+      scale: 0.6048
+      lights: [K, W, E]
+      opacity: 0.0
+- do:
+    fade_prop: {id: land_r02l03_pine3, to: 1.0, start: r02.l03.start-1.2s, end: r02.l03.start}
+- do:
+    move_prop:
+      id: land_r02l03_pine3
+      path:
+      - [-2.8, -56.0]
+      - [120.4, -56.0]
+      start: r02.l03.start-1.2s
+      end: r02.l07.end+1.2s
+- do:
+    fade_prop: {id: land_r02l03_pine3, to: 0.0, start: r02.l08.start-1.2s, end: r02.l08.start}
+- do:
+    place_prop:
+      id: land_r02l03_pine4
+      figure: pine
+      band: D5
+      x_cm: 22.4
+      y_cm: -56.0
+      scale: 0.6048
+      lights: [K, W, E]
+      opacity: 0.0
+- do:
+    fade_prop: {id: land_r02l03_pine4, to: 1.0, start: r02.l03.start-1.2s, end: r02.l03.start}
+- do:
+    move_prop:
+      id: land_r02l03_pine4
+      path:
+      - [22.4, -56.0]
+      - [145.6, -56.0]
+      start: r02.l03.start-1.2s
+      end: r02.l07.end+1.2s
+- do:
+    fade_prop: {id: land_r02l03_pine4, to: 0.0, start: r02.l08.start-1.2s, end: r02.l08.start}
+- do:
+    place_prop:
+      id: land_r02l08
       figure: gulf_delta
       band: D6
       x_cm: -33.6
@@ -699,20 +711,20 @@ steps:
       lights: [K, W]
       opacity: 0.0
 - do:
-    fade_prop: {id: land_l06, to: 1.0, start: s02.l06.start-1.2s, end: s02.l06.start}
+    fade_prop: {id: land_r02l08, to: 1.0, start: r02.l08.start-1.2s, end: r02.l08.start}
 - do:
     move_prop:
-      id: land_l06
+      id: land_r02l08
       path:
       - [-33.6, -45.6]
       - [33.6, -45.6]
-      start: s02.l06.start-1.2s
-      end: s02.l06.end+1.2s
+      start: r02.l08.start-1.2s
+      end: r02.l08.end+1.2s
 - do:
-    fade_prop: {id: land_l06, to: 0.0, start: s02.l07.start-1.2s, end: s02.l07.start}
+    fade_prop: {id: land_r02l08, to: 0.0, start: r02.l09.start-1.2s, end: r02.l09.start}
 - do:
     place_prop:
-      id: land_l06_reeds0
+      id: land_r02l08_reeds0
       figure: reeds
       band: D5
       x_cm: -145.6
@@ -721,20 +733,20 @@ steps:
       lights: [K, W, E]
       opacity: 0.0
 - do:
-    fade_prop: {id: land_l06_reeds0, to: 1.0, start: s02.l06.start-1.2s, end: s02.l06.start}
+    fade_prop: {id: land_r02l08_reeds0, to: 1.0, start: r02.l08.start-1.2s, end: r02.l08.start}
 - do:
     move_prop:
-      id: land_l06_reeds0
+      id: land_r02l08_reeds0
       path:
       - [-145.6, -56.0]
       - [-22.4, -56.0]
-      start: s02.l06.start-1.2s
-      end: s02.l06.end+1.2s
+      start: r02.l08.start-1.2s
+      end: r02.l08.end+1.2s
 - do:
-    fade_prop: {id: land_l06_reeds0, to: 0.0, start: s02.l07.start-1.2s, end: s02.l07.start}
+    fade_prop: {id: land_r02l08_reeds0, to: 0.0, start: r02.l09.start-1.2s, end: r02.l09.start}
 - do:
     place_prop:
-      id: land_l06_heron1
+      id: land_r02l08_heron1
       figure: heron
       band: D5
       x_cm: -100.8
@@ -743,20 +755,20 @@ steps:
       lights: [K, W, E]
       opacity: 0.0
 - do:
-    fade_prop: {id: land_l06_heron1, to: 1.0, start: s02.l06.start-1.2s, end: s02.l06.start}
+    fade_prop: {id: land_r02l08_heron1, to: 1.0, start: r02.l08.start-1.2s, end: r02.l08.start}
 - do:
     move_prop:
-      id: land_l06_heron1
+      id: land_r02l08_heron1
       path:
       - [-100.8, -56.0]
       - [22.4, -56.0]
-      start: s02.l06.start-1.2s
-      end: s02.l06.end+1.2s
+      start: r02.l08.start-1.2s
+      end: r02.l08.end+1.2s
 - do:
-    fade_prop: {id: land_l06_heron1, to: 0.0, start: s02.l07.start-1.2s, end: s02.l07.start}
+    fade_prop: {id: land_r02l08_heron1, to: 0.0, start: r02.l09.start-1.2s, end: r02.l09.start}
 - do:
     place_prop:
-      id: land_l06_reeds2
+      id: land_r02l08_reeds2
       figure: reeds
       band: D5
       x_cm: -50.4
@@ -765,20 +777,20 @@ steps:
       lights: [K, W, E]
       opacity: 0.0
 - do:
-    fade_prop: {id: land_l06_reeds2, to: 1.0, start: s02.l06.start-1.2s, end: s02.l06.start}
+    fade_prop: {id: land_r02l08_reeds2, to: 1.0, start: r02.l08.start-1.2s, end: r02.l08.start}
 - do:
     move_prop:
-      id: land_l06_reeds2
+      id: land_r02l08_reeds2
       path:
       - [-50.4, -56.0]
       - [72.8, -56.0]
-      start: s02.l06.start-1.2s
-      end: s02.l06.end+1.2s
+      start: r02.l08.start-1.2s
+      end: r02.l08.end+1.2s
 - do:
-    fade_prop: {id: land_l06_reeds2, to: 0.0, start: s02.l07.start-1.2s, end: s02.l07.start}
+    fade_prop: {id: land_r02l08_reeds2, to: 0.0, start: r02.l09.start-1.2s, end: r02.l09.start}
 - do:
     place_prop:
-      id: land_l06_reeds3
+      id: land_r02l08_reeds3
       figure: reeds
       band: D5
       x_cm: 5.6
@@ -787,20 +799,20 @@ steps:
       lights: [K, W, E]
       opacity: 0.0
 - do:
-    fade_prop: {id: land_l06_reeds3, to: 1.0, start: s02.l06.start-1.2s, end: s02.l06.start}
+    fade_prop: {id: land_r02l08_reeds3, to: 1.0, start: r02.l08.start-1.2s, end: r02.l08.start}
 - do:
     move_prop:
-      id: land_l06_reeds3
+      id: land_r02l08_reeds3
       path:
       - [5.6, -56.0]
       - [128.8, -56.0]
-      start: s02.l06.start-1.2s
-      end: s02.l06.end+1.2s
+      start: r02.l08.start-1.2s
+      end: r02.l08.end+1.2s
 - do:
-    fade_prop: {id: land_l06_reeds3, to: 0.0, start: s02.l07.start-1.2s, end: s02.l07.start}
+    fade_prop: {id: land_r02l08_reeds3, to: 0.0, start: r02.l09.start-1.2s, end: r02.l09.start}
 - do:
     place_prop:
-      id: land_l06_heron4
+      id: land_r02l08_heron4
       figure: heron
       band: D5
       x_cm: 30.8
@@ -809,20 +821,20 @@ steps:
       lights: [K, W, E]
       opacity: 0.0
 - do:
-    fade_prop: {id: land_l06_heron4, to: 1.0, start: s02.l06.start-1.2s, end: s02.l06.start}
+    fade_prop: {id: land_r02l08_heron4, to: 1.0, start: r02.l08.start-1.2s, end: r02.l08.start}
 - do:
     move_prop:
-      id: land_l06_heron4
+      id: land_r02l08_heron4
       path:
       - [30.8, -56.0]
       - [154.0, -56.0]
-      start: s02.l06.start-1.2s
-      end: s02.l06.end+1.2s
+      start: r02.l08.start-1.2s
+      end: r02.l08.end+1.2s
 - do:
-    fade_prop: {id: land_l06_heron4, to: 0.0, start: s02.l07.start-1.2s, end: s02.l07.start}
+    fade_prop: {id: land_r02l08_heron4, to: 0.0, start: r02.l09.start-1.2s, end: r02.l09.start}
 - do:
     place_prop:
-      id: land_l07
+      id: land_r02l09
       figure: streams_wide
       band: D6
       x_cm: -33.6
@@ -831,20 +843,18 @@ steps:
       lights: [K, W]
       opacity: 0.0
 - do:
-    fade_prop: {id: land_l07, to: 1.0, start: s02.l07.start-1.2s, end: s02.l07.start}
+    fade_prop: {id: land_r02l09, to: 1.0, start: r02.l09.start-1.2s, end: r02.l09.start}
 - do:
     move_prop:
-      id: land_l07
+      id: land_r02l09
       path:
       - [-33.6, -45.6]
       - [33.6, -45.6]
-      start: s02.l07.start-1.2s
-      end: s02.l09.end+1.2s
-- do:
-    fade_prop: {id: land_l07, to: 0.0, start: s02.l10.start-1.2s, end: s02.l10.start}
+      start: r02.l09.start-1.2s
+      end: r02.l09.end+1.2s
 - do:
     place_prop:
-      id: land_l07_cow0
+      id: land_r02l09_cow0
       figure: cow
       band: D5
       x_cm: -128.8
@@ -853,20 +863,18 @@ steps:
       lights: [K, W, E]
       opacity: 0.0
 - do:
-    fade_prop: {id: land_l07_cow0, to: 1.0, start: s02.l07.start-1.2s, end: s02.l07.start}
+    fade_prop: {id: land_r02l09_cow0, to: 1.0, start: r02.l09.start-1.2s, end: r02.l09.start}
 - do:
     move_prop:
-      id: land_l07_cow0
+      id: land_r02l09_cow0
       path:
       - [-128.8, -56.0]
       - [-5.6, -56.0]
-      start: s02.l07.start-1.2s
-      end: s02.l09.end+1.2s
-- do:
-    fade_prop: {id: land_l07_cow0, to: 0.0, start: s02.l10.start-1.2s, end: s02.l10.start}
+      start: r02.l09.start-1.2s
+      end: r02.l09.end+1.2s
 - do:
     place_prop:
-      id: land_l07_cow1
+      id: land_r02l09_cow1
       figure: cow
       band: D5
       x_cm: -95.2
@@ -875,20 +883,18 @@ steps:
       lights: [K, W, E]
       opacity: 0.0
 - do:
-    fade_prop: {id: land_l07_cow1, to: 1.0, start: s02.l07.start-1.2s, end: s02.l07.start}
+    fade_prop: {id: land_r02l09_cow1, to: 1.0, start: r02.l09.start-1.2s, end: r02.l09.start}
 - do:
     move_prop:
-      id: land_l07_cow1
+      id: land_r02l09_cow1
       path:
       - [-95.2, -56.0]
       - [28.0, -56.0]
-      start: s02.l07.start-1.2s
-      end: s02.l09.end+1.2s
-- do:
-    fade_prop: {id: land_l07_cow1, to: 0.0, start: s02.l10.start-1.2s, end: s02.l10.start}
+      start: r02.l09.start-1.2s
+      end: r02.l09.end+1.2s
 - do:
     place_prop:
-      id: land_l07_fence2
+      id: land_r02l09_fence2
       figure: fence
       band: D5
       x_cm: -44.8
@@ -897,20 +903,18 @@ steps:
       lights: [K, W, E]
       opacity: 0.0
 - do:
-    fade_prop: {id: land_l07_fence2, to: 1.0, start: s02.l07.start-1.2s, end: s02.l07.start}
+    fade_prop: {id: land_r02l09_fence2, to: 1.0, start: r02.l09.start-1.2s, end: r02.l09.start}
 - do:
     move_prop:
-      id: land_l07_fence2
+      id: land_r02l09_fence2
       path:
       - [-44.8, -56.0]
       - [78.4, -56.0]
-      start: s02.l07.start-1.2s
-      end: s02.l09.end+1.2s
-- do:
-    fade_prop: {id: land_l07_fence2, to: 0.0, start: s02.l10.start-1.2s, end: s02.l10.start}
+      start: r02.l09.start-1.2s
+      end: r02.l09.end+1.2s
 - do:
     place_prop:
-      id: land_l07_windmill3
+      id: land_r02l09_windmill3
       figure: windmill
       band: D5
       x_cm: 16.8
@@ -919,137 +923,15 @@ steps:
       lights: [K, W, E]
       opacity: 0.0
 - do:
-    fade_prop: {id: land_l07_windmill3, to: 1.0, start: s02.l07.start-1.2s, end: s02.l07.start}
+    fade_prop: {id: land_r02l09_windmill3, to: 1.0, start: r02.l09.start-1.2s, end: r02.l09.start}
 - do:
     move_prop:
-      id: land_l07_windmill3
+      id: land_r02l09_windmill3
       path:
       - [16.8, -56.0]
       - [140.0, -56.0]
-      start: s02.l07.start-1.2s
-      end: s02.l09.end+1.2s
-- do:
-    fade_prop: {id: land_l07_windmill3, to: 0.0, start: s02.l10.start-1.2s, end: s02.l10.start}
-- do:
-    place_prop:
-      id: land_l10
-      figure: gulf_delta
-      band: D6
-      x_cm: -33.6
-      y_cm: -45.6
-      scale: 0.4966
-      lights: [K, W]
-      opacity: 0.0
-- do:
-    fade_prop: {id: land_l10, to: 1.0, start: s02.l10.start-1.2s, end: s02.l10.start}
-- do:
-    move_prop:
-      id: land_l10
-      path:
-      - [-33.6, -45.6]
-      - [33.6, -45.6]
-      start: s02.l10.start-1.2s
-      end: s02.l10.end+1.2s
-- do:
-    place_prop:
-      id: land_l10_reeds0
-      figure: reeds
-      band: D5
-      x_cm: -145.6
-      y_cm: -56.0
-      scale: 1.008
-      lights: [K, W, E]
-      opacity: 0.0
-- do:
-    fade_prop: {id: land_l10_reeds0, to: 1.0, start: s02.l10.start-1.2s, end: s02.l10.start}
-- do:
-    move_prop:
-      id: land_l10_reeds0
-      path:
-      - [-145.6, -56.0]
-      - [-22.4, -56.0]
-      start: s02.l10.start-1.2s
-      end: s02.l10.end+1.2s
-- do:
-    place_prop:
-      id: land_l10_heron1
-      figure: heron
-      band: D5
-      x_cm: -100.8
-      y_cm: -56.0
-      scale: 1.008
-      lights: [K, W, E]
-      opacity: 0.0
-- do:
-    fade_prop: {id: land_l10_heron1, to: 1.0, start: s02.l10.start-1.2s, end: s02.l10.start}
-- do:
-    move_prop:
-      id: land_l10_heron1
-      path:
-      - [-100.8, -56.0]
-      - [22.4, -56.0]
-      start: s02.l10.start-1.2s
-      end: s02.l10.end+1.2s
-- do:
-    place_prop:
-      id: land_l10_reeds2
-      figure: reeds
-      band: D5
-      x_cm: -50.4
-      y_cm: -56.0
-      scale: 1.008
-      lights: [K, W, E]
-      opacity: 0.0
-- do:
-    fade_prop: {id: land_l10_reeds2, to: 1.0, start: s02.l10.start-1.2s, end: s02.l10.start}
-- do:
-    move_prop:
-      id: land_l10_reeds2
-      path:
-      - [-50.4, -56.0]
-      - [72.8, -56.0]
-      start: s02.l10.start-1.2s
-      end: s02.l10.end+1.2s
-- do:
-    place_prop:
-      id: land_l10_reeds3
-      figure: reeds
-      band: D5
-      x_cm: 5.6
-      y_cm: -56.0
-      scale: 1.008
-      lights: [K, W, E]
-      opacity: 0.0
-- do:
-    fade_prop: {id: land_l10_reeds3, to: 1.0, start: s02.l10.start-1.2s, end: s02.l10.start}
-- do:
-    move_prop:
-      id: land_l10_reeds3
-      path:
-      - [5.6, -56.0]
-      - [128.8, -56.0]
-      start: s02.l10.start-1.2s
-      end: s02.l10.end+1.2s
-- do:
-    place_prop:
-      id: land_l10_heron4
-      figure: heron
-      band: D5
-      x_cm: 30.8
-      y_cm: -56.0
-      scale: 1.008
-      lights: [K, W, E]
-      opacity: 0.0
-- do:
-    fade_prop: {id: land_l10_heron4, to: 1.0, start: s02.l10.start-1.2s, end: s02.l10.start}
-- do:
-    move_prop:
-      id: land_l10_heron4
-      path:
-      - [30.8, -56.0]
-      - [154.0, -56.0]
-      start: s02.l10.start-1.2s
-      end: s02.l10.end+1.2s
+      start: r02.l09.start-1.2s
+      end: r02.l09.end+1.2s
 - do:
     place_prop:
       id: turkeys
@@ -1061,47 +943,41 @@ steps:
       lights: [K, W, E]
       opacity: 0.0
 - do:
-    fade_prop: {id: turkeys, to: 1.0, start: s02.l04.start, end: s02.l04.start+0.5s}
+    fade_prop: {id: turkeys, to: 1.0, start: r02.l02.start, end: r02.l02.start+0.5s}
 - do:
     move_prop:
       id: turkeys
       path:
       - [-145.6, -51.97]
       - [145.6, -51.97]
-      start: s02.l04.start
-      end: s02.l04.end+3s
+      start: r02.l02.start
+      end: r02.l02.end+3s
 - do:
-    fade_prop: {id: turkeys, to: 0.0, start: s02.l05.start-1.2s, end: s02.l05.start}
+    fade_prop: {id: turkeys, to: 0.0, start: r02.l03.start-1.2s, end: r02.l03.start}
 - do:
     move_light: {id: O1, move: intensity, to: 0.5, start: s02.l01.start-2.0s, end: s02.l01.start, easing: in_out}
 - do:
-    move_light: {id: O1, move: intensity, to: 0.0, start: s02.l03.start-1.2s, end: s02.l03.start, easing: in_out}
+    move_light: {id: O1, move: intensity, to: 0.0, start: r02.l02.start-1.2s, end: r02.l02.start, easing: in_out}
 - do:
-    move_light: {id: O2, move: intensity, to: 0.5, start: s02.l03.start-1.2s, end: s02.l03.start, easing: in_out}
+    move_light: {id: O2, move: intensity, to: 0.5, start: r02.l02.start-1.2s, end: r02.l02.start, easing: in_out}
 - do:
-    change_slide: {id: O1, show: north, start: s02.l05.start-1.5s}
+    change_slide: {id: O1, show: itasca, start: r02.l03.start-1.5s}
 - do:
-    move_light: {id: O2, move: intensity, to: 0.0, start: s02.l05.start-1.2s, end: s02.l05.start, easing: in_out}
+    move_light: {id: O2, move: intensity, to: 0.0, start: r02.l03.start-1.2s, end: r02.l03.start, easing: in_out}
 - do:
-    move_light: {id: O1, move: intensity, to: 0.5, start: s02.l05.start-1.2s, end: s02.l05.start, easing: in_out}
+    move_light: {id: O1, move: intensity, to: 0.5, start: r02.l03.start-1.2s, end: r02.l03.start, easing: in_out}
 - do:
-    change_slide: {id: O2, show: south, start: s02.l06.start-1.5s}
+    change_slide: {id: O2, show: south, start: r02.l08.start-1.5s}
 - do:
-    move_light: {id: O1, move: intensity, to: 0.0, start: s02.l06.start-1.2s, end: s02.l06.start, easing: in_out}
+    move_light: {id: O1, move: intensity, to: 0.0, start: r02.l08.start-1.2s, end: r02.l08.start, easing: in_out}
 - do:
-    move_light: {id: O2, move: intensity, to: 0.5, start: s02.l06.start-1.2s, end: s02.l06.start, easing: in_out}
+    move_light: {id: O2, move: intensity, to: 0.5, start: r02.l08.start-1.2s, end: r02.l08.start, easing: in_out}
 - do:
-    change_slide: {id: O1, show: basin, start: s02.l07.start-1.5s}
+    change_slide: {id: O1, show: basin, start: r02.l09.start-1.5s}
 - do:
-    move_light: {id: O2, move: intensity, to: 0.0, start: s02.l07.start-1.2s, end: s02.l07.start, easing: in_out}
+    move_light: {id: O2, move: intensity, to: 0.0, start: r02.l09.start-1.2s, end: r02.l09.start, easing: in_out}
 - do:
-    move_light: {id: O1, move: intensity, to: 0.5, start: s02.l07.start-1.2s, end: s02.l07.start, easing: in_out}
-- do:
-    change_slide: {id: O2, show: south, start: s02.l10.start-1.5s}
-- do:
-    move_light: {id: O1, move: intensity, to: 0.0, start: s02.l10.start-1.2s, end: s02.l10.start, easing: in_out}
-- do:
-    move_light: {id: O2, move: intensity, to: 0.5, start: s02.l10.start-1.2s, end: s02.l10.start, easing: in_out}
+    move_light: {id: O1, move: intensity, to: 0.5, start: r02.l09.start-1.2s, end: r02.l09.start, easing: in_out}
 - do:
     mark_slide:
       id: O1
@@ -1119,34 +995,43 @@ steps:
       places: [rockies]
       color: '#1f5fff'
       start: s02.l02.start
-      end: s02.l03.start
+      end: r02.l01.start
 - do:
     mark_slide:
-      id: O2
-      slide: east
+      id: O1
+      slide: west
       rivers: []
-      places: [new_york]
+      places: [idaho]
       color: '#1f5fff'
-      start: s02.l03.start
-      end: s02.l04.start
+      start: r02.l01.start
+      end: r02.l02.start
 - do:
     mark_slide:
       id: O2
       slide: east
       rivers: [allegheny]
-      places: [alleghenies]
+      places: [new_york, alleghenies]
       color: '#1f5fff'
-      start: s02.l04.start
-      end: s02.l05.start
+      start: r02.l02.start
+      end: r02.l03.start
 - do:
     mark_slide:
       id: O1
-      slide: north
+      slide: itasca
       rivers: [mississippi]
-      places: [minnesota]
+      places: [itasca]
       color: '#1f5fff'
-      start: s02.l05.start
-      end: s02.l06.start
+      start: r02.l03.start
+      end: r02.l04.start
+- do:
+    mark_slide:
+      id: O1
+      slide: itasca
+      rivers: []
+      places: [itasca, minnesota]
+      color: '#1f5fff'
+      start: r02.l06.start
+      end: r02.l07.start
 - do:
     mark_slide:
       id: O2
@@ -1154,8 +1039,8 @@ steps:
       rivers: [mississippi]
       places: [gulf]
       color: '#1f5fff'
-      start: s02.l06.start
-      end: s02.l07.start
+      start: r02.l08.start
+      end: r02.l09.start
 - do:
     mark_slide:
       id: O1
@@ -1163,32 +1048,5 @@ steps:
       rivers: all
       places: []
       color: '#1f5fff'
-      start: s02.l07.start
-      end: s02.l08.start
-- do:
-    mark_slide:
-      id: O1
-      slide: basin
-      rivers: all
-      places: []
-      color: '#1f5fff'
-      start: s02.l08.start
-      end: s02.l09.start
-- do:
-    mark_slide:
-      id: O1
-      slide: basin
-      rivers: all
-      places: []
-      color: '#1f5fff'
-      start: s02.l09.start
-      end: s02.l10.start
-- do:
-    mark_slide:
-      id: O2
-      slide: south
-      rivers: [mississippi]
-      places: [gulf]
-      color: '#1f5fff'
-      start: s02.l10.start
+      start: r02.l09.start
       end: null

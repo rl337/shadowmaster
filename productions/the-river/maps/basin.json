@@ -1543,6 +1543,20 @@
     -90.0,
     26.8
    ]
+  },
+  "itasca": {
+   "name": "Elk Lake (Itasca)",
+   "at": [
+    -95.2,
+    47.24
+   ]
+  },
+  "mankato": {
+   "name": "Mankato",
+   "at": [
+    -94.0,
+    44.16
+   ]
   }
  },
  "cities": {

@@ -1,0 +1,50 @@
+# Sources for the retold narration (script.yaml). Keys are cited per scene.
+# Every historical claim in the script should trace to one of these. Checked 2026-12-10.
+sources:
+  ojibwe-name: {title: "Mississippi River (etymology: Anishinaabe Misi-ziibi)", publisher: Wikipedia, url: "https://en.wikipedia.org/wiki/Mississippi_River"}
+  cahokia: {title: "Cahokia Mounds", publisher: Encyclopaedia Britannica, url: "https://www.britannica.com/place/Cahokia-Mounds"}
+  itasca: {title: "Ozaawindib and Schoolcraft at Lake Itasca, 1832", publisher: MNopedia (Minnesota Historical Society), url: "https://mnopedia.org/node/9909"}
+  dakota38: {title: "The Trials & Hanging (US-Dakota War of 1862)", publisher: Minnesota Historical Society, url: "https://www.mnhs.org/usdakotawar/stories/history/aftermath/trials-hanging"}
+  osage: {title: "Osage Indians cede Missouri and Arkansas lands (1808)", publisher: HISTORY.com, url: "https://www.history.com/this-day-in-history/november-10/osage-indians-cede-missouri-and-arkansas-lands"}
+  cherokee: {title: "Trail of Tears (Cherokee removal, 1838; about 4,000 deaths)", publisher: Wikipedia, url: "https://en.wikipedia.org/wiki/Trail_of_Tears"}
+  tanasi: {title: "Tennessee River (name from the Cherokee town Tanasi)", publisher: Wikipedia, url: "https://en.wikipedia.org/wiki/Tennessee_River"}
+  kaw: {title: "Historical events since removal from Kansas in 1873", publisher: Kaw Nation, url: "https://www.kawnation.gov/historical-events/"}
+  choctaw: {title: "Treaty of Dancing Rabbit Creek (1830)", publisher: Wikipedia, url: "https://en.wikipedia.org/wiki/Treaty_of_Dancing_Rabbit_Creek"}
+  levee-slavery: {title: "Levees, Slavery, and Maintenance", publisher: Technology's Stories (SHOT), url: "https://www.technologystories.org/levees-slavery-and-maintenance/"}
+  levee-camps: {title: "Mississippi Delta levee camps (incl. Wilkins & Schuyler investigation, 1932)", publisher: Wikipedia, url: "https://en.wikipedia.org/wiki/Mississippi_Delta_levee_camps"}
+  forks-of-the-road: {title: "Domestic Slave Trade (river markets at Natchez and New Orleans)", publisher: Equal Justice Initiative, url: "https://eji.org/news/history-racial-injustice-domestic-slave-trade/"}
+  slave-trade: {title: "Domestic Slave Trade (about 1 million moved 1810-1860; family separations)", publisher: Equal Justice Initiative, url: "https://eji.org/news/history-racial-injustice-domestic-slave-trade/"}
+  census1860: {title: "Population statistics, 1860 (enslaved by state)", publisher: University of Maryland (S. F. Miller), url: "https://terpconnect.umd.edu/~sfmiller/population%20statistics,%201860.htm"}
+  lincolns-soldiers: {title: "Lincoln's Soldiers (180,000 Black Union soldiers; 37,300 died)", publisher: PBS American Experience, url: "https://www.pbs.org/wgbh/americanexperience/features/Lincolns-Soldiers/"}
+  milliken: {title: "Battle of Milliken's Bend, June 7, 1863", publisher: National Park Service (Vicksburg NMP), url: "https://www.nps.gov/vick/learn/historyculture/battle-of-millikens-bend-june-7-1863.htm"}
+  gettysburg: {title: "African Americans and the Gettysburg Campaign (Chambersburg seizures; Rachel Cormany)", publisher: National Park Service, url: "https://www.nps.gov/articles/000/african-americans-gettysburg.htm"}
+  order3: {title: "General Order No. 3 (Juneteenth)", publisher: National Archives, url: "https://www.archives.gov/news/articles/juneteenth-original-document"}
+  whitepine: {title: "White Pine Treaty (1837)", publisher: Wikipedia, url: "https://en.wikipedia.org/wiki/White_Pine_Treaty"}
+  sandylake: {title: "Sandy Lake Tragedy (1850)", publisher: MNopedia (Minnesota Historical Society), url: "https://www.mnhs.org/mnopedia/search/index/event/sandy-lake-tragedy"}
+  millelacs: {title: "Minnesota v. Mille Lacs Band of Chippewa Indians, 526 U.S. 172 (1999)", publisher: Cornell LII, url: "https://www.law.cornell.edu/supremecourt/text/526/172"}
+  convict-lease: {title: "Convict Leasing in Alabama Coal Mines", publisher: Equal Justice Initiative, url: "https://eji.org/news/convict-leasing-alabama-coal-mines/"}
+  us-steel: {title: "U.S. Steel used convict labor in Birmingham. Has it reckoned with its past?", publisher: WBHM, url: "https://wbhm.org/2022/u-s-steel-used-convict-labor-in-birmingham-has-it-reckoned-with-its-past"}
+  eststlouis: {title: "East St. Louis massacre (1917)", publisher: Wikipedia, url: "https://en.wikipedia.org/wiki/East_St._Louis_riot"}
+  omaha: {title: "Lest We Forget: The Lynching of Will Brown, Omaha's 1919 Race Riot", publisher: History Nebraska, url: "https://history.nebraska.gov/lest-we-forget-the-lynching-of-will-brown-omahas-1919-race-riot/"}
+  peshtigo: {title: "Peshtigo fire (1871)", publisher: Wikipedia, url: "https://en.wikipedia.org/wiki/Peshtigo_Fire"}
+  hinckley: {title: "Great Hinckley Fire, 1894", publisher: MNopedia (Minnesota Historical Society), url: "https://www.mnhs.org/mnopedia/search/index/event/great-hinckley-fire-1894"}
+  menominee: {title: "Menominee forest management", publisher: Yale Environment 360, url: "https://e360.yale.edu/features/menominee-forest-management-logging"}
+  nmaahc-1927: {title: "The Great Mississippi River Flood of 1927", publisher: Smithsonian NMAAHC, url: "https://nmaahc.si.edu/explore/stories/great-mississippi-river-flood-1927"}
+  greenville-mdah: {title: "The Flood of 1927 and Its Impact in Greenville, Mississippi", publisher: Mississippi History Now (MDAH), url: "https://mshistory.mdah.ms.gov/issue/the-flood-of-1927-and-its-impact-in-greenville-mississippi"}
+  pbs-levee: {title: "Fatal Flood: The Levee (Greenville, 1927)", publisher: PBS American Experience, url: "https://www.pbs.org/wgbh/americanexperience/features/flood-levee/"}
+  moton: {title: "Robert Moton and the Colored Advisory Commission", publisher: PBS American Experience, url: "https://www.pbs.org/wgbh/americanexperience/features/flood-moton-cac/"}
+  bourke-white: {title: "At the Time of the Louisville Flood (Margaret Bourke-White, 1937)", publisher: Wikipedia, url: "https://en.wikipedia.org/wiki/At_the_Time_of_the_Louisville_Flood"}
+  caernarvon: {title: "Great Flood of 1927 (Caernarvon levee breach)", publisher: 64 Parishes, url: "https://64parishes.org/entry/great-flood-of-1927-adaptation"}
+  blackland: {title: "Black land loss in the United States", publisher: Wikipedia, url: "https://en.wikipedia.org/wiki/Black_land_loss_in_the_United_States"}
+  elaine: {title: "Elaine massacre (1919)", publisher: Wikipedia, url: "https://en.wikipedia.org/wiki/Elaine_massacre"}
+  stfu: {title: "Southern Tenant Farmers Union", publisher: Wikipedia, url: "https://en.wikipedia.org/wiki/Southern_Tenant_Farmers_Union"}
+  norris-dam: {title: "Norris Dam (families, graves, acreage, Loyston)", publisher: Wikipedia, url: "https://en.wikipedia.org/wiki/Norris_Dam"}
+  norris-town: {title: "Norris, Tennessee (exclusion of Black families; NAACP complaints)", publisher: Wikipedia, url: "https://en.wikipedia.org/wiki/Norris,_Tennessee"}
+  luc-displacement: {title: "Class, Race and Displacement (Norris Dam)", publisher: Loyola University Chicago eminent-domain project, url: "https://healthlawonline.luc.edu/eminent-domain/siteessays/norristn/classraceanddisplacement"}
+  tva-race-1934: {title: "The TVA and the Race Problem (1934)", publisher: VCU Social Welfare History Project, url: "https://socialwelfare.library.vcu.edu/category/great-depression/page/6/"}
+  ccc: {title: "Camps for African Americans and Native Americans (CCC)", publisher: Digital Public Library of America, url: "https://dp.la/exhibitions/civilian-conservation-corps/camps-african-american-native"}
+  holley-resettlement: {title: "The Negro in the New Deal Resettlement Program (Donald Holley)", publisher: Folkstreams, url: "https://www.folkstreams.net/contexts/the-negro-in-the-new-deal-resettlement-program-author-donald-holley"}
+  geesbend: {title: "Gee's Bend (Boykin)", publisher: Encyclopedia of Alabama, url: "https://encyclopediaofalabama.org/article/gees-bend/"}
+  myaamia: {title: "Miami people (Myaamia; removed from Indiana 1846)", publisher: Wikipedia, url: "https://en.wikipedia.org/wiki/Miami_people"}
+  missouria: {title: "Missouria (Otoe-Missouria Tribe, Oklahoma; river named for the tribe)", publisher: Wikipedia, url: "https://en.wikipedia.org/wiki/Missouria"}
+  muskingum: {title: "Muskingum River (Shawnee etymology)", publisher: Wikipedia, url: "https://en.wikipedia.org/wiki/Muskingum_River"}

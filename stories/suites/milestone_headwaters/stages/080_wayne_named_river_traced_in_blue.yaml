@@ -29,7 +29,7 @@ steps:
     value: []
   - kind: equals
     key: lines_naming_places
-    value: 10
+    value: 8
   - kind: equals
     key: off_screen_lines
     value: []
@@ -43,7 +43,7 @@ complete:
     value: []
   - kind: equals
     key: lines_naming_places
-    value: 17
+    value: 14
   - kind: equals
     key: min_projector_coverage
     value: 1.0

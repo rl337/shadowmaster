@@ -3,6 +3,13 @@
 A production directory holds ``production.yaml`` plus the planning files it
 names. The narration index carries line ids only; line text is optional and
 comes from an uncommitted ``local/narration.json`` when present.
+
+When the manifest names a ``script`` (the production's own narration, e.g. the
+rewrite), its lines replace the original's in every scene it covers: the quoted
+openings keep their original ids, new lines get ``rNN.lMM`` ids by position.
+``scriptShots`` then says which script lines each shot carries (and may lengthen
+a shot); shots it leaves out share their scene's lines in proportion to how many
+original lines they carried.
 """
 
 from __future__ import annotations
@@ -228,6 +235,9 @@ class ProductionLoader:
                 float(s.get("estSeconds", 0)), staging,
             )
 
+        if manifest.get("script"):
+            self._apply_script(rel, manifest, scenes, lines, shots)
+
         scores = {k: ScoreRef(v["song"], v["binding"], v["studio"]) for k, v in (manifest.get("scores") or {}).items()}
         return Production(
             id=manifest["id"], title=manifest["title"], root=str(root),
@@ -235,3 +245,48 @@ class ProductionLoader:
             scenes=scenes, shots=shots, lines=lines, scores=scores,
             figures_dir=rel(manifest.get("figures", "figures")), sources=dict(manifest.get("sources", {})),
         )
+
+    def _apply_script(self, rel, manifest: dict, scenes: dict[str, Scene], lines: dict[str, Line],
+                      shots: dict[str, Shot]) -> None:
+        script = self._yaml(rel(manifest["script"]))
+        overrides = {}
+        if manifest.get("scriptShots"):
+            overrides = (self._yaml(rel(manifest["scriptShots"])) or {}).get("shots", {}) or {}
+        for s in script["scenes"]:
+            scene = scenes.get(s["id"])
+            if scene is None:
+                raise PlanError(f"{manifest['script']} names unknown scene {s['id']}")
+            for lid in scene.line_ids:
+                lines.pop(lid, None)
+            ids = []
+            for o in s.get("opening", []):
+                lines[o["id"]] = Line(o["id"], scene.id, o["text"])
+                ids.append(o["id"])
+            for k, text in enumerate(s.get("lines", []), 1):
+                lid = f"r{scene.id[1:]}.l{k:02d}"
+                lines[lid] = Line(lid, scene.id, text)
+                ids.append(lid)
+            scene.line_ids = ids
+            in_scene = [sh for sh in shots.values() if sh.scene == scene.id]
+            for sh in in_scene:
+                o = overrides.get(sh.id) or {}
+                if "seconds" in o:
+                    sh.est_seconds = float(o["seconds"])
+            listed = {lid for sh in in_scene for lid in (overrides.get(sh.id) or {}).get("lines", [])}
+            unknown = listed - set(ids)
+            if unknown:
+                raise PlanError(f"{manifest['scriptShots']}: unknown lines {sorted(unknown)}")
+            rest = [lid for lid in ids if lid not in listed]
+            free = [sh for sh in in_scene if "lines" not in (overrides.get(sh.id) or {})]
+            weights = [len(sh.line_ids) for sh in free]
+            if free and not any(weights):
+                weights[-1] = 1
+            total, taken, acc = sum(weights), 0, 0
+            for sh in in_scene:
+                o = overrides.get(sh.id) or {}
+                if "lines" in o:
+                    sh.line_ids = list(o["lines"])
+                    continue
+                acc += weights[free.index(sh)]
+                upto = round(len(rest) * acc / total) if total else 0
+                sh.line_ids, taken = rest[taken:upto], upto

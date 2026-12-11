@@ -2,15 +2,15 @@ id: alice_follows_captions
 suite: milestone_headwaters
 persona: alice
 title: Follow the narration with closed captions
-narrative: Alice watches the headwaters scene with captions on. Every narration line of scene 02 appears
-  once, in order, inside the shot it belongs to, long enough to read and never on top of another line.
+narrative: Alice watches the headwaters scene with captions on. Every line of the retold narration for scene 02
+  appears once, in order, inside the shot it belongs to, long enough to read and never on top of another line.
   The caption track is still there in the browser copy she plays.
 implementation: CaptionScene plans cues from each shot's line ids (timing estimated by word count until
   the narration audio is aligned); RenderScene muxes them as a mov_text track and ExportPlayback copies it.
-validation: Ten cues for ten lines, in order, no overlaps, each at least 1.5 s; the playback copy carries
+validation: Eleven cues for the script's eleven lines (two quoted openings, nine new), in order, no overlaps, each at least 1.5 s; the playback copy carries
   a mov_text subtitle stream.
 footnotes:
-- Captions show line ids when the narration text is not in the checkout (it is not committed; see docs/sources.md).
+- Captions show the retold narration (productions/the-river/rewrite/script.yaml), placed on shots by script-shots.yaml.
 kind: user_story
 environment:
   production: the-river
@@ -26,7 +26,7 @@ steps:
   expect:
   - kind: equals
     key: cue_count
-    value: 10
+    value: 11
   - kind: equals
     key: lines_in_order
     value: true
