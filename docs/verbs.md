@@ -11,7 +11,7 @@ The verb layer is the programmatic interface for producing shows. Each verb is a
 | built | `move_light` | id, move (dolly, truck, pedestal, pan, tilt, intensity; orbit planned), from, to, start, end, easing | Animate a light rig like a camera. | light_id, keyframes |
 | built | `place_prop` | id, figure, band, x_cm, y_cm, scale (a smaller or larger cut-out of the figure), lights[] | Put a figure on stage at a depth band. | prop_id, depth_cm |
 | built | `move_prop` | id, path, start, end, easing | rod_tip paths | Move a prop, or drive an articulated figure by its rods. | prop_id, keyframes |
-| planned | `draw_laser` | id, path, text or map, color, start, end, sync | Draw front-laser paths, lettering or the growing basin map. | laser_id, strokes |
+| planned | `draw_laser` | id, path or map, color, start, end, sync | Draw front-laser paths or the growing basin map (never lettering: text is captions only). | laser_id, strokes |
 | planned | `cue_sound` | line_id | beat, kind, part | Compile a sound cue into a submediant note. | note_id, frame |
 | built | `compile_score` | score, binding, studio | Render the music and cue parts through submediant. | pcm_frames, sample_rate, sha256 |
 | planned | `align_narration` | audio, lines[] | Place each narration line on the 24 kHz clock. | line_frames{}, unaligned[] |
@@ -60,7 +60,8 @@ K key flame, E cool electric, C coloured rig, W back wash, O1 and O2 overhead pr
 (the sheets in its tray, cut from that map), `show` (the sheet on the glass), `aim_cm: [x, y]` (where on the
 screen the projector points) and `throw_width_cm` (image width at the aim point). The image is projected
 from the projector's real position: off centre it keystones (larger and dimmer on the far side). Sheets are
-stylized: city dots and names as landmarks and rivers in ink, no outline, so they can be cropped hard.
+stylized: bare city dots as landmarks and rivers in ink, no outline, so they can be cropped hard.
+Nothing on the screen is lettered: words reach the audience only through the closed captions.
 `inspect_map` reports lines whose traced features land off screen and each projector's screen coverage.
 Any lamp can take
 `top_cut: {y_cm, soft_cm, floor}` (a barn door that dims the beam above a height).

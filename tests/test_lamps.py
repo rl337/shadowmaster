@@ -147,3 +147,21 @@ def test_rod_shows_below_the_puppet_but_not_in_its_measured_extent():
     assert "rod0" in geom.parts
     rod_ys = [y for _, y in geom.parts["rod0"][0]]
     assert min(rod_ys) == pytest.approx(-26) and geom.bbox[1] == pytest.approx(4)
+
+
+def test_map_sheets_carry_no_lettering():
+    """The piece projects no text (the closed captions carry the words): a city is a bare dot."""
+    import numpy as np
+
+    from shadowmaster.render.acetate import CITY_CM, AcetateRenderer, build_tray
+
+    doc = {"extent": [-100.0, 30.0, -80.0, 50.0], "rivers": {}, "places": {},
+           "cities": {"longname": {"name": "A Very Long City Name Indeed", "at": [-90.0, 40.0]}}}
+    tray = build_tray(doc, {"map": {"center": [-90.0, 40.0], "span_deg": 20}}, None)
+    renderer = AcetateRenderer(64, 36, 1.0, 64, 36)
+    sheet = renderer._sheet(tray, tray.sheets["map"], ())
+    w, h, k = renderer._sheet_px(tray)
+    ink = np.argwhere(sheet[..., 0] < 0.9)
+    cy, cx = (h - 1) / 2, (w - 1) / 2
+    reach = np.hypot(ink[:, 0] - cy, ink[:, 1] - cx).max()
+    assert reach < CITY_CM * k * 2, "ink beyond the city dot: a label is being lettered"
