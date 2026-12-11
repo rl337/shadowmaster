@@ -68,7 +68,7 @@
     },
     {
      "id": "n007",
-     "startFrame": 284000,
+     "startFrame": 290250,
      "durationFrames": 20000,
      "pitch": 69,
      "velocity": 0.32,
@@ -76,7 +76,7 @@
     },
     {
      "id": "n008",
-     "startFrame": 304000,
+     "startFrame": 316500,
      "durationFrames": 20000,
      "pitch": 72,
      "velocity": 0.33999999999999997,
@@ -84,7 +84,7 @@
     },
     {
      "id": "n009",
-     "startFrame": 324000,
+     "startFrame": 342750,
      "durationFrames": 20000,
      "pitch": 69,
      "velocity": 0.36,
@@ -92,7 +92,7 @@
     },
     {
      "id": "n010",
-     "startFrame": 344000,
+     "startFrame": 369000,
      "durationFrames": 20000,
      "pitch": 65,
      "velocity": 0.3,
@@ -100,7 +100,7 @@
     },
     {
      "id": "n011",
-     "startFrame": 364000,
+     "startFrame": 395250,
      "durationFrames": 20000,
      "pitch": 69,
      "velocity": 0.32,
@@ -108,7 +108,7 @@
     },
     {
      "id": "n012",
-     "startFrame": 384000,
+     "startFrame": 421500,
      "durationFrames": 20000,
      "pitch": 72,
      "velocity": 0.33999999999999997,
@@ -116,7 +116,7 @@
     },
     {
      "id": "n013",
-     "startFrame": 404000,
+     "startFrame": 447750,
      "durationFrames": 20000,
      "pitch": 69,
      "velocity": 0.36,
@@ -124,7 +124,7 @@
     },
     {
      "id": "n014",
-     "startFrame": 424000,
+     "startFrame": 474000,
      "durationFrames": 20000,
      "pitch": 65,
      "velocity": 0.3,
@@ -132,7 +132,7 @@
     },
     {
      "id": "n015",
-     "startFrame": 444000,
+     "startFrame": 500250,
      "durationFrames": 20000,
      "pitch": 69,
      "velocity": 0.32,
@@ -140,7 +140,7 @@
     },
     {
      "id": "n016",
-     "startFrame": 464000,
+     "startFrame": 526500,
      "durationFrames": 20000,
      "pitch": 72,
      "velocity": 0.33999999999999997,
@@ -148,7 +148,7 @@
     },
     {
      "id": "n017",
-     "startFrame": 484000,
+     "startFrame": 552750,
      "durationFrames": 20000,
      "pitch": 69,
      "velocity": 0.36,
@@ -156,7 +156,7 @@
     },
     {
      "id": "n018",
-     "startFrame": 504000,
+     "startFrame": 579000,
      "durationFrames": 20000,
      "pitch": 65,
      "velocity": 0.3,
@@ -164,7 +164,7 @@
     },
     {
      "id": "n019",
-     "startFrame": 524000,
+     "startFrame": 605250,
      "durationFrames": 20000,
      "pitch": 69,
      "velocity": 0.32,
@@ -172,7 +172,7 @@
     },
     {
      "id": "n020",
-     "startFrame": 544000,
+     "startFrame": 631500,
      "durationFrames": 20000,
      "pitch": 72,
      "velocity": 0.33999999999999997,
@@ -180,7 +180,7 @@
     },
     {
      "id": "n021",
-     "startFrame": 564000,
+     "startFrame": 657750,
      "durationFrames": 20000,
      "pitch": 69,
      "velocity": 0.36,
@@ -188,7 +188,7 @@
     },
     {
      "id": "n022",
-     "startFrame": 584000,
+     "startFrame": 684000,
      "durationFrames": 20000,
      "pitch": 65,
      "velocity": 0.3,
@@ -196,7 +196,7 @@
     },
     {
      "id": "n023",
-     "startFrame": 604000,
+     "startFrame": 710250,
      "durationFrames": 20000,
      "pitch": 69,
      "velocity": 0.32,
@@ -204,7 +204,7 @@
     },
     {
      "id": "n024",
-     "startFrame": 648000,
+     "startFrame": 768000,
      "durationFrames": 20000,
      "pitch": 65,
      "velocity": 0.25,
@@ -212,7 +212,7 @@
     },
     {
      "id": "n025",
-     "startFrame": 668000,
+     "startFrame": 790581,
      "durationFrames": 20000,
      "pitch": 67,
      "velocity": 0.262,
@@ -220,7 +220,7 @@
     },
     {
      "id": "n026",
-     "startFrame": 688000,
+     "startFrame": 813161,
      "durationFrames": 20000,
      "pitch": 69,
      "velocity": 0.274,
@@ -228,7 +228,7 @@
     },
     {
      "id": "n027",
-     "startFrame": 708000,
+     "startFrame": 835742,
      "durationFrames": 20000,
      "pitch": 72,
      "velocity": 0.28600000000000003,
@@ -236,7 +236,7 @@
     },
     {
      "id": "n028",
-     "startFrame": 728000,
+     "startFrame": 858323,
      "durationFrames": 20000,
      "pitch": 74,
      "velocity": 0.298,
@@ -244,7 +244,7 @@
     },
     {
      "id": "n029",
-     "startFrame": 748000,
+     "startFrame": 880903,
      "durationFrames": 20000,
      "pitch": 77,
      "velocity": 0.31,
@@ -252,7 +252,7 @@
     },
     {
      "id": "n030",
-     "startFrame": 768000,
+     "startFrame": 903484,
      "durationFrames": 20000,
      "pitch": 79,
      "velocity": 0.322,
@@ -260,7 +260,7 @@
     },
     {
      "id": "n031",
-     "startFrame": 788000,
+     "startFrame": 926065,
      "durationFrames": 20000,
      "pitch": 81,
      "velocity": 0.334,
@@ -268,7 +268,7 @@
     },
     {
      "id": "n032",
-     "startFrame": 808000,
+     "startFrame": 948645,
      "durationFrames": 20000,
      "pitch": 67,
      "velocity": 0.346,
@@ -276,7 +276,7 @@
     },
     {
      "id": "n033",
-     "startFrame": 828000,
+     "startFrame": 971226,
      "durationFrames": 20000,
      "pitch": 69,
      "velocity": 0.358,
@@ -284,7 +284,7 @@
     },
     {
      "id": "n034",
-     "startFrame": 848000,
+     "startFrame": 993806,
      "durationFrames": 20000,
      "pitch": 72,
      "velocity": 0.37,
@@ -292,7 +292,7 @@
     },
     {
      "id": "n035",
-     "startFrame": 868000,
+     "startFrame": 1016387,
      "durationFrames": 20000,
      "pitch": 74,
      "velocity": 0.382,
@@ -300,7 +300,7 @@
     },
     {
      "id": "n036",
-     "startFrame": 888000,
+     "startFrame": 1038968,
      "durationFrames": 20000,
      "pitch": 77,
      "velocity": 0.394,
@@ -308,7 +308,7 @@
     },
     {
      "id": "n037",
-     "startFrame": 908000,
+     "startFrame": 1061548,
      "durationFrames": 20000,
      "pitch": 79,
      "velocity": 0.406,
@@ -316,7 +316,7 @@
     },
     {
      "id": "n038",
-     "startFrame": 928000,
+     "startFrame": 1084129,
      "durationFrames": 20000,
      "pitch": 81,
      "velocity": 0.41800000000000004,
@@ -324,7 +324,7 @@
     },
     {
      "id": "n039",
-     "startFrame": 948000,
+     "startFrame": 1106710,
      "durationFrames": 20000,
      "pitch": 65,
      "velocity": 0.43,
@@ -332,7 +332,7 @@
     },
     {
      "id": "n040",
-     "startFrame": 968000,
+     "startFrame": 1129290,
      "durationFrames": 20000,
      "pitch": 69,
      "velocity": 0.442,
@@ -340,7 +340,7 @@
     },
     {
      "id": "n041",
-     "startFrame": 988000,
+     "startFrame": 1151871,
      "durationFrames": 20000,
      "pitch": 72,
      "velocity": 0.454,
@@ -348,7 +348,7 @@
     },
     {
      "id": "n042",
-     "startFrame": 1008000,
+     "startFrame": 1174452,
      "durationFrames": 20000,
      "pitch": 74,
      "velocity": 0.46599999999999997,
@@ -356,7 +356,7 @@
     },
     {
      "id": "n043",
-     "startFrame": 1028000,
+     "startFrame": 1197032,
      "durationFrames": 20000,
      "pitch": 77,
      "velocity": 0.478,
@@ -364,7 +364,7 @@
     },
     {
      "id": "n044",
-     "startFrame": 1048000,
+     "startFrame": 1219613,
      "durationFrames": 20000,
      "pitch": 79,
      "velocity": 0.49,
@@ -372,7 +372,7 @@
     },
     {
      "id": "n045",
-     "startFrame": 1068000,
+     "startFrame": 1242194,
      "durationFrames": 20000,
      "pitch": 81,
      "velocity": 0.502,
@@ -380,7 +380,7 @@
     },
     {
      "id": "n046",
-     "startFrame": 1088000,
+     "startFrame": 1264774,
      "durationFrames": 20000,
      "pitch": 65,
      "velocity": 0.514,
@@ -388,7 +388,7 @@
     },
     {
      "id": "n047",
-     "startFrame": 1108000,
+     "startFrame": 1287355,
      "durationFrames": 20000,
      "pitch": 67,
      "velocity": 0.526,
@@ -396,7 +396,7 @@
     },
     {
      "id": "n048",
-     "startFrame": 1128000,
+     "startFrame": 1309935,
      "durationFrames": 20000,
      "pitch": 72,
      "velocity": 0.538,
@@ -404,7 +404,7 @@
     },
     {
      "id": "n049",
-     "startFrame": 1148000,
+     "startFrame": 1332516,
      "durationFrames": 20000,
      "pitch": 74,
      "velocity": 0.55,
@@ -412,7 +412,7 @@
     },
     {
      "id": "n050",
-     "startFrame": 1168000,
+     "startFrame": 1355097,
      "durationFrames": 20000,
      "pitch": 77,
      "velocity": 0.562,
@@ -420,7 +420,7 @@
     },
     {
      "id": "n051",
-     "startFrame": 1188000,
+     "startFrame": 1377677,
      "durationFrames": 20000,
      "pitch": 79,
      "velocity": 0.5740000000000001,
@@ -428,7 +428,7 @@
     },
     {
      "id": "n052",
-     "startFrame": 1208000,
+     "startFrame": 1400258,
      "durationFrames": 20000,
      "pitch": 81,
      "velocity": 0.5860000000000001,
@@ -436,7 +436,7 @@
     },
     {
      "id": "n053",
-     "startFrame": 1228000,
+     "startFrame": 1422839,
      "durationFrames": 20000,
      "pitch": 65,
      "velocity": 0.5980000000000001,
@@ -444,7 +444,7 @@
     },
     {
      "id": "n054",
-     "startFrame": 1248000,
+     "startFrame": 1445419,
      "durationFrames": 20000,
      "pitch": 67,
      "velocity": 0.61,
@@ -452,7 +452,7 @@
     },
     {
      "id": "n055",
-     "startFrame": 1268000,
+     "startFrame": 1468000,
      "durationFrames": 20000,
      "pitch": 69,
      "velocity": 0.622,
@@ -460,7 +460,7 @@
     },
     {
      "id": "n056",
-     "startFrame": 1288000,
+     "startFrame": 1490581,
      "durationFrames": 20000,
      "pitch": 74,
      "velocity": 0.634,
@@ -468,7 +468,7 @@
     },
     {
      "id": "n057",
-     "startFrame": 1308000,
+     "startFrame": 1513161,
      "durationFrames": 20000,
      "pitch": 77,
      "velocity": 0.646,
@@ -476,7 +476,7 @@
     },
     {
      "id": "n058",
-     "startFrame": 1328000,
+     "startFrame": 1535742,
      "durationFrames": 20000,
      "pitch": 79,
      "velocity": 0.658,
@@ -484,7 +484,7 @@
     },
     {
      "id": "n059",
-     "startFrame": 1348000,
+     "startFrame": 1558323,
      "durationFrames": 20000,
      "pitch": 81,
      "velocity": 0.6699999999999999,
@@ -499,70 +499,70 @@
     {
      "type": "drum",
      "id": "e000",
-     "frame": 648000,
+     "frame": 768000,
      "piece": "floor-tom",
      "velocity": 0.45
     },
     {
      "type": "drum",
      "id": "e001",
-     "frame": 728000,
+     "frame": 858323,
      "piece": "floor-tom",
      "velocity": 0.45
     },
     {
      "type": "drum",
      "id": "e002",
-     "frame": 808000,
+     "frame": 948645,
      "piece": "floor-tom",
      "velocity": 0.45
     },
     {
      "type": "drum",
      "id": "e003",
-     "frame": 888000,
+     "frame": 1038968,
      "piece": "floor-tom",
      "velocity": 0.45
     },
     {
      "type": "drum",
      "id": "e004",
-     "frame": 968000,
+     "frame": 1129290,
      "piece": "floor-tom",
      "velocity": 0.45
     },
     {
      "type": "drum",
      "id": "e005",
-     "frame": 1048000,
+     "frame": 1219613,
      "piece": "floor-tom",
      "velocity": 0.45
     },
     {
      "type": "drum",
      "id": "e006",
-     "frame": 1128000,
+     "frame": 1309935,
      "piece": "floor-tom",
      "velocity": 0.45
     },
     {
      "type": "drum",
      "id": "e007",
-     "frame": 1208000,
+     "frame": 1400258,
      "piece": "floor-tom",
      "velocity": 0.45
     },
     {
      "type": "drum",
      "id": "e008",
-     "frame": 1288000,
+     "frame": 1490581,
      "piece": "floor-tom",
      "velocity": 0.45
     },
     {
      "type": "drum",
      "id": "e009",
-     "frame": 1332000,
+     "frame": 1540258,
      "piece": "kick",
      "velocity": 0.7
     }
